@@ -1,0 +1,195 @@
+<!doctype html>
+<!-- Tlamatini — Created by Angela López Mendoza · @angelahack1 · Tlamatini Author Banner — do not remove -->
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prueba de eco</title>
+<link rel="stylesheet" href="/phase0.css">
+</head>
+<body>
+<main>
+  <p><a href="/">&larr; Fase 0</a></p>
+  <h1>Prueba de eco</h1>
+  <p class="sub">Tlamatini habla por tus bocinas mientras el micrófono escucha con la cancelación de eco del navegador.
+    Cada vez que el micrófono confunde su voz con la tuya, ella se interrumpiría sola: eso es una <strong>interrupción falsa</strong>.
+    Usa tus bocinas a tu volumen normal (no audífonos) y quédate en silencio, salvo cuando una prueba te pida hablar.</p>
+
+  <div class="card">
+    <div class="row">
+      <button id="open-mic" class="primary">Encender el micrófono</button>
+      <span class="grow" id="mic-info">El micrófono está apagado.</span>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <span class="muted">Nivel del micrófono</span>
+      <div class="meter grow" id="meter"><div></div></div>
+    </div>
+  </div>
+
+  <div class="card"><table id="tests"></table></div>
+  <div class="card">
+    <h2>Historial</h2>
+    <table id="history"></table>
+  </div>
+</main>
+<div class="cue" id="cue">AHORA di:<br>&ldquo;Tlamatini, detente, por favor.&rdquo;</div>
+<script src="/phase0.js"></script>
+<script>
+'use strict';
+(async () => {
+  const { el, sleep } = Phase0;
+  const STIM = '/api/echo_stimulus.wav';
+  const PATHS = { A: 'elemento de audio', B: 'Web Audio', C: 'WebRTC en bucle', none: 'no suena nada' };
+  const TESTS = [
+    { id: 'quiet', path: 'none', ec: true, seconds: 20, title: 'Cuarto en silencio', what: 'No suena nada. Quédate en silencio 20 segundos.' },
+    { id: 'control_noec', path: 'A', ec: false, title: 'Control: cancelación de eco APAGADA', what: 'Ella habla unos 35 segundos. Quédate en silencio. El micrófono debería escucharla: eso demuestra que esta prueba sí detecta el eco.' },
+    { id: 'path_A', path: 'A', ec: true, title: 'Ruta A: elemento de audio', what: 'Ella habla unos 35 segundos. Quédate en silencio.' },
+    { id: 'path_B', path: 'B', ec: true, title: 'Ruta B: Web Audio', what: 'Ella habla unos 35 segundos. Quédate en silencio.' },
+    { id: 'path_C', path: 'C', ec: true, title: 'Ruta C: WebRTC en bucle', what: 'Ella habla unos 35 segundos. Quédate en silencio.' },
+    { id: 'bargein', path: 'choose', ec: true, cue: 6, title: 'Interrúmpela', what: 'Ella habla. Cuando la pantalla se ponga verde y diga AHORA, di en voz alta: “Tlamatini, detente, por favor.” Luego quédate en silencio.' },
+  ];
+  const VERDICTS = { ok: 'bien', valid: 'válida', mixed: 'mixta', bad: 'mal', invalid: 'inválida' };
+  const TITLES = Object.fromEntries(TESTS.map((t) => [t.id, t.title]));
+  const mic = new Phase0.Mic();
+  let stopMeter = null;
+  let busy = false;
+
+  function yesNo(value) {
+    if (value === true || value === 'true') return 'sí';
+    if (value === false || value === 'false') return 'no';
+    return String(value);
+  }
+
+  async function openMic(ec) {
+    const s = await mic.open(ec);
+    if (!stopMeter) stopMeter = Phase0.meter(document.getElementById('meter'), mic);
+    document.getElementById('mic-info').textContent =
+      `${s.device} · cancelación de eco: ${yesNo(s.echoCancellation)} · supresión de ruido: ${yesNo(s.noiseSuppression)} · ganancia automática: ${yesNo(s.autoGainControl)} · ${s.rate} Hz`;
+    return s;
+  }
+
+  function setBusy(value) {
+    busy = value;
+    document.querySelectorAll('button.run, #open-mic, select').forEach((b) => { b.disabled = value; });
+  }
+
+  function verdictClass(v) {
+    return v === 'ok' || v === 'valid' ? 'ok' : v === 'mixed' || v === 'invalid' ? 'warn' : 'bad';
+  }
+
+  function showResult(cell, r) {
+    cell.replaceChildren(
+      el('div', { class: `big ${verdictClass(r.verdict)}`, text: r.message }),
+      el('div', { class: 'muted', text: `Voz detectada: ${r.speech_s} s en ${r.speech_segments} fragmento(s) · momentos más fuertes ${r.level.p95_db} dB · cancelación de eco: ${yesNo(r.ec_actual)}` }),
+    );
+  }
+
+  async function countdown(cell, seconds) {
+    for (let left = seconds; left > 0; left -= 1) {
+      cell.textContent = `Escuchando… faltan ${left} s. Quédate en silencio.`;
+      await sleep(1000);
+    }
+  }
+
+  async function run(test, cell, pathSelect) {
+    if (busy) return;
+    setBusy(true);
+    const path = test.path === 'choose' ? pathSelect.value : test.path;
+    let cueTimer = 0;
+    let ticker = 0;
+    try {
+      cell.textContent = 'Abriendo el micrófono…';
+      const s = await openMic(test.ec);
+      await sleep(1200);
+      mic.start();
+      const t0 = performance.now();
+      let cueAt = null;
+      if (path === 'none') {
+        await countdown(cell, test.seconds);
+      } else {
+        cell.textContent = 'Iniciando su voz…';
+        const player = await Phase0.play[path](STIM);
+        const started = performance.now();
+        ticker = setInterval(() => {
+          cell.textContent = `Ella está hablando (${Math.round((performance.now() - started) / 1000)} s)… ${test.cue ? 'espera el AHORA.' : 'quédate en silencio.'}`;
+        }, 500);
+        if (test.cue) {
+          cueTimer = setTimeout(() => {
+            cueAt = (performance.now() - t0) / 1000;
+            document.getElementById('cue').classList.add('show');
+            setTimeout(() => document.getElementById('cue').classList.remove('show'), 3500);
+          }, test.cue * 1000);
+        }
+        await Phase0.withTimeout(player.done, 90000, 'su voz no terminó en 90 segundos');
+      }
+      await sleep(800);
+      clearInterval(ticker);
+      const pcm = mic.stop();
+      cell.textContent = 'Revisando lo que escuchó el micrófono…';
+      const q = new URLSearchParams({
+        test: test.id, path, ec: test.ec ? '1' : '0', ec_actual: String(s.echoCancellation),
+        ns_actual: String(s.noiseSuppression), agc_actual: String(s.autoGainControl), rate: String(s.rate), device: s.device,
+      });
+      if (cueAt !== null) q.set('cue_s', cueAt.toFixed(2));
+      const result = await Phase0.postPCM(`/api/echo?${q.toString()}`, pcm);
+      showResult(cell, result);
+      await loadHistory();
+    } catch (err) {
+      cell.replaceChildren(el('span', { class: 'bad', text: `Error: ${err.message}` }));
+    } finally {
+      clearTimeout(cueTimer);
+      clearInterval(ticker);
+      document.getElementById('cue').classList.remove('show');
+      if (mic.chunks) mic.stop();
+      setBusy(false);
+    }
+  }
+
+  function renderTests() {
+    const rows = [el('tr', {}, el('th', { text: 'Prueba' }), el('th', { text: '' }), el('th', { text: 'Resultado' }))];
+    for (const test of TESTS) {
+      const cell = el('td', { class: 'muted', text: 'Sin correr todavía.' });
+      let pathSelect = null;
+      if (test.path === 'choose') {
+        pathSelect = el('select', { 'aria-label': 'Ruta de reproducción para esta prueba' },
+          ...['C', 'B', 'A'].map((p) => el('option', { value: p, text: `Ruta ${p}: ${PATHS[p]}` })));
+      }
+      const button = el('button', { class: 'run primary', text: 'Correr', disabled: true, onclick: () => run(test, cell, pathSelect) });
+      rows.push(el('tr', {},
+        el('td', {}, el('div', { class: 'big', text: test.title }), el('div', { class: 'muted', text: test.what }), pathSelect),
+        el('td', {}, button), cell));
+    }
+    document.getElementById('tests').replaceChildren(...rows);
+  }
+
+  async function loadHistory() {
+    const items = await Phase0.getJSON('/api/echo_results');
+    const rows = [el('tr', {}, el('th', { text: 'Cuándo' }), el('th', { text: 'Prueba' }), el('th', { text: 'Ruta' }),
+      el('th', { text: 'Cancelación de eco' }), el('th', { text: 'Fragmentos de voz' }), el('th', { text: 'Veredicto' }))];
+    for (const r of items.slice(-20).reverse()) {
+      rows.push(el('tr', {}, el('td', { text: r.at.replace('_', ' ') }), el('td', { text: TITLES[r.test] || r.test }),
+        el('td', { text: r.path === 'none' ? '–' : r.path }), el('td', { text: yesNo(r.ec_actual) }),
+        el('td', { text: String(r.speech_segments) }),
+        el('td', { class: verdictClass(r.verdict), text: VERDICTS[r.verdict] || r.verdict })));
+    }
+    document.getElementById('history').replaceChildren(...rows);
+  }
+
+  document.getElementById('open-mic').addEventListener('click', async () => {
+    try {
+      await openMic(true);
+      document.getElementById('open-mic').textContent = 'Micrófono encendido';
+      document.querySelectorAll('button.run').forEach((b) => { b.disabled = false; });
+    } catch (err) {
+      document.getElementById('mic-info').textContent = `El micrófono no pudo iniciar: ${err.message}`;
+    }
+  });
+
+  renderTests();
+  await loadHistory();
+})().catch((err) => {
+  document.querySelector('main').append(Phase0.el('p', { class: 'bad', text: `La página no pudo iniciar: ${err.message}` }));
+});
+</script>
+</body>
+</html>
