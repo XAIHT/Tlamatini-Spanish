@@ -110,6 +110,10 @@ MSG_SELF_MODIFY_OFF = ("¡Listo, {name}! Self-modify está DESACTIVADO: ya no re
                        "leer, editar ni reconstruir mi propio código fuente.")
 MSG_DROP_NOT_SAVED = "Nunca guardé este mensaje en nuestro historial, {name}, así que no hay nada que descartar."
 MSG_DROP_STILL_ANSWERING = "Todavía estoy respondiendo, {name}. Vuelve a descartar el mensaje cuando termine."
+# Modo de voz (conversación sin usar las manos). Los dice la voz del navegador; nunca
+# se publican en el chat, así que ningún detector de palabras depende de ellos.
+VOICE_MODE_GREETING = "Te escucho, {name}. Háblame cuando quieras."
+VOICE_MODE_FAREWELL = "Muy bien, {name}. Dejo de escucharte."
 
 # Regex patterns for code extraction
 REGEX_NAMED_CODE_BLOCK = r'(BEGIN-CODE<<<|begin-code)([-\w./\\]+)>>>([\s\S]*?)(END-CODE|end-code)'

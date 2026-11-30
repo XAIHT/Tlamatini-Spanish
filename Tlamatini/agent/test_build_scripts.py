@@ -115,7 +115,7 @@ _NOT_THIRD_PARTY = {
     "result_to_flw",
     "flow_knowledge", "mouser_coordinates", "keyboarder_input",
     # Shared stdlib-only worker helper carried to the install root, not a pip dependency.
-    "chat_voice_settings",
+    "chat_voice_settings", "voice_mode_settings",
 }
 
 
