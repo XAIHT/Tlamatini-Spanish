@@ -36,10 +36,22 @@ distinguir pruebas de código, producción, teléfono y comprobaciones pendiente
 
 ## Enviar instrucciones desde el sitio en tu teléfono
 
+Inicia sesión con la cuenta de Google autorizada por la administración del sitio.
+Iniciar sesión por sí solo no otorga acceso remoto: el administrador gestiona ese
+permiso en la base de datos del sitio. Cada persona autorizada registra sus propias
+computadoras. Una dirección de Google no selecciona una cuenta local de Tlamatini,
+y dos personas con el mismo nombre de usuario local en computadoras distintas
+no comparten permisos.
+El sitio distingue acceso pendiente, autorizado y revocado. Tras una revocación,
+volver a iniciar sesión o recibir autorización de nuevo no reactiva la clave
+anterior de la computadora. Elimina su registro anterior, agrégala otra vez,
+guarda su nueva clave en XT y vuelve a autorizar sus cuentas locales de forma
+explícita. Las acciones ya completadas no se deshacen.
+
 1. Inicia Tlamatini normalmente en la computadora e inicia sesión en la cuenta
    deseada. Inicia **Remote-Controller** en XT y habilita la cuenta en
    **Paneles → Tlachihuani · Remote-Controller** con su contraseña actual.
-2. Inicia sesión en [Tlamatini-RC de xaiht.org](https://xaiht.org/tlamatini-rc),
+2. Inicia sesión con tu cuenta de Google autorizada en [Tlamatini-RC de xaiht.org](https://xaiht.org/tlamatini-rc),
    agrega la computadora y crea su clave de conexión. En la computadora, abre
    **XT → Services → xaiht.org → Connect…** para guardar esa clave del sitio.
    Una computadora que ya está conectada puede conservar su conexión existente.
@@ -56,6 +68,20 @@ distinguir pruebas de código, producción, teléfono y comprobaciones pendiente
    conservan el comportamiento normal de Tlamatini. Revisa las acciones pendientes
    antes de aprobarlas o rechazarlas; **Cancelar instrucción** solicita detener
    esa operación concreta.
+
+En el teléfono, usa la misma cuenta de Google que registró la computadora. La
+clave de conexión pertenece a esa computadora y a su propietario; no la compartas
+con otros usuarios. Habilitar una cuenta local no autoriza su uso desde el sitio:
+sigue siendo necesaria la selección independiente en **Accounts…** de XT. Las
+cuentas de inglés y español conservan identidades separadas aunque sus nombres
+visibles sean iguales.
+
+La página local de Remote-Controller ahora muestra primero estos pasos para el
+sitio, con un enlace directo a xaiht.org que no envía el identificador de cuenta
+local ni la contraseña. Las instrucciones opcionales del cliente directo quedan
+en una sección desplegable cerrada. Conserva el servidor local en loopback: la
+ruta del sitio usa la conexión HTTPS saliente de XT y no requiere abrir puertos
+de entrada ni configurar reenvíos en el router.
 
 La página distingue el envío en cola, la aceptación, la ejecución y la finalización.
 Conserva las solicitudes recientes del sitio y sus respuestas para la cuenta
