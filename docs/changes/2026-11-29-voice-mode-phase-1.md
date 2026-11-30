@@ -1,5 +1,7 @@
 # 2026-11-29 · Modo de voz, fase 1 — Hablar y escuchar
 
+> Última versión publicada: **[v1.99.0](2026-11-30-v1.99.0.md)**.
+
 **Qué cambia para quien lo usa:** un nuevo botón **Hablar** entre **Mic** y **Enviar** inicia
 una conversación sin usar las manos. Ella te saluda, te escucha hasta que terminas tu frase,
 envía tus palabras como un mensaje normal del chat, lee en voz alta toda su respuesta y te

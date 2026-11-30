@@ -1,7 +1,7 @@
 <!-- Tlamatini Author Banner — Angela López Mendoza -->
 # Actualizar desde disco un documento del Canvas
 
-> Última versión publicada: **[v1.97.0](changes/2026-11-21-v1.97.0.md)**.
+> Última versión publicada: **[v1.99.0](changes/2026-11-30-v1.99.0.md)**.
 
 
 ## Canvas, Views and avatar in v1.85.0

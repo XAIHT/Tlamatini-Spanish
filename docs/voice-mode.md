@@ -1,5 +1,7 @@
 # Modo de voz — habla con Tlamatini sin usar las manos
 
+> Última versión publicada: **[v1.99.0](changes/2026-11-30-v1.99.0.md)**.
+
 > **Fase 1 (Hablar y escuchar), 2026-11-29.** La prueba visible (puntos de control 1–4 y 9
 > del diseño) pasó 28 de 28 en las dos ediciones, y 35 de 35 en una computadora modesta
 > simulada (V1). La corrección del fin de turno que mostró la prueba V1 ya está escrita; su

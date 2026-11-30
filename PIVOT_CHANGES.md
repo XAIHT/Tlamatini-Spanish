@@ -8,7 +8,21 @@
 -->
 # Tlamatini — Change Pivot / Rollback Log
 
-> Última versión publicada: **[v1.97.0](docs/changes/2026-11-21-v1.97.0.md)**.
+> Última versión publicada: **[v1.99.0](docs/changes/2026-11-30-v1.99.0.md)**.
+
+## v1.99.0 — Modo de voz, configuración guiada de xaiht.org y nombres canónicos
+
+**Hablar** (entre Mic y Enviar, o Ctrl+Alt+V) mantiene una conversación sin manos por
+`/ws/voice-mode/`: el navegador envía tramas de 16 kHz sólo durante el turno del
+usuario, el Ear residente en el Python incluido (`agents/whisperer/voice_ear_worker.py`:
+Silero VAD y faster-whisper) decide el fin del turno, y las palabras pasan por el
+formulario normal del chat, nunca por una segunda vía de envío. El proceso web no
+importa ninguna biblioteca de voz y el audio nunca se escribe en disco. La página local
+de Remote-Controller empieza con la configuración del teléfono en xaiht.org. El
+ejecutor de Multi-Turn resuelve un nombre corto o con otras mayúsculas a la herramienta
+vinculada antes de que Ask Execs, el bloqueo del tutorial en vivo, la deduplicación y
+las cuotas lo evalúen. Consulta [Modo de voz](docs/voice-mode.md) y el
+[registro de la versión v1.99.0](docs/changes/2026-11-30-v1.99.0.md).
 
 ## Conversaciones desde el teléfono · revisión del 23 de noviembre
 
@@ -20,6 +34,20 @@ transporte, pero el sitio procesa el contenido; no hay cifrado de extremo a extr
 ni poscuántico en esta ruta. La instrucción/respuesta, recarga y aparición de permiso
 se comprobaron en un teléfono con la cuenta inglesa; denegación y cancelación
 siguen pendientes. Consulta [uso, límites y evidencia](docs/changes/2026-11-23-hosted-remote-prompts.md).
+
+## 2026-11-30 — Documentación de la versión publicada 1.99.0 (Tlachihuani 1.2.0)
+
+Instrucción literal: "update the complete documentation now, remember, assume there is already present the released zip files for everything with the very latest versions!!!!!!!!!!!!!!!!!!!!, remember our golden rules."
+
+Ese mismo día Angela eligió los números: "v1.99.0 and v1.2.0". **1.99.0 es la última
+versión publicada** de ambas ediciones, y la versión complementaria de Tlachihuani es
+1.2.0. Esta pasada agrega el [registro de la versión v1.99.0](docs/changes/2026-11-30-v1.99.0.md),
+lleva a 1.99.0 cada encabezado de versión actual, `package.json`, el marcador de
+autoconocimiento, el README, el libro, VERSIONING y las entradas del PDF, del PPTX y del
+atlas, y documenta el modo de voz y la configuración guiada de xaiht.org. Para
+revertirla, devuelve los encabezados y `package.json` a 1.97.0 y elimina el registro
+nuevo. Los registros históricos, la evidencia fechada, las versiones fijadas de
+dependencias y el historial de Git conservan su identidad.
 
 ## 2026-11-21 — Autorización de commit y etiqueta local 1.97.0
 

@@ -443,9 +443,9 @@ def release_statements(rel: dict, version: str) -> tuple[list[str], list[list[st
         f"**La última versión publicada es {version}.** La aplicación, las guías, "
         "el dossier PDF y la presentación utilizan esta única versión.",
         f"Esta guía documenta el árbol de trabajo revisado a partir del commit `{rel['head_short']}` y las funciones "
-        "de la versión completa: Canvas multidocumento, instantáneas explícitas de contexto, navegación "
-        "de Interactor entre documentos, la retirada de Comandos de voz del Catálogo de prompts, el control "
-        "remoto de Tlamatini-RC y los cambios de canvas, voz y ejecución de 1.93.5.",
+        "de la versión completa: modo de voz, configuración guiada de xaiht.org, nombres canónicos para Ask Execs, "
+        "las correcciones de PDFer, PPTXer, LaTeXer y Torrenter, el Canvas multidocumento, el control "
+        "remoto de Tlamatini-RC y los cambios incluidos de canvas, voz y ejecución.",
     ]
     points = [("Última versión publicada", version),
               ("Commit base inspeccionado", rel["head_short"]),
@@ -609,6 +609,26 @@ def serialize(facts: dict) -> dict:
     return data
 
 
+# Registros fechados que llevan un bloque ```json dossier-chapter. El registro del 23 de
+# noviembre pide que sus secciones amplíen el capítulo de arquitectura cada vez que se
+# regenera el dossier, lo que conserva los nueve capítulos y la diapositiva de contenido.
+DATED_CHAPTER_RECORDS = ("docs/changes/2026-11-23-hosted-remote-prompts.md",)
+
+
+def extend_with_dated_chapters(chapters: list) -> None:
+    from dossier_content import Section
+
+    target = next(chapter for chapter in chapters if chapter.key == "architecture")
+    for rel in DATED_CHAPTER_RECORDS:
+        text = (REPO_ROOT / rel).read_text(encoding="utf-8")
+        match = re.search(r"```json dossier-chapter\s*\n(.*?)\n```", text, re.S)
+        if not match:
+            raise SystemExit(f"No dossier-chapter block in {rel}")
+        for item in json.loads(match.group(1))["sections"]:
+            target.sections.append(Section(item["key"], item["kicker"], item["title"], item["lede"],
+                                           points=[(name, detail) for name, detail in item["points"]]))
+
+
 def main() -> None:
     from dossier_content import build_chapters, validate_families
     from dossier_pdf import build_pdf
@@ -620,6 +640,7 @@ def main() -> None:
     facts = collect_facts()
     validate_families(facts["agents_list"])
     chapters = build_chapters(facts)
+    extend_with_dated_chapters(chapters)
     TREE_OUTPUT.write_text(facts["tree_text"], encoding="utf-8")
     CONTEXT_OUTPUT.write_text(json.dumps(serialize(facts), indent=2, default=str), encoding="utf-8")
     print("Rendering the complete PDF dossier...", flush=True)

@@ -1,5 +1,14 @@
 <!-- THE USER IS ANGELA, A WOMAN — always address her by name. -->
-> Última versión publicada: **[v1.97.0](../../docs/changes/2026-11-21-v1.97.0.md)**.
+> Última versión publicada: **[v1.99.0](../../docs/changes/2026-11-30-v1.99.0.md)**.
+
+## v1.99.0 — Modo de voz y configuración guiada de xaiht.org
+
+**Hablar** (Ctrl+Alt+V) mantiene una conversación sin manos por `/ws/voice-mode/` y un
+Ear residente en el Python incluido; las palabras pasan sólo por el formulario normal del
+chat y el audio nunca se escribe en disco. La página de Remote-Controller empieza con la
+configuración del teléfono en xaiht.org. Las compuertas evalúan el nombre canónico de la
+herramienta. Consulta [Modo de voz](../../docs/voice-mode.md) y
+[el registro de v1.99.0](../../docs/changes/2026-11-30-v1.99.0.md).
 
 ## Incluido desde v1.96.1 — Comandos de voz sale del Catálogo de prompts
 

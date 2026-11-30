@@ -8,7 +8,23 @@
 -->
 # Tlamatini — Gotchas, Build/Lint, Roadmap, Work Style
 
-> Última versión publicada: **[v1.97.0](../changes/2026-11-21-v1.97.0.md)**.
+> Última versión publicada: **[v1.99.0](../changes/2026-11-30-v1.99.0.md)**.
+
+## Modo de voz: fallos que hay que evitar (v1.99.0)
+
+- Los navegadores niegan el micrófono a páginas `http://` abiertas desde otra
+  computadora: el modo de voz funciona en `localhost` o con HTTPS. **Mic** graba el
+  micrófono de la computadora de Tlamatini; **Hablar** graba el del dispositivo que
+  muestra la página.
+- Nunca agregues una segunda vía de envío ni importes una biblioteca de voz en el proceso
+  web; el Ear es el único reconocedor y el formulario normal del chat el único envío.
+- Una sesión activa por proceso web: una segunda pestaña toma el modo de voz (código de
+  cierre 4409) y la primera lo avisa.
+- En una computadora lenta la revisión de palabras puede rebasar su ventana; el Ear la
+  espera en lugar de decodificar dos veces. Conserva la comprobación de una sola
+  decodificación en la prueba visible V1.
+- Las compuertas evalúan el nombre canónico de la herramienta. Un nombre corto como
+  `executer` debe resolverse antes de Ask Execs, o evita su aprobación.
 
 ## Evitar regresiones del Canvas con varios documentos
 

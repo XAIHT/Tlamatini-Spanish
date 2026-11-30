@@ -286,6 +286,67 @@ def wizard_section(section):
 
 def release_sections(section, facts):
     return [
+        section("release1990_voice", f"PUBLICADO · v{facts['version']}", "Habla con ella sin usar las manos",
+                "El modo de voz convierte el chat en una conversación hablada que sigue la vía normal del chat.",
+                body=[
+                    "Hablar, el botón entre Mic y Enviar, o Ctrl+Alt+V inicia la conversación. Ella saluda, "
+                    "escucha hasta que termina la frase, envía las palabras como un mensaje normal del chat con "
+                    "las opciones actuales de la barra, lee toda la respuesta en voz alta y vuelve a escuchar. "
+                    "Esc termina, M silencia, la barra espaciadora salta el resto y \"Adiós, Tlamatini\" se despide.",
+                    "El navegador envía tramas de 16 kHz por /ws/voice-mode/ sólo durante el turno del usuario. "
+                    "Un Ear residente con el Python incluido usa la detección de voz de Silero y el modelo Whisper "
+                    "que ya usa Mic para decidir el fin del turno y escribir las palabras. El proceso web no "
+                    "importa bibliotecas de voz, el audio nunca se escribe en disco y no se agregaron "
+                    "migraciones ni dependencias.",
+                    "Verificado el 29 de noviembre de 2026: la prueba visible pasó 28 de 28 controles en cada "
+                    "edición y 35 de 35 en una computadora modesta simulada (4 núcleos, 8 GB, sin tarjeta "
+                    "gráfica). La corrección del fin de turno que mostró esa prueba ya está escrita; su nueva "
+                    "prueba visible está pendiente.",
+                ], deck_points=[
+                    ("Iniciar", "Hablar entre Mic y Enviar, o Ctrl+Alt+V."),
+                    ("Turno", "Escucha, envía como mensaje, lee la respuesta y vuelve a escuchar."),
+                    ("Privacidad", "Reconocimiento local; el audio se queda en memoria."),
+                    ("Evidencia", "28/28 por edición; 35/35 en una computadora modesta antes de la corrección."),
+                ]),
+        section("release1990_remote", f"PUBLICADO · v{facts['version']}", "Prompts del teléfono para una cuenta autorizada",
+                "La página local de Remote-Controller empieza con la configuración del teléfono en xaiht.org.",
+                body=[
+                    "Una cuenta de Tlamatini autorizada explícitamente y lista puede recibir prompts de "
+                    "xaiht.org mediante XT y Remote-Controller, con solicitudes y respuestas conservadas, "
+                    "aprobaciones y respuestas largas vinculadas a la cuenta. Paneles → Tlachihuani · "
+                    "Remote-Controller muestra primero la configuración del teléfono; los pasos del cliente "
+                    "directo quedan en una sección plegada.",
+                    "HTTPS protege el transporte, pero el sitio procesa el contenido: la ruta no tiene cifrado "
+                    "de extremo a extremo ni poscuántico, y envía texto, no el audio del teléfono. Tlachihuani "
+                    "v1.2.0 conserva la clave y las aprobaciones de una computadora mientras su solicitud de "
+                    "acceso está pendiente, y revoca los permisos locales sólo cuando xaiht.org retira el acceso.",
+                ], deck_points=[
+                    ("Ruta", "Teléfono, xaiht.org, XT, Remote-Controller y la cuenta elegida."),
+                    ("Configuración", "La página local empieza con los pasos de xaiht.org."),
+                    ("Privacidad", "Transporte HTTPS; sin cifrado de extremo a extremo."),
+                    ("Complemento", "Tlachihuani v1.2.0 maneja el acceso pendiente y retirado."),
+                ]),
+        section("release1990_safety", f"PUBLICADO · v{facts['version']}", "Se evalúa la herramienta que realmente se ejecuta",
+                "Los nombres cortos, los glifos que faltan y los medios demasiado grandes ya no se escapan.",
+                body=[
+                    "Cuando un modelo llama a un agente envuelto con un nombre corto o con otras mayúsculas, el "
+                    "ejecutor lo resuelve a la herramienta vinculada antes de que Ask Execs, el bloqueo del "
+                    "tutorial en vivo, la deduplicación y las cuotas lo evalúen, así que un nombre corto no puede "
+                    "evitar una aprobación.",
+                    "PDFer dibuja un carácter que la fuente elegida no tiene con una fuente instalada que sí lo "
+                    "tiene; un carácter que ninguna fuente puede dibujar se imprime como U+FFFD y hace fallar la "
+                    "auditoría de diseño. En PPTXer, las imágenes y los videos en modo contain caben en su cuadro. "
+                    "El espacio de trabajo de Torrenter actualiza una solicitud a la vez y espera más tras un "
+                    "fallo. LaTeXer deja que el cuerpo recibido defina sus encabezados, agrega espaciado compacto "
+                    "a los documentos con estilo, evita la duplicación de saltos de línea de Windows y recompila "
+                    "hasta que las referencias se estabilizan; sus pruebas pasaron 587 de 587 por edición el 28 "
+                    "de noviembre.",
+                ], deck_points=[
+                    ("Aprobaciones", "Ask Execs ve el nombre canónico."),
+                    ("PDFer", "Los glifos que faltan usan otra fuente o fallan la auditoría."),
+                    ("PPTXer", "Los medios en modo contain caben en su cuadro."),
+                    ("LaTeXer", "Estructura del cuerpo, espaciado compacto y referencias estables."),
+                ]),
         section("release1970_canvas", f"PUBLICADO · v{facts['version']}", "Varios documentos, contexto explícito y cambios seguros",
                 "Los Canvas en inglés y español comparten el modelo de documentos y ofrecen controles localizados.",
                 body=[

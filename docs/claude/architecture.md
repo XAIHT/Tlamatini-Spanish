@@ -8,7 +8,25 @@
 -->
 # Tlamatini — Architecture & Core Systems
 
-> Última versión publicada: **[v1.97.0](../changes/2026-11-21-v1.97.0.md)**.
+> Última versión publicada: **[v1.99.0](../changes/2026-11-30-v1.99.0.md)**.
+
+## Modo de voz — `/ws/voice-mode/` y el Ear residente (v1.99.0)
+
+| Pieza | Dónde | Función |
+|---|---|---|
+| Navegador | `voice_mode.js`, `voice_mode_capture_worklet.js` | Botón Hablar y escenario; tramas AudioWorklet de 16 kHz mono con una cabecera `TV` de 16 bytes |
+| Socket | `voice_mode_consumer.py` en `/ws/voice-mode/` | Autenticado por sesión; una sesión activa por proceso web; códigos de cierre 4401/4403/4409/4413/4429 |
+| Runtime | `voice_mode_runtime.py` | Inicia el Ear residente con el Python incluido, en bucle local y con un token de un solo uso |
+| Ear | `agents/whisperer/voice_ear_worker.py` | Silero VAD, `Endpointer` y faster-whisper con el modelo de Whisperer; la tarjeta gráfica cuando funciona, si no el procesador |
+| Ajustes | `voice_mode_settings.py` | Tramas, formato de transmisión, presets y reglas de palabras; sólo biblioteca estándar, copiado a la raíz de instalación |
+
+Las tramas llegan al servidor sólo durante el turno del usuario (semidúplex). Las
+palabras finales se envían por el formulario normal del chat, así que el historial, las
+casillas y las compuertas no cambian. El proceso web nunca importa una biblioteca de voz;
+el audio nunca se escribe en disco y el log registra duraciones y tiempos, no palabras.
+En una computadora pequeña el Ear usa como máximo cuatro hilos, deja un núcleo libre y
+corre por debajo de la prioridad normal. No se agregaron migraciones ni dependencias.
+Consulta [Modo de voz](../voice-mode.md) y el [registro de la versión v1.99.0](../changes/2026-11-30-v1.99.0.md).
 
 ## Conversaciones desde el teléfono · revisión del 23 de noviembre
 

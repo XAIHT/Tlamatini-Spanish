@@ -8,7 +8,19 @@
 -->
 # Tlamatini — Frontend Architecture
 
-> Última versión publicada: **[v1.97.0](../changes/2026-11-21-v1.97.0.md)**.
+> Última versión publicada: **[v1.99.0](../changes/2026-11-30-v1.99.0.md)**.
+
+## Modo de voz — el botón Hablar y su escenario (v1.99.0)
+
+`voice_mode.js` controla el botón perlado **Hablar** entre Mic y Enviar, Ctrl+Alt+V y el
+escenario (Te escucho…, silencio, fin). `voice_mode.css` se carga antes de
+`dialog_theme.css`; el script se carga después de `chat_dictation.js`, y
+`agent_page_layout.js` cuenta el escenario en la altura del compositor. Las palabras
+habladas pasan por el formulario existente del chat; la insignia 🎙 hablado sólo vive en
+la página. Mic espera mientras el modo de voz está activo y el avatar se queda callado
+mientras el modo de voz habla por sí mismo. Las respuestas usan la voz compartida del
+navegador; el código y las tablas no se leen. Teclas: Esc termina, M silencia, la barra
+espaciadora salta. Consulta [Modo de voz](../voice-mode.md).
 
 ## Canvas con varios documentos: estado y controles actuales
 

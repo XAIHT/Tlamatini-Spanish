@@ -32,7 +32,21 @@ traducción anteriores que introduzcan diferencias de comportamiento.
 
 # Tlamatini instructions for Codex and every coding agent
 
-> Última versión publicada: **[v1.97.0](docs/changes/2026-11-21-v1.97.0.md)**.
+> Última versión publicada: **[v1.99.0](docs/changes/2026-11-30-v1.99.0.md)**.
+
+## v1.99.0 — Modo de voz, configuración guiada de xaiht.org y nombres canónicos
+
+**Hablar** (entre Mic y Enviar, o Ctrl+Alt+V) mantiene una conversación sin manos por
+`/ws/voice-mode/`: el navegador envía tramas de 16 kHz sólo durante el turno del
+usuario, el Ear residente en el Python incluido (`agents/whisperer/voice_ear_worker.py`:
+Silero VAD y faster-whisper) decide el fin del turno, y las palabras pasan por el
+formulario normal del chat, nunca por una segunda vía de envío. El proceso web no
+importa ninguna biblioteca de voz y el audio nunca se escribe en disco. La página local
+de Remote-Controller empieza con la configuración del teléfono en xaiht.org. El
+ejecutor de Multi-Turn resuelve un nombre corto o con otras mayúsculas a la herramienta
+vinculada antes de que Ask Execs, el bloqueo del tutorial en vivo, la deduplicación y
+las cuotas lo evalúen. Consulta [Modo de voz](docs/voice-mode.md) y el
+[registro de la versión v1.99.0](docs/changes/2026-11-30-v1.99.0.md).
 
 ## Contrato actual del Canvas con varios documentos
 
@@ -52,7 +66,7 @@ traducción anteriores que introduzcan diferencias de comportamiento.
   de resultados tardíos y aislamiento de cuenta; no aplicar texto a otra pestaña.
 - Incluir gestor, estilos, adaptadores y `canvas_documents_context.py` en recursos
   estáticos, importaciones y copia del código. No añadir agentes ni migraciones
-  por este módulo. Versión actual publicada: **1.97.0**.
+  por este módulo. Versión actual publicada: **1.99.0**.
 
 Contrato y comprobaciones: [pestañas del Canvas](docs/changes/2026-11-21-canvas-document-tabs.md)
 y [guía de edición](docs/canvas-editing.md).
@@ -392,7 +406,7 @@ Contract: [CLAUDE.md](CLAUDE.md) → *Self-modify*,
 for every page: each dropped file is recognised by its bytes and sent to its own mechanism, so an MCP
 .json imports everywhere and never errors, opens as text or navigates away."* It was published on GitHub
 on 2026-10-14 ("Tlamatini Release v1.83.0 Win11x64", marked Latest), so self-update delivered `v1.83.0` then;
-that historical runtime version was `1.83.0`. La versión actual es `v1.97.0`. `v1.83.0` carried everything in `v1.82.0` plus the three
+that historical runtime version was `1.83.0`. La versión actual es `v1.99.0`. `v1.83.0` carried everything in `v1.82.0` plus the three
 changes below. `v1.83.0` added no migration after 0213 (0214 arrived in v1.87.0); the frontend has 60 JS modules and 26
 stylesheets, and the live `STATIC_VERSION` cache suffix is now `-agent-catalog-1-quality-cleanup-1-usage-status-2`.
 

@@ -8,7 +8,21 @@
 -->
 # Tlamatini — Multi-Turn Mode, Create Flow, Parametrizer Sections
 
-> Última versión publicada: **[v1.97.0](../changes/2026-11-21-v1.97.0.md)**.
+> Última versión publicada: **[v1.99.0](../changes/2026-11-30-v1.99.0.md)**.
+
+## v1.99.0 — Modo de voz, configuración guiada de xaiht.org y nombres canónicos
+
+**Hablar** (entre Mic y Enviar, o Ctrl+Alt+V) mantiene una conversación sin manos por
+`/ws/voice-mode/`: el navegador envía tramas de 16 kHz sólo durante el turno del
+usuario, el Ear residente en el Python incluido (`agents/whisperer/voice_ear_worker.py`:
+Silero VAD y faster-whisper) decide el fin del turno, y las palabras pasan por el
+formulario normal del chat, nunca por una segunda vía de envío. El proceso web no
+importa ninguna biblioteca de voz y el audio nunca se escribe en disco. La página local
+de Remote-Controller empieza con la configuración del teléfono en xaiht.org. El
+ejecutor de Multi-Turn resuelve un nombre corto o con otras mayúsculas a la herramienta
+vinculada antes de que Ask Execs, el bloqueo del tutorial en vivo, la deduplicación y
+las cuotas lo evalúen. Consulta [Modo de voz](../voice-mode.md) y el
+[registro de la versión v1.99.0](../changes/2026-11-30-v1.99.0.md).
 
 ## Conversaciones desde el teléfono · revisión del 23 de noviembre
 
