@@ -54,6 +54,18 @@ vinculada antes de que Ask Execs, el bloqueo del tutorial en vivo, la deduplicac
 las cuotas lo evalúen. Consulta [Modo de voz](docs/voice-mode.md) y el
 [registro de la versión v1.99.0](docs/changes/2026-11-30-v1.99.0.md).
 
+## Steering — escribir mientras ella trabaja (1 de diciembre de 2026, en `main` después de v1.99.0)
+
+Mientras corre una solicitud del chat, el cuadro de mensaje sigue abierto. Enter pone el
+mensaje en la caja de la cuenta en `agent/steering.py`: con Multi-Turn, `_read_steers()` se lo
+da al modelo en el siguiente paso (y una vez más antes de la respuesta final); sin Multi-Turn
+se envía como la siguiente solicitud. "alto" solo funciona como Cancelar, y Cancelar devuelve
+las palabras en espera. Las solicitudes del teléfono dejan el steering apagado
+(`RemoteConsumer.STEERING = False`). Mantén la tarjeta de un mensaje leído como solo dibujo,
+para que Cancelar nunca se vuelva Enviar antes de tiempo, y ejecuta `collectstatic` después de
+cambiar los scripts del chat. Consulta [Guiar a Tlamatini](docs/steering.md) y el
+[registro del cambio](docs/changes/2026-12-01-steering.md).
+
 ## Contrato actual del Canvas con varios documentos
 
 - Mantener hasta 32 pestañas con identidad y revisión propias; conservar texto,

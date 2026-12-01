@@ -22,6 +22,22 @@ mientras el modo de voz habla por sí mismo. Las respuestas usan la voz comparti
 navegador; el código y las tablas no se leen. Teclas: Esc termina, M silencia, la barra
 espaciadora salta. Consulta [Modo de voz](../voice-mode.md).
 
+## Steering — el cuadro de mensaje sigue abierto mientras ella trabaja (1 de diciembre de 2026)
+
+`chat_steering.js` (`window.TlamatiniSteering`) abre el cuadro cuando empieza una solicitud
+(`openComposer()` en las ramas de solicitud de `agent_page_chat.js` y en
+`TlamatiniChat.explainCanvas`; nunca al cargar un contexto) y lo cierra en
+`enableControlsAfterOperation()`. Enter va a `sendFromInput()` solo cuando se cumple
+`canSteer()`: el socket está abierto, corre una operación larga, no se carga un contexto, la
+solicitud no se canceló y el botón dice Cancelar. Una palabra de alto sola llama a
+`TlamatiniChat.cancelRun()`, que ejecuta `cancelCurrentRequest()` (el cuerpo de Cancelar,
+sacado de `onsubmit`) sin el diálogo. `onmessage` atiende los marcos `steer-update` por
+separado y termina ahí. La tarjeta de un mensaje leído la dibuja `TlamatiniSteeredCard` con
+`buildingInitial = true` (solo dibujo), así que la rama general no puede convertir el botón
+Cancelar en Enviar. `#steer-queue` contiene las fichas y cuenta en `computeFormMinHeight()` y
+en el ResizeObserver del cuadro; `chat_steering.css` se carga antes de `dialog_theme.css`.
+Consulta [Guiar a Tlamatini](../steering.md).
+
 ## Canvas con varios documentos: estado y controles actuales
 
 `agent_page_canvas_tabs.js` y `canvas_tabs.css` añaden la barra de hasta 32

@@ -24,6 +24,21 @@ vinculada antes de que Ask Execs, el bloqueo del tutorial en vivo, la deduplicac
 las cuotas lo evalúen. Consulta [Modo de voz](../voice-mode.md) y el
 [registro de la versión v1.99.0](../changes/2026-11-30-v1.99.0.md).
 
+## Steering — mensajes escritos mientras ella trabaja (1 de diciembre de 2026, en `main` después de v1.99.0)
+
+Mientras corre una solicitud del chat, la página deja abierto el cuadro de mensaje y envía lo
+que escribe el usuario como marcos `steer`; `AgentConsumer` los pone en la
+`steering.SteerBox` de la cuenta. `MultiTurnToolAgentExecutor._read_steers()` vacía la cola al
+inicio de cada paso y una vez más antes de devolver la respuesta final (un mensaje tardío
+recibe un paso más), y agrega un `HumanMessage` hecho por `steering.text_for_model()`. La
+lectura se guarda en el historial y se avisa a la página (`steer-update`, estado `read`). Sin
+Multi-Turn, y durante Explicar la selección, no hay pasos: `_run_steer_followups()` envía los
+mensajes en espera como una sola solicitud siguiente, con las opciones de la barra del último.
+Un mensaje que es solo una palabra de alto se vuelve `cancel-current`, y Cancelar devuelve los
+mensajes en espera. Las solicitudes del teléfono (`RemoteConsumer.STEERING = False`) nunca
+abren una caja. Conserva la lectura antes del paso final y el `close_if_empty()` atómico:
+existen para que ningún mensaje se pierda. Consulta [Guiar a Tlamatini](../steering.md).
+
 ## Conversaciones desde el teléfono · revisión del 23 de noviembre
 
 El sitio **xaiht.org → Tlamatini-RC** envía instrucciones a una cuenta local
