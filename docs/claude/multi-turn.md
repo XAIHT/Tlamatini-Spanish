@@ -8,9 +8,24 @@
 -->
 # Tlamatini — Multi-Turn Mode, Create Flow, Parametrizer Sections
 
-> Última versión publicada: **[v1.99.0](../changes/2026-11-30-v1.99.0.md)**.
+> Última versión publicada: **[v1.100.0](../changes/2026-12-01-v1.100.0.md)**.
 
-## v1.99.0 — Modo de voz, configuración guiada de xaiht.org y nombres canónicos
+## v1.100.0 — Steering y respuestas del modo de voz oración por oración
+
+Mientras corre una solicitud del chat, el cuadro de mensaje sigue abierto: Enter pone un
+mensaje en la cola de `agent/steering.py` y el ejecutor de Multi-Turn lo lee en su
+siguiente paso (consulta [Steering](../steering.md)). En el modo de voz con Multi-Turn
+desactivado, un turno hablado toma la vía de conversación (`agent/voice_brain.py`): la
+respuesta pasa por `agent/voice_speakable.py` (divide en oraciones y quita lo que no debe
+leerse) hacia el Mouth residente (`agents/talker/voice_mouth_worker.py`), que dice cada
+oración con Kokoro en la tarjeta gráfica o, si no, con Supertonic en el procesador; si no,
+la página usa la voz del navegador. Las tramas de voz llegan a la página por
+`/ws/voice-mode/` y suenan con Web Audio. Las versiones instaladas hablan con la voz del
+navegador mientras los archivos de voz no se empaqueten. Con Multi-Turn activado, un turno
+hablado sigue pasando por la cadena completa. Consulta [Modo de voz](../voice-mode.md) y el
+[registro de la versión v1.100.0](../changes/2026-12-01-v1.100.0.md).
+
+## Incluido desde v1.99.0 — Modo de voz, configuración guiada de xaiht.org y nombres canónicos
 
 **Hablar** (entre Mic y Enviar, o Ctrl+Alt+V) mantiene una conversación sin manos por
 `/ws/voice-mode/`: el navegador envía tramas de 16 kHz sólo durante el turno del
@@ -24,7 +39,7 @@ vinculada antes de que Ask Execs, el bloqueo del tutorial en vivo, la deduplicac
 las cuotas lo evalúen. Consulta [Modo de voz](../voice-mode.md) y el
 [registro de la versión v1.99.0](../changes/2026-11-30-v1.99.0.md).
 
-## Steering — mensajes escritos mientras ella trabaja (1 de diciembre de 2026, en `main` después de v1.99.0)
+## Steering — mensajes escritos mientras ella trabaja (v1.100.0)
 
 Mientras corre una solicitud del chat, la página deja abierto el cuadro de mensaje y envía lo
 que escribe el usuario como marcos `steer`; `AgentConsumer` los pone en la

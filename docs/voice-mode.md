@@ -1,11 +1,11 @@
 # Modo de voz — habla con Tlamatini sin usar las manos
 
-> Última versión publicada: **[v1.99.0](changes/2026-11-30-v1.99.0.md)**.
+> Última versión publicada: **[v1.100.0](changes/2026-12-01-v1.100.0.md)**.
 
 > **Fase 1 (Hablar y escuchar), 2026-11-29.** La prueba visible (puntos de control 1–4 y 9
 > del diseño) pasó 28 de 28 en las dos ediciones, y 35 de 35 en una computadora modesta
-> simulada (V1). La corrección del fin de turno que mostró la prueba V1 ya está escrita; su
-> prueba visible está pendiente.
+> simulada (V1). La corrección del fin de turno que mostró la prueba V1 pasó su
+> prueba visible: 37 de 37 en las dos ediciones.
 
 ## Cómo se usa
 
@@ -17,8 +17,8 @@
    usan las opciones de la barra que ya tienes (Multi-Turn, ACPX, Ask Execs,
    Step-by-Step...). Mientras la página siga abierta, tu burbuja muestra una pequeña
    insignia **🎙 hablado**.
-4. Ella lee en voz alta toda su respuesta con su voz habitual del navegador (solo voz
-   femenina). El código y las tablas se quedan en la pantalla y no se leen. Después te
+4. Ella lee su respuesta en voz alta, oración por oración con Multi-Turn desactivado
+   (ver abajo). El código y las tablas se quedan en la pantalla y no se leen. Después te
    vuelve a escuchar.
 
 | Tecla / palabras | Qué pasa |
@@ -30,6 +30,19 @@
 | *"Adiós, Tlamatini"* / *"Goodbye, Tlamatini"* | Termina el modo de voz con una despedida |
 
 También termina solo después de **cinco minutos de silencio** o de **una hora**.
+
+## Respuestas habladas oración por oración (v1.100.0)
+
+Con **Multi-Turn desactivado**, una pregunta hablada toma una vía de conversación corta:
+ella empieza a hablar en cuanto escribe su primera oración y sigue oración por oración.
+Su propia voz neuronal (Bella en inglés, Dora en español; Kokoro en la tarjeta gráfica o
+Supertonic en el procesador) habla donde está instalada. Si no, la voz del navegador lee
+cada oración, y la página cambia a ella sola si su voz deja de responder. Un checkout de
+código fuente toma su voz del entorno de voz de la fase 0; las versiones instaladas usan la
+voz del navegador mientras los archivos de voz no se empaqueten. Con **Multi-Turn
+activado**, la pregunta pasa por la cadena completa y sus herramientas, y ella lee toda la
+respuesta cuando termina. Prueba visible, 2026-12-01: 36 de 36 en cada edición; su voz
+empezó unos 3.6 s después de terminar la pregunta.
 
 ## Dónde funciona
 

@@ -1,6 +1,6 @@
 # `test/` — unit tests
 
-> Última versión publicada: **[v1.99.0](../../../../../../docs/changes/2026-11-30-v1.99.0.md)**.
+> Última versión publicada: **[v1.100.0](../../../../../../docs/changes/2026-12-01-v1.100.0.md)**.
 
 
 PlatformIO's test runner (Unity) picks up tests from this directory. Run them with:

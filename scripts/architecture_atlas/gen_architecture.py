@@ -2267,58 +2267,34 @@ def sheet_torrenter():
 
 
 def sheet_current_release():
-    sh = new_sheet("Canvas, voz y ejecución",
+    sh = new_sheet('Steering y respuestas habladas',
                    f"Última versión publicada {TAG}", "presentation")
     cards = [
-    [
-        "Explicar selección",
-        "Lpresentation",
-        [
-            "El botón captura los rangos actuales sin guardar. Ninguna combinación de casillas del chat desactiva esta explicación.",
-            "Una selección pequeña excluye el resto de un documento grande. Se conservan el borrador del chat y la selección."
-        ]
-    ],
-    [
-        "Captura de salida de Executer",
-        "Lplatform",
-        [
-            "El script bloqueante captura stdout/stderr en archivos únicos y espera únicamente al proceso directo del script.",
-            "Los hijos START pueden seguir activos. Los comandos directos siguen bloqueando. El resultado es fijo; los archivos reciben escrituras posteriores."
-        ]
-    ],
-    [
-        "Voz al minimizar",
-        "Ltransport",
-        [
-            "La voz del navegador continúa con la página cubierta o minimizada; Windows recibe el texto si el navegador falla.",
-            "Detener y silenciar cancelan la cola de la cuenta. Cerrar la página transfiere el chat pendiente, no la narración didáctica."
-        ]
-    ],
-    [
-        "Estado y entrega de descargas",
-        "Lintegration",
-        [
-            "Jobs permite ordenar, seguir el progreso y consultar rutas verificadas. La reconexión sigue el mismo trabajo.",
-            "Pausar/detener la descarga termina la espera. Los plazos solo terminan la espera; se recuperan credenciales y fallos transitorios."
-        ]
-    ],
-    [
-        "Directorios y creación de cuentas",
-        "Lintelligence",
-        [
-            "Una pregunta exclusiva por directorios disponibles devuelve las raíces autorizadas sin explorar el disco ni consultar un clasificador.",
-            "La tarjeta conocida abre createuserconsole con esta instancia; HECHO verifica la cuenta administrativa nueva persistida."
-        ]
-    ],
-    [
-        "Verificación registrada",
-        "Lquality",
-        [
-            "12 de noviembre: 58 pruebas de canvas y 256 combinaciones de casillas por edición; 65 pruebas relacionadas con Executer por edición.",
-            "Mismo ejecutable Rust: resultado en unos 5 segundos con el cubo activo. La entrega posterior de la respuesta sigue sin diagnóstico."
-        ]
+        ['Steering mientras trabaja', 'Lpresentation', [
+            'El cuadro de mensaje sigue abierto durante una solicitud; Enter pone el texto en la cola de steering de la cuenta.',
+            'Los mensajes en espera se ven como fichas; Cancelar los devuelve y las solicitudes del teléfono no usan steering.',
+        ]],
+        ['Multi-Turn lee cada mensaje', 'Lintelligence', [
+            'El ejecutor lee los mensajes en cola en cada paso y una vez más antes de la respuesta final; ninguno se pierde.',
+            'Sin Multi-Turn el mensaje corre como la siguiente solicitud; un mensaje que sólo dice alto funciona como Cancelar.',
+        ]],
+        ['Vía de conversación', 'Ltransport', [
+            'Con Multi-Turn desactivado, un turno hablado transmite la respuesta del modelo con los últimos 8 mensajes.',
+            'Un filtro de texto hablable la corta en oraciones y quita código, tablas, enlaces y marcado antes de hablar.',
+        ]],
+        ['Su propia voz', 'Lplatform', [
+            'El Mouth residente dice cada oración con Kokoro en la tarjeta gráfica o, si no, con Supertonic en el procesador.',
+            'Sólo voces femeninas (Bella, Dora); tramas de 24 kHz llegan por el socket del modo de voz y suenan con Web Audio.',
+        ]],
+        ['Respaldo con la voz del navegador', 'Lintegration', [
+            'Una oración sin sonido en 10 s, o un Mouth perdido, la lee la voz del navegador.',
+            'Las versiones instaladas usan la voz del navegador hasta empaquetar los archivos de voz; el código fuente usa las voces de la fase 0.',
+        ]],
+        ['Verificación registrada', 'Lquality', [
+            '1 de diciembre: la prueba visible de steering pasó 22/22 y la del modo de voz 36/36, en cada edición.',
+            'Su voz empezó unos 3.6 s después de terminar la pregunta; Kokoro en CUDA respondió en 3.4-4.7 s ya caliente.',
+        ]],
     ]
-]
     for i, (title, color, lines) in enumerate(cards):
         box(sh.body, 12 if i % 2 == 0 else 215, TOP - 82 * (i // 2),
             193, color, title, lines, h=72, size=14, tsize=14)

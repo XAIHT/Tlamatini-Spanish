@@ -8,9 +8,24 @@
 -->
 # Tlamatini — Recent Fixes / Gotchas (archived fix log)
 
-> Última versión publicada: **[v1.99.0](../changes/2026-11-30-v1.99.0.md)**.
+> Última versión publicada: **[v1.100.0](../changes/2026-12-01-v1.100.0.md)**.
 
-## v1.99.0 — Modo de voz, configuración guiada de xaiht.org y nombres canónicos
+## v1.100.0 — Steering y respuestas del modo de voz oración por oración
+
+Mientras corre una solicitud del chat, el cuadro de mensaje sigue abierto: Enter pone un
+mensaje en la cola de `agent/steering.py` y el ejecutor de Multi-Turn lo lee en su
+siguiente paso (consulta [Steering](../steering.md)). En el modo de voz con Multi-Turn
+desactivado, un turno hablado toma la vía de conversación (`agent/voice_brain.py`): la
+respuesta pasa por `agent/voice_speakable.py` (divide en oraciones y quita lo que no debe
+leerse) hacia el Mouth residente (`agents/talker/voice_mouth_worker.py`), que dice cada
+oración con Kokoro en la tarjeta gráfica o, si no, con Supertonic en el procesador; si no,
+la página usa la voz del navegador. Las tramas de voz llegan a la página por
+`/ws/voice-mode/` y suenan con Web Audio. Las versiones instaladas hablan con la voz del
+navegador mientras los archivos de voz no se empaqueten. Con Multi-Turn activado, un turno
+hablado sigue pasando por la cadena completa. Consulta [Modo de voz](../voice-mode.md) y el
+[registro de la versión v1.100.0](../changes/2026-12-01-v1.100.0.md).
+
+## Incluido desde v1.99.0 — Modo de voz, configuración guiada de xaiht.org y nombres canónicos
 
 **Hablar** (entre Mic y Enviar, o Ctrl+Alt+V) mantiene una conversación sin manos por
 `/ws/voice-mode/`: el navegador envía tramas de 16 kHz sólo durante el turno del
@@ -23,6 +38,21 @@ ejecutor de Multi-Turn resuelve un nombre corto o con otras mayúsculas a la her
 vinculada antes de que Ask Execs, el bloqueo del tutorial en vivo, la deduplicación y
 las cuotas lo evalúen. Consulta [Modo de voz](../voice-mode.md) y el
 [registro de la versión v1.99.0](../changes/2026-11-30-v1.99.0.md).
+
+## 2026-12-01 — Correcciones incluidas en v1.100.0
+
+- **El saludo nunca se decía.** El Mouth guardaba "ningún turno omitido todavía" como 0, y
+  su saludo es el turno 0, así que se descartaba como omitido. Ahora es −1
+  (`test_her_greeting_is_turn_zero_and_is_spoken_unless_it_was_skipped`), y la página usa
+  la voz del navegador cuando una oración no trae sonido en 10 s.
+- **Las líneas `[VOICE-BRAIN]` nunca llegaban a `tlamatini.log`.** `agent.voice_brain` no
+  tenía entrada en `LOGGING` y el nivel raíz es WARNING. Ahora la tiene, en las dos
+  ediciones; la prueba visible revisa la línea.
+- **Una lista se leía como una sola oración larga.** El sanitizador de texto hablable
+  termina cada elemento de lista como oración, así que ella hace pausa entre elementos.
+- **Bibliotecas nativas escribían caracteres anchos en el registro.** El Mouth pone el
+  nivel de registro de onnxruntime en errores, y el runtime quita los caracteres NUL de
+  las líneas que reenvía.
 
 ## Del 2026-11-24 al 2026-11-29 — Correcciones incluidas en v1.99.0
 

@@ -443,7 +443,8 @@ def release_statements(rel: dict, version: str) -> tuple[list[str], list[list[st
         f"**La última versión publicada es {version}.** La aplicación, las guías, "
         "el dossier PDF y la presentación utilizan esta única versión.",
         f"Esta guía documenta el árbol de trabajo revisado a partir del commit `{rel['head_short']}` y las funciones "
-        "de la versión completa: modo de voz, configuración guiada de xaiht.org, nombres canónicos para Ask Execs, "
+        "de la versión completa: steering, respuestas del modo de voz oración por oración, "
+        "modo de voz, configuración guiada de xaiht.org, nombres canónicos para Ask Execs, "
         "las correcciones de PDFer, PPTXer, LaTeXer y Torrenter, el Canvas multidocumento, el control "
         "remoto de Tlamatini-RC y los cambios incluidos de canvas, voz y ejecución.",
     ]

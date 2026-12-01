@@ -8,7 +8,21 @@
 -->
 # Tlamatini — Gotchas, Build/Lint, Roadmap, Work Style
 
-> Última versión publicada: **[v1.99.0](../changes/2026-11-30-v1.99.0.md)**.
+> Última versión publicada: **[v1.100.0](../changes/2026-12-01-v1.100.0.md)**.
+
+## Modo de voz: fallos que hay que evitar (v1.100.0)
+
+- Un módulo nuevo `agent.*` que registra en INFO necesita su propia entrada en `LOGGING`
+  de `settings.py`; el nivel raíz es WARNING, así que las líneas `[VOICE-BRAIN]`
+  desaparecían hasta que se agregó.
+- Su saludo es el turno 0. El valor de "nada omitido todavía" del Mouth es −1; guardar 0
+  descartaba el saludo sin avisar.
+- En un checkout de código fuente el Mouth usa el entorno de voz de la fase 0 en
+  `Temp/voice_mode_phase0`; una versión instalada habla con la voz del navegador mientras
+  los archivos de voz no se empaqueten. Una voz del navegador en una prueba instalada no
+  es una falla de la vía.
+- La vía de conversación sólo corre con Multi-Turn desactivado; con Multi-Turn activado
+  un turno hablado toma la cadena completa y sus herramientas.
 
 ## Modo de voz: fallos que hay que evitar (v1.99.0)
 

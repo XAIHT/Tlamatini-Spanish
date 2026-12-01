@@ -15,7 +15,7 @@ metadata:
 ═══════════════════════════════════════════════════════════════════
 -->
 
-> Última versión publicada: **[v1.99.0](../../docs/changes/2026-11-30-v1.99.0.md)**.
+> Última versión publicada: **[v1.100.0](../../docs/changes/2026-12-01-v1.100.0.md)**.
 
 
 2026-05-26 (v1.9.0 release prep, not committed): broad alignment pass after the STM32er zero-config bootstrap + preflight work ([[project_stm32er_bootstrap_preflight]]).

@@ -1,7 +1,17 @@
 <!-- THE USER IS ANGELA, A WOMAN — always address her by name. -->
-> Última versión publicada: **[v1.99.0](../../docs/changes/2026-11-30-v1.99.0.md)**.
+> Última versión publicada: **[v1.100.0](../../docs/changes/2026-12-01-v1.100.0.md)**.
 
-## v1.99.0 — Modo de voz y configuración guiada de xaiht.org
+## v1.100.0 — Steering y respuestas habladas oración por oración
+
+Enter pone un mensaje en la cola mientras corre una solicitud (`agent/steering.py`);
+Multi-Turn lo lee en el siguiente paso. En el modo de voz con Multi-Turn desactivado, la
+vía de conversación (`agent/voice_brain.py`) transmite la respuesta oración por oración al
+Mouth residente (Kokoro, luego Supertonic, luego la voz del navegador). Los loggers nuevos
+de `agent.*` necesitan una entrada en `LOGGING` de `settings.py`. Consulta
+[Steering](../../docs/steering.md), [Modo de voz](../../docs/voice-mode.md) y
+[el registro de v1.100.0](../../docs/changes/2026-12-01-v1.100.0.md).
+
+## Incluido desde v1.99.0 — Modo de voz y configuración guiada de xaiht.org
 
 **Hablar** (Ctrl+Alt+V) mantiene una conversación sin manos por `/ws/voice-mode/` y un
 Ear residente en el Python incluido; las palabras pasan sólo por el formulario normal del

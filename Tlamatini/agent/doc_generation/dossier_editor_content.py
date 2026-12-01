@@ -286,6 +286,42 @@ def wizard_section(section):
 
 def release_sections(section, facts):
     return [
+        section("release11000_steering", f"PUBLICADO · v{facts['version']}", "Guíala mientras trabaja",
+                "El cuadro de mensaje sigue abierto durante una solicitud, y Multi-Turn lee cada mensaje "
+                "en su siguiente paso.",
+                body=[
+                    "Mientras corre una solicitud del chat, Enter pone un mensaje en la cola de steering de la "
+                    "cuenta. Con Multi-Turn activado, el ejecutor entrega los mensajes pendientes al modelo en su "
+                    "siguiente paso y una vez más antes de la respuesta final, así que un mensaje tardío nunca se "
+                    "pierde; sin Multi-Turn el mensaje se ejecuta como la siguiente solicitud. Un mensaje que sólo "
+                    "dice \"alto\" funciona como Cancelar, y Cancelar devuelve los mensajes pendientes. Las "
+                    "solicitudes desde el teléfono mantienen el steering desactivado.",
+                    "Verificado el 1 de diciembre de 2026: la prueba visible de steering pasó 22 de 22 puntos en "
+                    "cada edición.",
+                ], deck_points=[
+                    ("Escribe", "El cuadro de mensaje sigue abierto mientras ella trabaja."),
+                    ("Lee", "Multi-Turn lee cada mensaje en su siguiente paso."),
+                    ("Alto", "Un mensaje que sólo dice \"alto\" funciona como Cancelar."),
+                    ("Evidencia", "22/22 puntos visibles por edición."),
+                ]),
+        section("release11000_voice", f"PUBLICADO · v{facts['version']}", "Respuestas habladas oración por oración",
+                "Con Multi-Turn desactivado, el modo de voz dice cada oración en cuanto se escribe.",
+                body=[
+                    "Un turno hablado con Multi-Turn desactivado toma una vía de conversación: la respuesta del "
+                    "modelo pasa por un divisor de oraciones y un sanitizador de texto hablable hacia un Mouth "
+                    "residente, que dice cada oración con Kokoro en la tarjeta gráfica o, si no, con Supertonic en "
+                    "el procesador, sólo con voces femeninas. La página reproduce las tramas de voz con Web Audio y "
+                    "cambia a la voz del navegador cuando una oración no trae sonido en 10 s o se pierde el Mouth.",
+                    "Un checkout de código fuente usa el entorno de voz de la fase 0; las versiones instaladas "
+                    "hablan con la voz del navegador mientras los archivos de voz no se empaqueten. Verificado el 1 "
+                    "de diciembre de 2026: la prueba visible del modo de voz pasó 36 de 36 puntos en cada edición, y "
+                    "su voz empezó unos 3.6 s después de terminar la pregunta.",
+                ], deck_points=[
+                    ("Vía", "Multi-Turn desactivado: la respuesta llega oración por oración."),
+                    ("Voz", "Kokoro en la GPU, Supertonic en la CPU o la voz del navegador."),
+                    ("Instalada", "Voz del navegador hasta empaquetar los archivos de voz."),
+                    ("Evidencia", "36/36 por edición; su voz en unos 3.6 s."),
+                ]),
         section("release1990_voice", f"PUBLICADO · v{facts['version']}", "Habla con ella sin usar las manos",
                 "El modo de voz convierte el chat en una conversación hablada que sigue la vía normal del chat.",
                 body=[

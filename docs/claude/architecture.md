@@ -8,7 +8,23 @@
 -->
 # Tlamatini — Architecture & Core Systems
 
-> Última versión publicada: **[v1.99.0](../changes/2026-11-30-v1.99.0.md)**.
+> Última versión publicada: **[v1.100.0](../changes/2026-12-01-v1.100.0.md)**.
+
+## Modo de voz — la vía de conversación y el Mouth (v1.100.0)
+
+| Pieza | Dónde | Función |
+|---|---|---|
+| Vía | `voice_brain.py` | Con Multi-Turn desactivado, un turno hablado transmite la respuesta del modelo (BrainChatOllama, los últimos 8 mensajes del historial y pasajes de contexto opcionales) en lugar de pasar por la cadena completa |
+| Texto hablable | `voice_speakable.py` | Corta el flujo en oraciones y quita lo que no debe leerse (código, tablas, enlaces, marcado); cada elemento de lista termina como oración |
+| Mouth | `agents/talker/voice_mouth_worker.py` | Worker residente: Kokoro (fp16) en la tarjeta gráfica o, si no, Supertonic en el procesador; sólo voces femeninas (Bella, Dora); PCM de 24 kHz por oración |
+| Runtime | `voice_mode_runtime.py` | Inicia el Mouth junto al Ear; un checkout de código fuente usa el entorno de voz de la fase 0 y una versión instalada el Python de Tlamatini y `%LOCALAPPDATA%\Tlamatini\voice_models` |
+| Socket | `voice_mode_consumer.py` | Eventos `answer_start`, `sentence` y `answer_done`, y tramas de voz (`KIND_SPEECH_PCM = 2`) con el encabezado `TV` de 16 bytes |
+
+Cada oración se dice en cuanto está completa; la página reproduce las tramas en orden con
+Web Audio y usa la voz del navegador cuando una oración no trae sonido en 10 s o se pierde
+el Mouth. `agent.voice_brain` registra líneas `[VOICE-BRAIN]` en INFO, así que tiene su
+propia entrada en `LOGGING` de `settings.py`. No se descarga nada al ejecutarse. Consulta
+[Modo de voz](../voice-mode.md) y el [registro de la versión v1.100.0](../changes/2026-12-01-v1.100.0.md).
 
 ## Modo de voz — `/ws/voice-mode/` y el Ear residente (v1.99.0)
 

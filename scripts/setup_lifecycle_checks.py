@@ -98,7 +98,7 @@ class RecoveryChecks(unittest.TestCase):
         recovery = self.prepare(["app.exe"])
         (recovery.folder / "files/app.exe").write_bytes(b"damaged")
         old.unlink()
-        with self.assertRaisesRegex(RuntimeError, "Recovery needs attention"):
+        with self.assertRaisesRegex(RuntimeError, "La recuperación necesita atención"):
             recovery.rollback()
         self.assertTrue(recovery.folder.exists())
         self.assertFalse(old.exists())
@@ -137,8 +137,8 @@ class RecoveryChecks(unittest.TestCase):
         app._show_error = errors.append
         app._run_install(str(destination))
         self.assertEqual(len(errors), 1)
-        self.assertIn("No installation files were changed", errors[0])
-        self.assertIn("Extract the complete release again", errors[0])
+        self.assertIn("No se cambió ningún archivo de instalación", errors[0])
+        self.assertIn("Vuelve a extraer el release completo", errors[0])
         self.assertFalse(destination.exists())
 
     def test_recovery_progress_is_monotonic_and_finishes_after_preparation(self):
@@ -157,7 +157,7 @@ class RecoveryChecks(unittest.TestCase):
     def test_insufficient_space_precedes_mutation(self):
         old = self.file("app.exe")
         with patch("setup_recovery.shutil.disk_usage", return_value=type("Disk", (), {"free": 0})()):
-            with self.assertRaisesRegex(RuntimeError, "free disk space"):
+            with self.assertRaisesRegex(RuntimeError, "espacio libre en disco"):
                 self.prepare(["app.exe"])
         self.assertEqual(old.read_bytes(), b"original")
         self.assertFalse(Recovery(self.target).folder.exists())
@@ -182,7 +182,7 @@ class RecoveryChecks(unittest.TestCase):
         handle = kernel.CreateFileW(str(old), 0x80000000, 0, None, 3, 0, None)
         self.assertNotEqual(handle, ctypes.c_void_p(-1).value)
         try:
-            with self.assertRaisesRegex(RuntimeError, "Recovery needs attention"):
+            with self.assertRaisesRegex(RuntimeError, "La recuperación necesita atención"):
                 recovery.rollback()
         finally:
             kernel.CloseHandle(handle)
@@ -215,7 +215,7 @@ class RecoveryChecks(unittest.TestCase):
             with patch("setup_recovery.FILE_ACCESS_RETRY_SECONDS", .2), \
                     patch("setup_recovery.shutil.copy2") as copied:
                 started = time.monotonic()
-                with self.assertRaisesRegex(PermissionError, "Close programs using this installation"):
+                with self.assertRaisesRegex(PermissionError, "Cierra los programas que usan esta instalación"):
                     self.prepare(["Temp/locked.tmp"])
                 self.assertLess(time.monotonic() - started, 5)
                 copied.assert_not_called()
@@ -241,7 +241,7 @@ class RecoveryChecks(unittest.TestCase):
         import winreg
         from contextlib import ExitStack
         key_path = r"Software\XAIHT\Tlamatini\FileAssociationTests\SetupARP_" + self.home.name.replace("-", "_")
-        product_path = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\Tlamatini"
+        product_path = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\Tlamatini-Spanish"
         with winreg.CreateKey(winreg.HKEY_CURRENT_USER, key_path) as key:
             if owner is not None:
                 winreg.SetValueEx(key, "InstallLocation", 0, winreg.REG_SZ, owner)
@@ -254,8 +254,13 @@ class RecoveryChecks(unittest.TestCase):
         self.addCleanup(cleanup)
         stack = ExitStack()
         self.addCleanup(stack.close)
-        stack.enter_context(patch("winreg.OpenKey", side_effect=lambda hive, path, *a: native_open(hive, key_path if path == product_path else path, *a)))
-        stack.enter_context(patch("winreg.DeleteKey", side_effect=lambda hive, path, *a: native_delete(hive, key_path if path == product_path else path, *a)))
+        def isolated_path(hive, path):
+            if hive != winreg.HKEY_CURRENT_USER or path not in (product_path, key_path):
+                raise AssertionError(f"Registry access escaped the isolated setup fixture: {path}")
+            return key_path
+        stack.enter_context(patch("setup_logging.registry_context"))
+        stack.enter_context(patch("winreg.OpenKey", side_effect=lambda hive, path, *a: native_open(hive, isolated_path(hive, path), *a)))
+        stack.enter_context(patch("winreg.DeleteKey", side_effect=lambda hive, path, *a: native_delete(hive, isolated_path(hive, path), *a)))
         return key_path
 
     def test_program_registration_removal_has_native_absence_postcondition(self):
@@ -271,7 +276,7 @@ class RecoveryChecks(unittest.TestCase):
         import winreg
         from uninstall import FancyUninstaller
         key_path = self.programs_key(None)
-        with self.assertRaisesRegex(RuntimeError, "no installation owner"):
+        with self.assertRaisesRegex(RuntimeError, "no tiene un dueño de instalación"):
             FancyUninstaller._unregister_programs_entry(str(self.target))
         with winreg.OpenKey(winreg.HKEY_CURRENT_USER, key_path):
             pass
@@ -288,7 +293,7 @@ class RecoveryChecks(unittest.TestCase):
         from uninstall import FancyUninstaller
         self.programs_key(str(self.target))
         with patch("winreg.DeleteKey", return_value=None):
-            with self.assertRaisesRegex(RuntimeError, "still reports"):
+            with self.assertRaisesRegex(RuntimeError, "sigue reportando"):
                 FancyUninstaller._unregister_programs_entry(str(self.target))
 
     def test_journal_cannot_redirect_recovery_outside_target(self):
@@ -354,7 +359,7 @@ class RecoveryChecks(unittest.TestCase):
     def test_helper_failure_is_reported(self):
         script = self.home / "failure.ps1"
         script.write_text("Write-Error 'deliberate failure'; exit 7", encoding="utf-8")
-        with self.assertRaisesRegex(RuntimeError, "failed"):
+        with self.assertRaisesRegex(RuntimeError, r"failure\.ps1: error \(salida 1\)"):
             run_powershell(script, timeout=10)
 
     def test_noninteractive_prompt_cannot_hang(self):
@@ -372,7 +377,7 @@ class RecoveryChecks(unittest.TestCase):
         script.write_text("$p = Start-Process powershell -ArgumentList '-NoProfile -NonInteractive -Command Start-Sleep 90' -NoNewWindow -PassThru\n"
                           + "$p.Id | Set-Content -LiteralPath '" + str(pidfile).replace("'", "''") + "'\nStart-Sleep 90", encoding="utf-8")
         begin = time.monotonic()
-        with self.assertRaisesRegex(RuntimeError, "exceeded"):
+        with self.assertRaisesRegex(RuntimeError, "superó los 4 segundos"):
             run_powershell(script, timeout=4)
         self.assertLess(time.monotonic()-begin, 10)
         self.assertTrue(pidfile.is_file(), "Child fixture never started")

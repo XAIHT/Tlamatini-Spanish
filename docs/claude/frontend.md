@@ -8,7 +8,17 @@
 -->
 # Tlamatini — Frontend Architecture
 
-> Última versión publicada: **[v1.99.0](../changes/2026-11-30-v1.99.0.md)**.
+> Última versión publicada: **[v1.100.0](../changes/2026-12-01-v1.100.0.md)**.
+
+## Modo de voz — respuestas habladas oración por oración (v1.100.0)
+
+`voice_mode.js` reproduce sus respuestas con las tramas de voz que envía el Mouth: cada
+evento `sentence` se vuelve un elemento, y `pumpReply` los reproduce en orden con Web
+Audio, con una pausa de 180 ms. Una oración que no trae sonido en 10 s (`AUDIO_WAIT_MS`) la
+lee la voz del navegador, y `useBrowserVoice()` pasa a la voz del navegador todas las
+oraciones pendientes cuando el Mouth se pierde o no está disponible. Los subtítulos
+muestran cada oración mientras se dice. Ejecuta `collectstatic` después de editar el
+script. Consulta [Modo de voz](../voice-mode.md).
 
 ## Modo de voz — el botón Hablar y su escenario (v1.99.0)
 
@@ -22,7 +32,7 @@ mientras el modo de voz habla por sí mismo. Las respuestas usan la voz comparti
 navegador; el código y las tablas no se leen. Teclas: Esc termina, M silencia, la barra
 espaciadora salta. Consulta [Modo de voz](../voice-mode.md).
 
-## Steering — el cuadro de mensaje sigue abierto mientras ella trabaja (1 de diciembre de 2026)
+## Steering — el cuadro de mensaje sigue abierto mientras ella trabaja (v1.100.0)
 
 `chat_steering.js` (`window.TlamatiniSteering`) abre el cuadro cuando empieza una solicitud
 (`openComposer()` en las ramas de solicitud de `agent_page_chat.js` y en

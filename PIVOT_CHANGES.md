@@ -8,9 +8,24 @@
 -->
 # Tlamatini — Change Pivot / Rollback Log
 
-> Última versión publicada: **[v1.99.0](docs/changes/2026-11-30-v1.99.0.md)**.
+> Última versión publicada: **[v1.100.0](docs/changes/2026-12-01-v1.100.0.md)**.
 
-## v1.99.0 — Modo de voz, configuración guiada de xaiht.org y nombres canónicos
+## v1.100.0 — Steering y respuestas del modo de voz oración por oración
+
+Mientras corre una solicitud del chat, el cuadro de mensaje sigue abierto: Enter pone un
+mensaje en la cola de `agent/steering.py` y el ejecutor de Multi-Turn lo lee en su
+siguiente paso (consulta [Steering](docs/steering.md)). En el modo de voz con Multi-Turn
+desactivado, un turno hablado toma la vía de conversación (`agent/voice_brain.py`): la
+respuesta pasa por `agent/voice_speakable.py` (divide en oraciones y quita lo que no debe
+leerse) hacia el Mouth residente (`agents/talker/voice_mouth_worker.py`), que dice cada
+oración con Kokoro en la tarjeta gráfica o, si no, con Supertonic en el procesador; si no,
+la página usa la voz del navegador. Las tramas de voz llegan a la página por
+`/ws/voice-mode/` y suenan con Web Audio. Las versiones instaladas hablan con la voz del
+navegador mientras los archivos de voz no se empaqueten. Con Multi-Turn activado, un turno
+hablado sigue pasando por la cadena completa. Consulta [Modo de voz](docs/voice-mode.md) y el
+[registro de la versión v1.100.0](docs/changes/2026-12-01-v1.100.0.md).
+
+## Incluido desde v1.99.0 — Modo de voz, configuración guiada de xaiht.org y nombres canónicos
 
 **Hablar** (entre Mic y Enviar, o Ctrl+Alt+V) mantiene una conversación sin manos por
 `/ws/voice-mode/`: el navegador envía tramas de 16 kHz sólo durante el turno del
@@ -34,6 +49,20 @@ transporte, pero el sitio procesa el contenido; no hay cifrado de extremo a extr
 ni poscuántico en esta ruta. La instrucción/respuesta, recarga y aparición de permiso
 se comprobaron en un teléfono con la cuenta inglesa; denegación y cancelación
 siguen pendientes. Consulta [uso, límites y evidencia](docs/changes/2026-11-23-hosted-remote-prompts.md).
+
+## 2026-12-01 — Documentación de la versión publicada 1.100.0
+
+Solicitudes textuales: "Bump docs now" y, mientras corría: "better bump both versions to
+1.100.0" y "update all the … documentation everywhere". Esa misma tarde los mismos cambios
+se habían etiquetado **v1.99.1** en las dos ediciones con un mismo texto; después Angela
+eligió **1.100.0** como su número de versión. Esta pasada agrega el
+[registro de la versión v1.100.0](docs/changes/2026-12-01-v1.100.0.md), lleva a 1.100.0 cada
+encabezado de versión actual, `package.json`, el marcador de autoconocimiento, el README, el
+Book, VERSIONING y las fuentes del PDF, PPTX y atlas, y documenta el steering y las respuestas
+del modo de voz oración por oración. Para revertir, regresa los encabezados y `package.json` a
+1.99.0 y borra el nuevo registro. Los registros históricos, la evidencia fechada, las
+versiones fijadas de dependencias, el historial de Git y la etiqueta v1.99.1 existente
+conservan su identidad.
 
 ## 2026-11-30 — Documentación de la versión publicada 1.99.0 (Tlachihuani 1.2.0)
 

@@ -115,6 +115,6 @@ try {
     Write-Host "ALL $passed WINDOWS REGISTRY CHECKS PASSED" -ForegroundColor Cyan
 } finally {
     # Exact isolated test key, never Classes or Explorer in the live registry.
-    if ($testRoot -notmatch '^HKCU:\\Software\\XAIHT\\Tlamatini\\FileAssociationTests\\[a-f0-9]{32}$') { throw 'Unsafe test cleanup path.' }
+    if ($testRoot -notmatch '^HKCU:\\Software\\XAIHT\\Tlamatini-Spanish\\FileAssociationTests\\[a-f0-9]{32}$') { throw 'Unsafe test cleanup path.' }
     if (Test-Path -LiteralPath $testRoot) { Remove-Item -LiteralPath $testRoot -Recurse }
 }
