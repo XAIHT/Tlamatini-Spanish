@@ -8,9 +8,26 @@
 -->
 # Tlamatini — Recent Fixes / Gotchas (archived fix log)
 
-> Última versión publicada: **[v1.100.0](../changes/2026-12-01-v1.100.0.md)**.
+> Última versión publicada: **[v1.101.0](../changes/2026-12-03-v1.101.0.md)**.
 
-## v1.100.0 — Steering y respuestas del modo de voz oración por oración
+## v1.101.0 — Interrumpirla en el modo de voz y el modelo de voz desde el disco
+
+Mientras ella habla con su propia voz, el Ear sigue escuchando: una voz más fuerte que lo que
+queda de su eco la pausa en aproximadamente un cuarto de segundo (el tiempo `barge` del preset
+en `agent/voice_mode_settings.py`), y si las palabras siguen, la interrumpen. Un "ajá", "sí" o
+"claro" corto (`is_backchannel`) la deja continuar; su propio eco (`is_self_echo`) y los
+sonidos fantasma se descartan. Una respuesta cortada se guarda como lo que se escuchó, más la
+marca `[interrumpida por la persona]`, que `agent/voice_brain.py` quita de lo que lee el modelo
+(una nota dice dónde la cortaron). Smart Turn v3.2 puede terminar un turno antes, sus labios
+siguen la envolvente de volumen de 20 ms del Mouth, `FramePace` evita que un servidor detenido
+cierre la sesión, y las respuestas habladas sin herramientas omiten el barrido de procesos
+huérfanos Tier-2. Con la voz del navegador los turnos siguen siendo semidúplex. El Ear, el
+botón Mic, el agente Whisperer y Video-Analyzer cargan primero el modelo de faster-whisper
+desde esta computadora (`whisperer.local_model_source`); con una ruta IPv6 rota las primeras
+palabras habían esperado 170 s. Consulta [Modo de voz](../voice-mode.md) y el
+[registro de la versión v1.101.0](../changes/2026-12-03-v1.101.0.md).
+
+## Incluido desde v1.100.0 — Steering y respuestas del modo de voz oración por oración
 
 Mientras corre una solicitud del chat, el cuadro de mensaje sigue abierto: Enter pone un
 mensaje en la cola de `agent/steering.py` y el ejecutor de Multi-Turn lo lee en su
@@ -38,6 +55,26 @@ ejecutor de Multi-Turn resuelve un nombre corto o con otras mayúsculas a la her
 vinculada antes de que Ask Execs, el bloqueo del tutorial en vivo, la deduplicación y
 las cuotas lo evalúen. Consulta [Modo de voz](../voice-mode.md) y el
 [registro de la versión v1.99.0](../changes/2026-11-30-v1.99.0.md).
+
+## Del 2026-12-02 al 2026-12-03 — Correcciones incluidas en v1.101.0
+
+- **Un servidor detenido cerraba el modo de voz.** Justo después de una respuesta del chat el
+  servidor dejaba de leer el micrófono (3.6 s aquí, más de 12 s en una computadora de 4
+  núcleos) y el margen fijo de tramas cerraba la sesión como una inundación (4429).
+  `FramePace` ahora deja que una pestaña se adelante 10 s y da a un servidor detenido hasta
+  60 s de crédito.
+- **El barrido de procesos huérfanos dejaba sin micrófono al Ear.** El barrido Tier-2 revisa
+  todos los procesos; después de una respuesta hablada que no usó herramientas se omite
+  (`spoken_without_tools`).
+- **El modelo copiaba la marca de interrupción.** Las respuestas cortadas de su historial le
+  enseñaron a terminar sus propias respuestas con la marca; `voice_brain` quita la marca de lo
+  que lee el modelo y agrega una nota que dice dónde la cortaron.
+- **"Yeah" se escuchaba como "yet".** Un sonido corto sobre su voz se decodifica con
+  `BACKCHANNEL_HINT`; "all right" cuenta como "alright".
+- **Las primeras palabras esperaban 170 s (2026-12-03).** `WhisperModel(name)` consultaba
+  Hugging Face por una ruta IPv6 rota en cada carga. El Ear, el Mic, Whisperer y
+  Video-Analyzer ahora cargan primero la carpeta del modelo desde el disco
+  (`test_speech_model_offline.py`).
 
 ## 2026-12-01 — Correcciones incluidas en v1.100.0
 

@@ -8,7 +8,7 @@
 -->
 # External MCPs — the bulletproof architecture
 
-> Última versión publicada: **[v1.100.0](changes/2026-12-01-v1.100.0.md)**.
+> Última versión publicada: **[v1.101.0](changes/2026-12-03-v1.101.0.md)**.
 
 
 The design contract for Tlamatini's **universal MCP _client_**: the layer that lets her

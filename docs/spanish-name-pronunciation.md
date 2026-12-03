@@ -1,7 +1,7 @@
 <!-- Tlamatini Author Banner — Angela López Mendoza · @angelahack1 -->
 # Nombres pronunciados en Tlamatini-Spanish
 
-> Última versión publicada: **[v1.100.0](changes/2026-12-01-v1.100.0.md)**.
+> Última versión publicada: **[v1.101.0](changes/2026-12-03-v1.101.0.md)**.
 
 Implementación de fuente, 28 de octubre de 2026. Exclusiva de este repositorio;
 no es una nueva aceptación de un instalador ni modifica la instalación existente.

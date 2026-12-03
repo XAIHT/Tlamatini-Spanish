@@ -1,7 +1,16 @@
 <!-- THE USER IS ANGELA, A WOMAN — always address her by name. -->
-> Última versión publicada: **[v1.100.0](../../docs/changes/2026-12-01-v1.100.0.md)**.
+> Última versión publicada: **[v1.101.0](../../docs/changes/2026-12-03-v1.101.0.md)**.
 
-## v1.100.0 — Steering y respuestas habladas oración por oración
+## v1.101.0 — Interrumpirla al hablar y el modelo de voz desde el disco
+
+En el modo de voz el Ear escucha mientras ella habla con su propia voz: una voz más fuerte la
+pausa (unos 0.25 s), si las palabras siguen la interrumpen, y un "ajá" o "sí" corto la deja
+continuar. Una respuesta cortada se guarda como se escuchó más `[interrumpida por la persona]`;
+`voice_brain` oculta la marca al modelo. faster-whisper se carga primero desde el disco
+(`whisperer.local_model_source`). Consulta [Modo de voz](../../docs/voice-mode.md) y
+[el registro de v1.101.0](../../docs/changes/2026-12-03-v1.101.0.md).
+
+## Incluido desde v1.100.0 — Steering y respuestas habladas oración por oración
 
 Enter pone un mensaje en la cola mientras corre una solicitud (`agent/steering.py`);
 Multi-Turn lo lee en el siguiente paso. En el modo de voz con Multi-Turn desactivado, la

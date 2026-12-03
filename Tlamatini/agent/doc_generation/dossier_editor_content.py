@@ -286,6 +286,26 @@ def wizard_section(section):
 
 def release_sections(section, facts):
     return [
+        section("release11010_bargein", f"PUBLICADO · v{facts['version']}", "Hablarle encima en el modo de voz",
+                "Mientras ella habla con su propia voz, hablarle encima la pausa y seguir hablando la detiene.",
+                body=[
+                    "Mientras ella responde con su propia voz, el Ear sigue escuchando. Una voz más fuerte que lo "
+                    "que queda de su eco la pausa en aproximadamente un cuarto de segundo, y si las palabras "
+                    'siguen, la interrumpen; un "ajá", "sí" o "claro" corto la deja continuar donde se '
+                    "detuvo. Su propio eco, sus palabras recientes y los sonidos fantasma se descartan. Una "
+                    "respuesta cortada se guarda como lo que se escuchó, más la marca de interrupción que "
+                    "muestra el chat, que el modelo nunca lee. Smart Turn v3.2 puede terminar un turno antes, y "
+                    "sus labios siguen el volumen de su voz real.",
+                    "El Ear, el botón Mic, el agente Whisperer y Video-Analyzer ahora cargan primero el modelo de "
+                    "voz desde esta computadora: con una ruta IPv6 rota las primeras palabras habían esperado "
+                    "170 s. Verificado el 2 de diciembre de 2026: la prueba visible para interrumpirla pasó 16 de "
+                    "16 puntos en cada edición, y 15 sonidos cortos y 15 interrupciones pasaron en cada edición.",
+                ], deck_points=[
+                    ("Pausa", "Hablarle encima la pausa en un cuarto de segundo."),
+                    ("Alto", "Si sigues hablando se detiene; el chat guarda lo que escuchaste."),
+                    ("Sigue", 'Un "ajá" corto la deja continuar.'),
+                    ("Evidencia", "16/16 por edición; las primeras palabras ya no esperan 170 s."),
+                ]),
         section("release11000_steering", f"PUBLICADO · v{facts['version']}", "Guíala mientras trabaja",
                 "El cuadro de mensaje sigue abierto durante una solicitud, y Multi-Turn lee cada mensaje "
                 "en su siguiente paso.",

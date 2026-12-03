@@ -8,7 +8,24 @@
 -->
 # Tlamatini — Gotchas, Build/Lint, Roadmap, Work Style
 
-> Última versión publicada: **[v1.100.0](../changes/2026-12-01-v1.100.0.md)**.
+> Última versión publicada: **[v1.101.0](../changes/2026-12-03-v1.101.0.md)**.
+
+## Modo de voz: fallos que hay que evitar (v1.101.0)
+
+- `WhisperModel(name)` de faster-whisper consulta Hugging Face por la red en cada carga; con
+  una ruta IPv6 rota Python probó cada dirección muerta, una tras otra, y las primeras
+  palabras esperaron 170 s. Carga primero la carpeta que ya está en el disco
+  (`whisperer.local_model_source`), en cada cargador.
+- El modelo copió la marca de interrupción de las respuestas cortadas de su historial y empezó
+  a terminar sus propias respuestas a media oración. Mantén la marca fuera de lo que lee el
+  modelo.
+- Un "yeah" rápido sobre su voz se escribió como "yet" y la detuvo: un sonido corto se
+  decodifica primero con `BACKCHANNEL_HINT`.
+- Prueba el eco con las "Mejoras de audio" de Windows apagadas en el micrófono: la
+  cancelación de eco propia de la laptop oculta problemas que sí tendría otra computadora.
+- Después de una respuesta del chat el servidor puede dejar de leer el micrófono por varios
+  segundos (12 s en una computadora de 4 núcleos); un margen fijo de tramas cerraba esas
+  sesiones como inundaciones (4429).
 
 ## Modo de voz: fallos que hay que evitar (v1.100.0)
 

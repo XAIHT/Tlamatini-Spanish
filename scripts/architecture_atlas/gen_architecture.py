@@ -2267,32 +2267,32 @@ def sheet_torrenter():
 
 
 def sheet_current_release():
-    sh = new_sheet('Steering y respuestas habladas',
+    sh = new_sheet('Hablarle encima en el modo de voz',
                    f"Última versión publicada {TAG}", "presentation")
     cards = [
-        ['Steering mientras trabaja', 'Lpresentation', [
-            'El cuadro de mensaje sigue abierto durante una solicitud; Enter pone el texto en la cola de steering de la cuenta.',
-            'Los mensajes en espera se ven como fichas; Cancelar los devuelve y las solicitudes del teléfono no usan steering.',
+        ['Háblale encima', 'Lpresentation', [
+            'Mientras ella habla con su propia voz el Ear sigue escuchando; tu voz la pausa en un cuarto de segundo.',
+            'Si sigues hablando se detiene y te escucha; el chat conserva sólo lo que escuchaste de su respuesta.',
         ]],
-        ['Multi-Turn lee cada mensaje', 'Lintelligence', [
-            'El ejecutor lee los mensajes en cola en cada paso y una vez más antes de la respuesta final; ninguno se pierde.',
-            'Sin Multi-Turn el mensaje corre como la siguiente solicitud; un mensaje que sólo dice alto funciona como Cancelar.',
+        ['Sonidos cortos y eco', 'Lintelligence', [
+            'Un "ajá", "sí" o "claro" corto la deja continuar donde se detuvo.',
+            'Su propio eco, sus palabras recientes y los sonidos fantasma se descartan antes de detenerla.',
         ]],
-        ['Vía de conversación', 'Ltransport', [
-            'Con Multi-Turn desactivado, un turno hablado transmite la respuesta del modelo con los últimos 8 mensajes.',
-            'Un filtro de texto hablable la corta en oraciones y quita código, tablas, enlaces y marcado antes de hablar.',
+        ['Lo que lee el modelo', 'Ltransport', [
+            'Una respuesta cortada se guarda como se escuchó, más la marca de interrupción que muestra el chat.',
+            'La vía de conversación quita la marca y agrega una nota que dice dónde la cortaron.',
         ]],
-        ['Su propia voz', 'Lplatform', [
-            'El Mouth residente dice cada oración con Kokoro en la tarjeta gráfica o, si no, con Supertonic en el procesador.',
-            'Sólo voces femeninas (Bella, Dora); tramas de 24 kHz llegan por el socket del modo de voz y suenan con Web Audio.',
+        ['Turnos y labios', 'Lplatform', [
+            'Smart Turn v3.2 termina un turno al instante cuando está seguro de que terminaste de hablar.',
+            'Sus labios siguen la envolvente de volumen de 20 ms de su voz real.',
         ]],
-        ['Respaldo con la voz del navegador', 'Lintegration', [
-            'Una oración sin sonido en 10 s, o un Mouth perdido, la lee la voz del navegador.',
-            'Las versiones instaladas usan la voz del navegador hasta empaquetar los archivos de voz; el código fuente usa las voces de la fase 0.',
+        ['Modelo de voz desde el disco', 'Lintegration', [
+            'El Ear, el Mic, Whisperer y Video-Analyzer cargan faster-whisper primero desde esta computadora.',
+            'Con una ruta IPv6 rota las primeras palabras esperaban 170 s; ahora el modelo carga en medio segundo.',
         ]],
         ['Verificación registrada', 'Lquality', [
-            '1 de diciembre: la prueba visible de steering pasó 22/22 y la del modo de voz 36/36, en cada edición.',
-            'Su voz empezó unos 3.6 s después de terminar la pregunta; Kokoro en CUDA respondió en 3.4-4.7 s ya caliente.',
+            '2 de diciembre: hablarle encima 16/16 por edición (pausa unos 230 ms después de la primera palabra).',
+            '15 sonidos cortos y 15 interrupciones pasaron por edición; 10 minutos de prueba de eco sin pausas falsas.',
         ]],
     ]
     for i, (title, color, lines) in enumerate(cards):

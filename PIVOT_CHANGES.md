@@ -8,9 +8,26 @@
 -->
 # Tlamatini — Change Pivot / Rollback Log
 
-> Última versión publicada: **[v1.100.0](docs/changes/2026-12-01-v1.100.0.md)**.
+> Última versión publicada: **[v1.101.0](docs/changes/2026-12-03-v1.101.0.md)**.
 
-## v1.100.0 — Steering y respuestas del modo de voz oración por oración
+## v1.101.0 — Interrumpirla en el modo de voz y el modelo de voz desde el disco
+
+Mientras ella habla con su propia voz, el Ear sigue escuchando: una voz más fuerte que lo que
+queda de su eco la pausa en aproximadamente un cuarto de segundo (el tiempo `barge` del preset
+en `agent/voice_mode_settings.py`), y si las palabras siguen, la interrumpen. Un "ajá", "sí" o
+"claro" corto (`is_backchannel`) la deja continuar; su propio eco (`is_self_echo`) y los
+sonidos fantasma se descartan. Una respuesta cortada se guarda como lo que se escuchó, más la
+marca `[interrumpida por la persona]`, que `agent/voice_brain.py` quita de lo que lee el modelo
+(una nota dice dónde la cortaron). Smart Turn v3.2 puede terminar un turno antes, sus labios
+siguen la envolvente de volumen de 20 ms del Mouth, `FramePace` evita que un servidor detenido
+cierre la sesión, y las respuestas habladas sin herramientas omiten el barrido de procesos
+huérfanos Tier-2. Con la voz del navegador los turnos siguen siendo semidúplex. El Ear, el
+botón Mic, el agente Whisperer y Video-Analyzer cargan primero el modelo de faster-whisper
+desde esta computadora (`whisperer.local_model_source`); con una ruta IPv6 rota las primeras
+palabras habían esperado 170 s. Consulta [Modo de voz](docs/voice-mode.md) y el
+[registro de la versión v1.101.0](docs/changes/2026-12-03-v1.101.0.md).
+
+## Incluido desde v1.100.0 — Steering y respuestas del modo de voz oración por oración
 
 Mientras corre una solicitud del chat, el cuadro de mensaje sigue abierto: Enter pone un
 mensaje en la cola de `agent/steering.py` y el ejecutor de Multi-Turn lo lee en su
@@ -49,6 +66,21 @@ transporte, pero el sitio procesa el contenido; no hay cifrado de extremo a extr
 ni poscuántico en esta ruta. La instrucción/respuesta, recarga y aparición de permiso
 se comprobaron en un teléfono con la cuenta inglesa; denegación y cancelación
 siguen pendientes. Consulta [uso, límites y evidencia](docs/changes/2026-11-23-hosted-remote-prompts.md).
+
+## 2026-12-03 — Documentación de la versión publicada 1.101.0
+
+Solicitud textual: "Considering I can see Tlamatini working interestingly well, please commit,
+then stablish the following version number, then tag, then push, and push, remember to make it
+in both Tlamatinis, and take care about the private keys (regen_secrets), go!!!!!!!!!!". El
+trabajo del modo de voz de los días 2 y 3 se confirmó primero en las dos ediciones; el
+siguiente número de versión es **1.101.0** (una versión menor: funciones nuevas, nada roto).
+Esta pasada agrega el [registro de la versión v1.101.0](docs/changes/2026-12-03-v1.101.0.md),
+lleva a 1.101.0 cada encabezado de versión actual, `package.json`, el marcador de
+autoconocimiento, el README, el Book, VERSIONING y las fuentes del PDF, PPTX y atlas, y
+documenta cómo hablarle encima en el modo de voz y el modelo de voz cargado desde el disco.
+Para revertir, regresa los encabezados y `package.json` a 1.100.0 y borra el nuevo registro.
+Los registros históricos, la evidencia fechada, las versiones fijadas de dependencias y el
+historial de Git conservan su identidad.
 
 ## 2026-12-01 — Documentación de la versión publicada 1.100.0
 

@@ -8,7 +8,18 @@
 -->
 # Tlamatini — Frontend Architecture
 
-> Última versión publicada: **[v1.100.0](../changes/2026-12-01-v1.100.0.md)**.
+> Última versión publicada: **[v1.101.0](../changes/2026-12-03-v1.101.0.md)**.
+
+## Modo de voz — interrumpirla y labios con su voz (v1.101.0)
+
+Mientras ella habla con su propia voz, `voice_mode.js` deja el micrófono abierto (el
+cancelador de eco del navegador quita su voz) y atiende los eventos `barge` del servidor: una
+pausa baja su voz poco a poco, `resumeVoice()` la regresa después de un sonido corto, y una
+interrupción la detiene y le dice al servidor cuánto se escuchó de la oración cortada, para que
+el chat conserve sólo lo que escuchó la persona. Sus labios siguen la envolvente de volumen de
+20 ms que llega con cada oración (`avatar_presence.js`). Con la voz del navegador los turnos
+siguen siendo semidúplex y la barra espaciadora salta. Ejecuta `collectstatic` después de
+editar los scripts. Consulta [Modo de voz](../voice-mode.md).
 
 ## Modo de voz — respuestas habladas oración por oración (v1.100.0)
 

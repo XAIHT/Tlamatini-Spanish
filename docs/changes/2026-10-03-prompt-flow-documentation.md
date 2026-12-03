@@ -1,7 +1,7 @@
 <!-- Tlamatini Author Banner — Angela López Mendoza · @angelahack1 -->
 # 2026-10-03 — Prompt Flow documentation and process cleanup
 
-> Última versión publicada: **[v1.100.0](2026-12-01-v1.100.0.md)**.
+> Última versión publicada: **[v1.101.0](2026-12-03-v1.101.0.md)**.
 
 
 ## Request, verbatim

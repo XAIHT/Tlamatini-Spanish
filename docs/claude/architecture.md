@@ -8,7 +8,25 @@
 -->
 # Tlamatini — Architecture & Core Systems
 
-> Última versión publicada: **[v1.100.0](../changes/2026-12-01-v1.100.0.md)**.
+> Última versión publicada: **[v1.101.0](../changes/2026-12-03-v1.101.0.md)**.
+
+## Modo de voz — interrumpirla y el modelo de voz desde el disco (v1.101.0)
+
+| Pieza | Dónde | Función |
+|---|---|---|
+| Vigilancia al hablarle encima | `agents/whisperer/voice_ear_worker.py` | Mientras ella habla con su propia voz la página sigue enviando tramas; Silero con al menos `BARGE_PROB` (0.6) y más fuerte que su eco durante el tiempo `barge` del preset (balanced 0.16 s) la pausa |
+| Sonidos cortos | `voice_mode_settings.is_backchannel` | Hasta 4 palabras como "ajá", "sí", "claro" o "mm-hm" en menos de `BACKCHANNEL_MAX_S` (0.8 s) la dejan continuar; un sonido corto sobre su respuesta se decodifica con `BACKCHANNEL_HINT` |
+| Eco | `voice_mode_settings.is_self_echo` | Los pares de palabras escuchados que en su mayoría son suyos de los últimos 8 s son su eco y se descartan |
+| Recorte | `voice_mode_settings.heard_text`, `voice_brain.py` | Una respuesta cortada se guarda como las oraciones que terminó más la cortada hasta su última palabra completa, y luego `INTERRUPTED_MARK`; el modelo nunca lee la marca (`CUT_NOTE` dice dónde la cortaron) |
+| Fin de turno anticipado | `voice_ear_worker.py` | Smart Turn v3.2 (Pipecat, BSD-2) sobre los últimos 8 s de la voz del usuario termina un turno al instante cuando tiene al menos `SMART_TURN_SURE` (0.93) de seguridad |
+| Ritmo | `voice_mode_consumer.FramePace` | Una pestaña puede adelantarse 10 s al tiempo real; un servidor que dejó de leer conserva hasta 60 s de crédito, así que una pausa ya no cierra la sesión (4429) |
+| Modelo de voz | `whisperer.local_model_source` | faster-whisper carga la carpeta del modelo que ya está en esta computadora antes de pedirlo por nombre a Hugging Face |
+
+`consumers.py` omite el barrido Tier-2 de procesos huérfanos después de una respuesta hablada
+que no usó herramientas: en una computadora de 4 núcleos el barrido impedía que el servidor
+leyera el micrófono por más de 12 s. Con la voz del navegador los turnos siguen siendo
+semidúplex. Consulta [Modo de voz](../voice-mode.md) y el
+[registro de la versión v1.101.0](../changes/2026-12-03-v1.101.0.md).
 
 ## Modo de voz — la vía de conversación y el Mouth (v1.100.0)
 

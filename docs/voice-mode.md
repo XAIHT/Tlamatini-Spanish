@@ -1,6 +1,6 @@
 # Modo de voz — habla con Tlamatini sin usar las manos
 
-> Última versión publicada: **[v1.100.0](changes/2026-12-01-v1.100.0.md)**.
+> Última versión publicada: **[v1.101.0](changes/2026-12-03-v1.101.0.md)**.
 
 > **Fase 1 (Hablar y escuchar), 2026-11-29.** La prueba visible (puntos de control 1–4 y 9
 > del diseño) pasó 28 de 28 en las dos ediciones, y 35 de 35 en una computadora modesta
@@ -26,6 +26,7 @@
 | **Esc** | Termina el modo de voz al instante |
 | **M** | Silencia / reactiva el micrófono |
 | **Barra espaciadora** | Salta el resto de lo que ella está diciendo |
+| *Hablarle encima* | Hace una pausa; si sigues hablando se detiene, y un "ajá" corto la deja continuar |
 | **Ctrl+Alt+V** | Inicia o termina el modo de voz |
 | *"Adiós, Tlamatini"* / *"Goodbye, Tlamatini"* | Termina el modo de voz con una despedida |
 
@@ -43,6 +44,25 @@ voz del navegador mientras los archivos de voz no se empaqueten. Con **Multi-Tur
 activado**, la pregunta pasa por la cadena completa y sus herramientas, y ella lee toda la
 respuesta cuando termina. Prueba visible, 2026-12-01: 36 de 36 en cada edición; su voz
 empezó unos 3.6 s después de terminar la pregunta.
+
+## Hablarle encima (v1.101.0)
+
+Mientras ella responde con su propia voz, el micrófono sigue abierto (el cancelador de eco del
+navegador quita su voz) y el Ear sigue escuchando:
+
+* Empieza a hablar y ella hace una pausa en aproximadamente un cuarto de segundo.
+* Sigue hablando y ella se detiene y te escucha. El chat conserva sólo lo que escuchaste de su
+  respuesta, seguido de *[interrumpida por la persona]*; el modelo nunca lee esa marca.
+* Un "ajá", "sí" o "claro" corto la deja continuar donde se detuvo. Su propio eco y los
+  sonidos sueltos se ignoran.
+
+Con la voz del navegador los turnos no se enciman, y la **barra espaciadora** sigue saltando.
+Smart Turn v3.2 puede terminar tu turno antes cuando está seguro de que terminaste, y sus
+labios siguen su voz real. El modelo de voz se carga desde esta computadora, así que las
+primeras palabras ya no esperan una consulta a internet (con una ruta IPv6 rota habían
+esperado 170 s). Pruebas visibles, 2026-12-02: hablarle encima pasó 16 de 16 en cada edición
+(ella hizo la pausa unos 230 ms después de la primera palabra); 15 sonidos cortos y 15
+interrupciones pasaron en cada edición, y una prueba de eco de 10 minutos no tuvo pausas falsas.
 
 ## Dónde funciona
 
@@ -85,6 +105,8 @@ navegador → el formulario normal del chat → la respuesta normal → TLM_VOIC
 | `static/agent/js/voice_mode_capture_worklet.js` | Micrófono → tramas de 16 kHz y 16 bits |
 | `static/agent/css/voice_mode.css` | Aspecto del botón y del escenario |
 | `agent/test_voice_mode.py` | Ajustes, tramas, fin de turno, socket, runtime y empaquetado |
+| `agent/test_voice_mode_barge.py` | Hablarle encima, sonidos cortos, eco, recorte, Smart Turn y ritmo |
+| `agent/test_speech_model_offline.py` | El modelo de voz cargado primero desde el disco |
 
 **Fin de turno.** Tras una pausa corta, el Ear escribe lo que se dijo y revisa las últimas
 palabras. Una frase que termina en *"y"*, *"que"*, *"la"*, *"se llama"*, *"and"*, *"the"*
@@ -113,8 +135,10 @@ tomó el modo de voz · 4413 trama demasiado grande · 4429 demasiadas tramas.
 2. El audio se queda en memoria y nunca se escribe en disco. El registro guarda
    longitudes y tiempos, nunca tus palabras (el historial del chat las guarda, como los
    mensajes escritos).
-3. Las tramas solo van al servidor en tu turno. Mientras ella habla, el micrófono sigue
-   abierto pero sus tramas se descartan (semidúplex: ningún eco llega al Ear).
+3. Con la voz del navegador, las tramas solo van al servidor en tu turno; mientras ella
+   habla, el micrófono sigue abierto pero sus tramas se descartan (semidúplex). Mientras
+   habla con su propia voz, las tramas también llegan al Ear para que puedas interrumpirla;
+   el cancelador de eco del navegador quita su voz y el Ear descarta lo que queda de su eco.
 4. Tus palabras se envían **solo** por el formulario normal del chat. No hay una segunda
    vía de envío.
 5. Las invenciones de Whisper a partir del silencio (*"Gracias por ver el video"*) se
@@ -126,7 +150,7 @@ tomó el modo de voz · 4413 trama demasiado grande · 4429 demasiadas tramas.
 
 ## Límites de la fase 1
 
-* No puedes interrumpirla hablando (todavía no hay barge-in): usa la **barra espaciadora**
+* Con la voz del navegador no puedes interrumpirla hablando: usa la **barra espaciadora**
   o **Esc**.
 * No hay pantalla de ajustes ni subtítulos en vivo mientras hablas; ella empieza a leer
   solo cuando la respuesta está completa.
@@ -135,10 +159,14 @@ tomó el modo de voz · 4413 trama demasiado grande · 4429 demasiadas tramas.
 
 ## Verificaciones
 
-* Pruebas unitarias (consola visible): `python Tlamatini/manage.py test agent.test_voice_mode`
+* Pruebas unitarias (consola visible): `python Tlamatini/manage.py test agent.test_voice_mode agent.test_voice_mode_barge agent.test_speech_model_offline`
 * Prueba visible (Chrome con interfaz, fotos de Shoter), puntos de control 1–4 y 9:
   `python .claude/skills/tlamatini-daily-chat-test/harness/voice_mode_visible.py` —
   pasaron 28 de 28 el 29 de noviembre de 2026.
+* Hablarle encima (Chrome con interfaz, fotos de Shoter):
+  `python .claude/skills/tlamatini-daily-chat-test/harness/voice_mode_barge_visible.py` —
+  pasaron 16 de 16 el 2 de diciembre de 2026; `voice_mode_soak_visible.py` corre la prueba de
+  eco de 10 minutos y las 30 veces que se le habla encima.
 * Una computadora modesta (V1): agrega `--profile V1`. Al Ear se le dice que tiene 4
   núcleos, 8 GB y ninguna tarjeta gráfica mediante `TLAMATINI_VOICE_PROFILE` (un objeto
   JSON como `{"cores": 4, "ram_gb": 8, "gpu": false}`, solo para pruebas; si no se puede

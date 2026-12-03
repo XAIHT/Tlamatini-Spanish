@@ -1,6 +1,6 @@
 # Reparación del instalador: asociaciones de archivos · 30 de noviembre de 2026
 
-Versión vigente: **1.100.0**.
+Versión vigente: **1.101.0**.
 
 El instalador registraba .flw y .fpmt, pero después podía fallar al compilar el
 código temporal de Add-Type utilizado para avisar al Explorador. El registro

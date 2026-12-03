@@ -1803,7 +1803,7 @@ def build_chapters(f: dict) -> list[Chapter]:
     ])
 
     release = Chapter("release", "VIII", "Release actual",
-        f"Última versión publicada: {f['version']} — steering, respuestas habladas oración por oración y modo de voz.",
+        f"Última versión publicada: {f['version']} — hablarle encima en el modo de voz, steering y respuestas habladas.",
         accent="gold", sections=[
         Section("release188", "HEREDADO DE v1.88.0", "Terminales a la vista y un release privado con tus datos",
             "Tlamatini v1.88.0 introdujo Terminater; su tag se creó el 20 de octubre.",
