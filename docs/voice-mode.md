@@ -2,6 +2,12 @@
 
 > Última versión publicada: **[v1.101.0](changes/2026-12-03-v1.101.0.md)**.
 
+> **Días 4 y 5 (2026-12-04), después de v1.101.0 — todavía sin publicar.** Comandos
+> hablados, Multi-Turn y Ask Execs por voz, **Config → Modo de voz** y los archivos de su voz,
+> que se descargan la primera vez que los pides. Pruebas visibles en cada edición: 32 de 32
+> (comandos hablados y sus voces) y 17 de 17 (los archivos de su voz).
+> [Registro del cambio](changes/2026-12-04-voice-mode-days-4-5.md).
+
 > **Fase 1 (Hablar y escuchar), 2026-11-29.** La prueba visible (puntos de control 1–4 y 9
 > del diseño) pasó 28 de 28 en las dos ediciones, y 35 de 35 en una computadora modesta
 > simulada (V1). La corrección del fin de turno que mostró la prueba V1 pasó su
@@ -27,6 +33,9 @@
 | **M** | Silencia / reactiva el micrófono |
 | **Barra espaciadora** | Salta el resto de lo que ella está diciendo |
 | *Hablarle encima* | Hace una pausa; si sigues hablando se detiene, y un "ajá" corto la deja continuar |
+| *"Detente"* / *"Cancela"* | Deja de hablar, y una solicitud que sigue en curso se cancela, como con **Cancelar** |
+| *"Cállate"* / *"Espera"* | Deja de hablar y te escucha; una solicitud en curso sigue |
+| *"Repítelo"* | Vuelve a decir su última respuesta |
 | **Ctrl+Alt+V** | Inicia o termina el modo de voz |
 | *"Adiós, Tlamatini"* / *"Goodbye, Tlamatini"* | Termina el modo de voz con una despedida |
 
@@ -39,10 +48,12 @@ ella empieza a hablar en cuanto escribe su primera oración y sigue oración por
 Su propia voz neuronal (Bella en inglés, Dora en español; Kokoro en la tarjeta gráfica o
 Supertonic en el procesador) habla donde está instalada. Si no, la voz del navegador lee
 cada oración, y la página cambia a ella sola si su voz deja de responder. Un checkout de
-código fuente toma su voz del entorno de voz de la fase 0; las versiones instaladas usan la
-voz del navegador mientras los archivos de voz no se empaqueten. Con **Multi-Turn
+código fuente toma su voz del entorno de voz de la fase 0; un Tlamatini instalado usa la voz
+del navegador mientras los archivos de su voz no estén en la computadora (ver
+[Los archivos de su voz](#los-archivos-de-su-voz-primer-uso)). Con **Multi-Turn
 activado**, la pregunta pasa por la cadena completa y sus herramientas, y ella lee toda la
-respuesta cuando termina. Prueba visible, 2026-12-01: 36 de 36 en cada edición; su voz
+respuesta cuando termina, con su propia voz donde está instalada. Prueba visible,
+2026-12-01: 36 de 36 en cada edición; su voz
 empezó unos 3.6 s después de terminar la pregunta.
 
 ## Hablarle encima (v1.101.0)
@@ -63,6 +74,73 @@ primeras palabras ya no esperan una consulta a internet (con una ruta IPv6 rota 
 esperado 170 s). Pruebas visibles, 2026-12-02: hablarle encima pasó 16 de 16 en cada edición
 (ella hizo la pausa unos 230 ms después de la primera palabra); 15 sonidos cortos y 15
 interrupciones pasaron en cada edición, y una prueba de eco de 10 minutos no tuvo pausas falsas.
+
+## Comandos hablados, Multi-Turn y Ask Execs por voz (fase 3)
+
+Una frase que es **solo** un comando nunca se envía al chat. Palabras como "por favor" o
+"Tlamatini" alrededor no cambian nada, y una frase que solo contiene la palabra (*"Cancela
+la reunión de mañana"*) es un mensaje normal. Los dos idiomas funcionan en las dos
+ediciones.
+
+| Di | Qué pasa |
+|---|---|
+| *"Detente"*, *"Cancela"*, *"Olvídalo"* | Deja de hablar, y una solicitud que sigue en curso se cancela, como con **Cancelar** |
+| *"Cállate"*, *"Espera"*, *"Un momento"* | Deja de hablar y te escucha; una solicitud en curso sigue |
+| *"Repítelo"*, *"Otra vez"*, *"¿Qué dijiste?"* | Vuelve a decir su última respuesta |
+
+* **Multi-Turn por voz.** Mientras corre una solicitud Multi-Turn hablada, ella sigue
+  escuchando: *"Detente"* la cancela, y cualquier otra cosa que digas la guía, como si la
+  escribieras mientras trabaja (ver [Steering](steering.md)). Cuando termina, lee la
+  respuesta con su propia voz.
+* **Ask Execs por voz.** Cuando una herramienta necesita tu permiso, ella pregunta en voz
+  alta: *"¿Puedo ejecutar …? Por favor di sí o no."* Un *"Sí"* o *"Adelante"* corto la
+  ejecuta; un *"No"* o *"No lo hagas"* la rechaza, y el diálogo Permitir/Denegar sigue tu
+  respuesta. Si después de dos intentos no te entiende, el diálogo se queda en la pantalla
+  para el mouse.
+
+## Config → Modo de voz
+
+**Config → Modo de voz** guarda tres opciones en este navegador:
+
+| Ajuste | Opciones |
+|---|---|
+| Cuando dejas de hablar | **Rápido**, **Equilibrado** (recomendado) o **Paciente** (los ajustes de abajo) |
+| El idioma en que hablas | **Español**, **Inglés** o **Detectarlo** por tus primeras palabras |
+| Su voz | **Su propia voz** (recomendada): Kokoro en una tarjeta gráfica NVIDIA; sin ella, la voz del navegador · **Su voz del procesador**: Supertonic, sin tarjeta gráfica; puede ser lenta en una computadora modesta · **Orpheus**: a través de Ollama, solo en inglés, el modelo de voz de Config → Modelos → Voz · **Voz del navegador**: la más ligera, no carga ningún modelo de voz |
+
+En una computadora sin tarjeta gráfica NVIDIA, *Su propia voz* es la voz del navegador: ahí
+Supertonic era más lenta que el habla (silencios entre oraciones) y hacía más lenta la
+escucha, así que solo habla cuando tú la eliges (decisión de Angela, 2026-12-04).
+
+## Los archivos de su voz (primer uso)
+
+Un Tlamatini instalado no trae los archivos de su voz (la versión publicada debe pesar menos
+de 2 GB) y habla con la voz del navegador hasta que los pidas. Smart Turn (8 MB) sí viene en
+el instalador.
+
+| Archivos | Tamaño | Para |
+|---|---|---|
+| Su propia voz | unos 1.5 GB | una tarjeta NVIDIA de la generación Turing (GeForce 16 y 20) o más nueva, con un controlador para CUDA 13 |
+| Su voz del procesador | unos 400 MB | cualquier computadora |
+
+* **Se pregunta una vez.** En una computadora con esa tarjeta, el primer **Hablar** pregunta
+  una sola vez si quieres descargar su propia voz; su voz del procesador solo se pregunta
+  cuando la eliges en Config → Modo de voz y guardas. **Descargar** la empieza; **Ahora no**
+  deja la voz del navegador. **Archivos de su voz**, en Config → Modo de voz, descarga
+  cualquiera de las dos cuando quieras, muestra el avance y puede **Cancelar**.
+* **Se verifica.** Cada archivo está fijado a su SHA-256; un archivo que no coincide se borra
+  y la voz no se instala. Si la conexión se corta, la descarga sigue donde se quedó. Hace
+  falta unas 3.5 veces su tamaño libres en el disco.
+* **Se comparte.** Los archivos van a `%LOCALAPPDATA%\Tlamatini\voice_models` y
+  `%LOCALAPPDATA%\Tlamatini\voice_packages`; las dos ediciones y todos los Tlamatini de la
+  computadora los comparten, así que cada voz se descarga una sola vez.
+* **Lista.** Termina el modo de voz y presiona **Hablar** otra vez para oír su nueva voz.
+* El registro de Tlamatini sigue cada descarga en líneas `[VOICE-PACK]`.
+* Un checkout de código fuente ya habla desde su entorno de voz de la fase 0, así que ahí no
+  se ofrece nada.
+
+DirectML (230 MB, cualquier tarjeta gráfica) se midió primero y se descartó: las capas de
+Kokoro no corren en él.
 
 ## Dónde funciona
 
@@ -107,6 +185,12 @@ navegador → el formulario normal del chat → la respuesta normal → TLM_VOIC
 | `agent/test_voice_mode.py` | Ajustes, tramas, fin de turno, socket, runtime y empaquetado |
 | `agent/test_voice_mode_barge.py` | Hablarle encima, sonidos cortos, eco, recorte, Smart Turn y ritmo |
 | `agent/test_speech_model_offline.py` | El modelo de voz cargado primero desde el disco |
+| `agent/voice_packs.py` | Los archivos de su voz: fijaciones, la revisión de NVIDIA, la oferta, la descarga, la verificación y la instalación (solo biblioteca estándar) |
+| `agent/voice_packs_views.py` | `/agent/voice_packs/` (estado), `start/` y `cancel/` |
+| `static/agent/js/voice_mode_config.js` | Config → Modo de voz y sus filas de **Archivos de su voz** |
+| `agent/management/commands/check_voice_mode.py` | Compuerta de publicación: inicia los trabajadores que escuchan y hablan, y el socket |
+| `agent/test_voice_mode_phase3.py` | Comandos hablados, escuchar mientras trabaja, Ask Execs por voz, la voz elegida |
+| `agent/test_voice_packs.py` | Los archivos de su voz: fijaciones, la oferta, descarga e instalación, las direcciones, el registro |
 
 **Fin de turno.** Tras una pausa corta, el Ear escribe lo que se dijo y revisa las últimas
 palabras. Una frase que termina en *"y"*, *"que"*, *"la"*, *"se llama"*, *"and"*, *"the"*
@@ -121,9 +205,11 @@ larga: entonces el Ear la espera en lugar de escribir las mismas palabras por se
 | **balanced** (predeterminado) | 0.9 s | 2.6 s |
 | patient | 1.4 s | 4.0 s |
 
-El ajuste y el idioma (`auto`, `en`, `es`; en esta edición el predeterminado es `es`) se
-leen del almacenamiento del navegador `tlm_voice_mode_v1`
-(`{"preset": ..., "language": ...}`); todavía no hay pantalla de ajustes.
+**Config → Modo de voz** guarda el ajuste, el idioma (`auto`, `en`, `es`; en esta edición el
+predeterminado es `es`) y su voz (`auto`, `processor`, `orpheus`, `browser`) en el
+almacenamiento del navegador `tlm_voice_mode_v1`
+(`{"preset": ..., "language": ..., "voice": ...}`); el servidor los vuelve a revisar
+(`voice_mode_settings.validate_settings`).
 
 **Códigos de cierre:** 4401 sin sesión iniciada · 4403 otro sitio · 4409 otra pestaña
 tomó el modo de voz · 4413 trama demasiado grande · 4429 demasiadas tramas.
@@ -145,21 +231,24 @@ tomó el modo de voz · 4413 trama demasiado grande · 4429 demasiadas tramas.
    descartan; un *"Gracias"* real se conserva.
 6. Computadoras pequeñas: el Ear usa como máximo cuatro hilos, deja un núcleo libre y ahí
    corre con prioridad por debajo de lo normal.
-7. Nada nuevo que descargar: la detección de voz usa los archivos de Silero que
+7. Escuchar no descarga nada: la detección de voz usa los archivos de Silero que
    faster-whisper ya trae, y el reconocimiento usa el mismo modelo de Whisper que el Mic.
+8. Los archivos de su voz se descargan solo cuando una persona lo pide (**Descargar**), se
+   verifican contra su SHA-256 fijado y se instalan completos o no se instalan, y solo el
+   trabajador que habla los carga: el proceso web nunca los importa.
 
-## Límites de la fase 1
+## Límites
 
 * Con la voz del navegador no puedes interrumpirla hablando: usa la **barra espaciadora**
   o **Esc**.
-* No hay pantalla de ajustes ni subtítulos en vivo mientras hablas; ella empieza a leer
+* No hay subtítulos en vivo mientras hablas. Con Multi-Turn activado, ella empieza a leer
   solo cuando la respuesta está completa.
 * La insignia **🎙 hablado** no se guarda: después de recargar, el mensaje se ve como uno
   escrito.
 
 ## Verificaciones
 
-* Pruebas unitarias (consola visible): `python Tlamatini/manage.py test agent.test_voice_mode agent.test_voice_mode_barge agent.test_speech_model_offline`
+* Pruebas unitarias (consola visible): `python Tlamatini/manage.py test agent.test_voice_mode agent.test_voice_mode_barge agent.test_speech_model_offline agent.test_voice_mode_phase3 agent.test_voice_packs`
 * Prueba visible (Chrome con interfaz, fotos de Shoter), puntos de control 1–4 y 9:
   `python .claude/skills/tlamatini-daily-chat-test/harness/voice_mode_visible.py` —
   pasaron 28 de 28 el 29 de noviembre de 2026.
@@ -167,6 +256,25 @@ tomó el modo de voz · 4413 trama demasiado grande · 4429 demasiadas tramas.
   `python .claude/skills/tlamatini-daily-chat-test/harness/voice_mode_barge_visible.py` —
   pasaron 16 de 16 el 2 de diciembre de 2026; `voice_mode_soak_visible.py` corre la prueba de
   eco de 10 minutos y las 30 veces que se le habla encima.
+* Comandos hablados y sus voces (Chrome con interfaz, fotos de Shoter):
+  `python .claude/skills/tlamatini-daily-chat-test/harness/voice_mode_phase3_visible.py` —
+  pasaron 32 de 32 en cada edición el 4 de diciembre de 2026.
+* Los archivos de su voz (Chrome con interfaz, fotos de Shoter):
+  `python .claude/skills/tlamatini-daily-chat-test/harness/voice_packs_visible.py` copia su
+  voz del procesador desde una copia local a una carpeta de prueba, así que no descarga nada;
+  pasaron 17 de 17 en cada edición el 4 de diciembre de 2026.
+* Compuerta de publicación: `python Tlamatini/manage.py check_voice_mode` inicia los
+  trabajadores que escuchan y hablan, y el socket; `build.py` la corre dentro de la app
+  congelada y se niega a empaquetar si falla. Desde el código fuente pasó en cada edición el
+  4 de diciembre de 2026; no se hizo una compilación congelada.
+* Resistencia (Chrome con interfaz, fotos de Shoter): `voice_mode_soak_visible.py --minutes 30
+  --interruptions 30` borra el historial del chat de la cuenta con la que entra, reproduce 30
+  minutos de sus respuestas por las bocinas y luego le habla encima 30 veces. 4 de diciembre
+  de 2026: inglés 9 de 9 (37 respuestas a 37 preguntas, ninguna pausa falsa, 15 de 15 sonidos
+  cortos y 15 de 15 interrupciones); español 9 de 9 en la segunda corrida (46 respuestas a 46
+  preguntas, ninguna pausa falsa, 15 de 15 sonidos cortos y 15 de 15 interrupciones). En la
+  primera corrida en español un *"Ajá"* se escribió como *"Ás"* y ella se detuvo; ahora *"as"*
+  es un sonido corto en español.
 * Una computadora modesta (V1): agrega `--profile V1`. Al Ear se le dice que tiene 4
   núcleos, 8 GB y ninguna tarjeta gráfica mediante `TLAMATINI_VOICE_PROFILE` (un objeto
   JSON como `{"cores": 4, "ram_gb": 8, "gpu": false}`, solo para pruebas; si no se puede
@@ -177,4 +285,4 @@ tomó el modo de voz · 4413 trama demasiado grande · 4429 demasiadas tramas.
   por turno (cada decodificación queda en el registro como `VOICE-EAR decode trial` o
   `final`), e informa cuándo se escribieron tus palabras y cuándo empezó su voz, medido desde
   el final de las palabras grabadas. Pasaron 35 de 35 el 29 de noviembre de 2026, antes de la
-  corrección del fin de turno; la prueba con la corrección está **pendiente**.
+  corrección del fin de turno, y 37 de 37 con ella, en las dos ediciones.
