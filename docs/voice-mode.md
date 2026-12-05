@@ -2,6 +2,14 @@
 
 > Última versión publicada: **[v1.101.0](changes/2026-12-03-v1.101.0.md)**.
 
+> **El Ear en la tarjeta gráfica (2026-12-05), después de v1.101.0 — todavía sin publicar.**
+> Con una tarjeta NVIDIA y los archivos de su voz, el Ear escribe tus palabras en la tarjeta:
+> 78 ms en vez de 782 ms para una oración de 3 segundos, 172 ms en vez de 891 ms para una de
+> 10 (el modelo de Whisperer "base" en una RTX 4070). Los archivos de su voz crecen a unos
+> 2.1 GB; una computadora sin la tarjeta o sin los archivos escucha en el procesador
+> exactamente como antes.
+> [Registro del cambio](changes/2026-12-05-voice-mode-ear-on-the-graphics-card.md).
+
 > **Días 4 y 5 (2026-12-04), después de v1.101.0 — todavía sin publicar.** Comandos
 > hablados, Multi-Turn y Ask Execs por voz, **Config → Modo de voz** y los archivos de su voz,
 > que se descargan la primera vez que los pides. Pruebas visibles en cada edición: 32 de 32
@@ -120,7 +128,7 @@ el instalador.
 
 | Archivos | Tamaño | Para |
 |---|---|---|
-| Su propia voz | unos 1.5 GB | una tarjeta NVIDIA de la generación Turing (GeForce 16 y 20) o más nueva, con un controlador para CUDA 13 |
+| Su propia voz | unos 2.1 GB | una tarjeta NVIDIA de la generación Turing (GeForce 16 y 20) o más nueva, con un controlador para CUDA 13 |
 | Su voz del procesador | unos 400 MB | cualquier computadora |
 
 * **Se pregunta una vez.** En una computadora con esa tarjeta, el primer **Hablar** pregunta
@@ -130,7 +138,14 @@ el instalador.
   cualquiera de las dos cuando quieras, muestra el avance y puede **Cancelar**.
 * **Se verifica.** Cada archivo está fijado a su SHA-256; un archivo que no coincide se borra
   y la voz no se instala. Si la conexión se corta, la descarga sigue donde se quedó. Hace
-  falta unas 3.5 veces su tamaño libres en el disco.
+  falta unas 3.5 veces su tamaño libres en el disco. El antivirus de Windows lee cada
+  biblioteca nueva por un momento; la instalación lo espera (como máximo 60 s) en vez de fallar.
+* **Escucha más rápida.** Su propia voz también trae cuBLAS 12 de NVIDIA (553 MB de la
+  descarga), así que el Ear escribe tus palabras en la tarjeta gráfica: unas 10 veces más
+  rápido para una oración corta (78 ms en vez de 782 ms en una RTX 4070, modelo "base"). Una
+  descarga anterior de su voz (versión 1) baja solo este archivo. Sin tarjeta NVIDIA o sin los
+  archivos de su voz, el Ear escucha en el procesador, exactamente como antes: no hay nada que
+  activar ni desactivar.
 * **Se comparte.** Los archivos van a `%LOCALAPPDATA%\Tlamatini\voice_models` y
   `%LOCALAPPDATA%\Tlamatini\voice_packages`; las dos ediciones y todos los Tlamatini de la
   computadora los comparten, así que cada voz se descarga una sola vez.
@@ -166,8 +181,8 @@ agent/voice_mode_runtime.py  →  trabajador residente en el Python incluido, lo
    ▼
 agents/whisperer/voice_ear_worker.py
    Silero VAD (los archivos ONNX de faster-whisper) → Endpointer (pausa → revisión de palabras → tope)
-   → faster-whisper (el modelo de Whisperer en Config ▸ Modelos; la tarjeta gráfica cuando funciona,
-     si no el procesador) → palabras "final"
+   → faster-whisper (el modelo de Whisperer en Config ▸ Modelos; en la tarjeta gráfica con el
+     cuBLAS 12 de los archivos de su voz (TLAMATINI_EAR_DLL_DIRS), si no el procesador) → palabras "final"
    │
    ▼
 navegador → el formulario normal del chat → la respuesta normal → TLM_VOICE.speak → escuchar otra vez
@@ -185,7 +200,7 @@ navegador → el formulario normal del chat → la respuesta normal → TLM_VOIC
 | `agent/test_voice_mode.py` | Ajustes, tramas, fin de turno, socket, runtime y empaquetado |
 | `agent/test_voice_mode_barge.py` | Hablarle encima, sonidos cortos, eco, recorte, Smart Turn y ritmo |
 | `agent/test_speech_model_offline.py` | El modelo de voz cargado primero desde el disco |
-| `agent/voice_packs.py` | Los archivos de su voz: fijaciones, la revisión de NVIDIA, la oferta, la descarga, la verificación y la instalación (solo biblioteca estándar) |
+| `agent/voice_packs.py` | Los archivos de su voz: fijaciones, la revisión de NVIDIA, la oferta, la descarga, la verificación y la instalación, y el cuBLAS 12 del Ear junto a ellos (solo biblioteca estándar) |
 | `agent/voice_packs_views.py` | `/agent/voice_packs/` (estado), `start/` y `cancel/` |
 | `static/agent/js/voice_mode_config.js` | Config → Modo de voz y sus filas de **Archivos de su voz** |
 | `agent/management/commands/check_voice_mode.py` | Compuerta de publicación: inicia los trabajadores que escuchan y hablan, y el socket |
@@ -235,7 +250,9 @@ tomó el modo de voz · 4413 trama demasiado grande · 4429 demasiadas tramas.
    faster-whisper ya trae, y el reconocimiento usa el mismo modelo de Whisper que el Mic.
 8. Los archivos de su voz se descargan solo cuando una persona lo pide (**Descargar**), se
    verifican contra su SHA-256 fijado y se instalan completos o no se instalan, y solo el
-   trabajador que habla los carga: el proceso web nunca los importa.
+   trabajador que habla los carga: el proceso web nunca los importa. Su cuBLAS 12 solo lo
+   carga el trabajador que escucha, por ruta completa; una biblioteca que no se puede cargar se
+   informa como error, nunca como una ventana de Windows que el trabajador tendría que esperar.
 
 ## Límites
 
@@ -263,6 +280,12 @@ tomó el modo de voz · 4413 trama demasiado grande · 4429 demasiadas tramas.
   `python .claude/skills/tlamatini-daily-chat-test/harness/voice_packs_visible.py` copia su
   voz del procesador desde una copia local a una carpeta de prueba, así que no descarga nada;
   pasaron 17 de 17 en cada edición el 4 de diciembre de 2026.
+* El Ear en la tarjeta gráfica (consola visible, 5 de diciembre de 2026): después de que la
+  actualización descargó cuBLAS 12 en los archivos de su voz (553 MB, de la versión 1 a la 2 en
+  37 s), el propio Recognizer del trabajador tardó 78 ms (tarjeta gráfica) contra 782 ms
+  (procesador) en una oración de 3.1 segundos, y 172 ms contra 891 ms en una de 9.8, con las
+  mismas palabras en los dos casos. Un archivo de cuBLAS roto a propósito se rechazó en
+  0.00 s sin ninguna ventana de Windows, en las dos ediciones.
 * Compuerta de publicación: `python Tlamatini/manage.py check_voice_mode` inicia los
   trabajadores que escuchan y hablan, y el socket; `build.py` la corre dentro de la app
   congelada y se niega a empaquetar si falla. Desde el código fuente pasó en cada edición el
