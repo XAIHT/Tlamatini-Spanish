@@ -93,8 +93,9 @@ please." La etiqueta anotada v1.102.0-beta.1 se creó el 2026-12-05 (inglés `1b
 1.102.0-beta.1 cada encabezado de versión actual, `package.json`, el marcador de
 autoconocimiento, el README, el Book y VERSIONING, y resume los comandos hablados, Multi-Turn y
 Ask Execs por voz, Config → Modo de voz con los archivos de su voz y el Ear en la tarjeta
-gráfica. El PDF, el PPTX y el atlas no se regeneraron. Para revertir, regresa los encabezados y
-`package.json` a 1.101.0 y borra el nuevo registro. Los registros históricos, la evidencia
+gráfica. Después se regeneraron el dossier PDF y la presentación de PowerPoint; el atlas no.
+Para revertir, regresa los encabezados y `package.json` a 1.101.0, borra el nuevo registro y
+restaura desde Git el PDF y la presentación. Los registros históricos, la evidencia
 fechada, las versiones fijadas de dependencias y el historial de Git conservan su identidad.
 
 ## 2026-12-03 — Documentación de la versión publicada 1.101.0

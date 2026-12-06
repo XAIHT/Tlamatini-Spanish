@@ -286,6 +286,29 @@ def wizard_section(section):
 
 def release_sections(section, facts):
     return [
+        section("release11020_voicecommands", f"PUBLICADO · v{facts['version']}", "Comandos de voz y escucha más rápida",
+                "Detente, silencio y repítelo por voz, Multi-Turn y Ask Execs por voz, y la escucha en la GPU.",
+                body=[
+                    'En el modo de voz, un "detente", "silencio" o "repítelo" dicho como oración completa, en '
+                    "español o en inglés, es un comando que nunca llega al chat. Con Multi-Turn activado, una "
+                    "petición hablada recorre la cadena completa con sus herramientas, el usuario puede guiarla "
+                    "por voz mientras trabaja y una pregunta de Ask Execs acepta un sí o un no hablado; después "
+                    "de dos intentos poco claros, el diálogo espera al mouse. Config → Modo de voz elige el "
+                    "preset, el idioma y la voz: automática, la voz del procesador, Orpheus o la voz del navegador.",
+                    "En el primer Hablar con una tarjeta NVIDIA adecuada, ella ofrece una sola vez los archivos de "
+                    "su propia voz (unos 2.1 GB, verificados con SHA-256, con reanudación); una computadora sin "
+                    "ella habla con la voz del navegador. La versión 2 de esos archivos agrega cuBLAS 12, así que "
+                    "el Ear escribe las palabras en la tarjeta gráfica: 78 ms en vez de 782 ms para una oración de "
+                    "3 segundos en una RTX 4070. Marcar una casilla de la barra de herramientas en el modo de voz "
+                    "hace que diga un aviso corto, y su propia voz y la voz del navegador nunca suenan juntas. "
+                    "Verificado el 4 y el 5 de diciembre de 2026: 32 de 32 puntos de comandos hablados, 17 de 17 "
+                    "de los archivos de su voz, 55 de 55 de los avisos y 29 de 29 de una sola voz en cada edición.",
+                ], deck_points=[
+                    ("Comandos", "Detente, silencio y repítelo nunca llegan al chat."),
+                    ("Por voz", "Multi-Turn, steering y el sí o no de Ask Execs."),
+                    ("Más rápido", "El Ear en la GPU: 78 ms en vez de 782 ms."),
+                    ("Evidencia", "32/32, 17/17, 55/55 y 29/29 por edición."),
+                ]),
         section("release11010_bargein", f"PUBLICADO · v{facts['version']}", "Hablarle encima en el modo de voz",
                 "Mientras ella habla con su propia voz, hablarle encima la pausa y seguir hablando la detiene.",
                 body=[
