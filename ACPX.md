@@ -8,7 +8,7 @@
 -->
 # ACPX & Skills in Tlamatini — A complete guide for dummies
 
-> Última versión publicada: **[v1.101.0](docs/changes/2026-12-03-v1.101.0.md)**.
+> Última versión publicada: **[v1.102.0-beta.1](docs/changes/2026-12-05-v1.102.0-beta.1.md)**.
 
 ## Conservado de v1.92.3 — Descargas, actualizaciones y aislamiento de compilaciones
 
@@ -89,7 +89,7 @@ Contracts and evidence: [v1.90.0](docs/changes/2026-10-22-v1.90.0.md), [Canvas e
 >
 > **Compact mode (2026-10-01, shipped in v1.74.0; the switch 2026-10-02, shipped in v1.75.0):** when the configured model's real window cannot hold Tlamatini's complete request, that request runs in Compact mode. As tagged in v1.74.0, ACPX was switched off for it and the ACPX checkbox was locked, so the 12 ACPX/Skill tools were not bound at all. **Since 2026-10-02 (shipped in v1.75.0, tag at `f7eb53ff`) that ACPX lock is GONE:** Compact mode is a real toolbar switch that unticks the Configure rows (all but System-Metrics, Files-Search and Current-Time) and binds exactly what the user ticks back, so an ACPX/Skill tool rides along only when its row is ticked **and** the toolbar's ACPX box is on. A small model locks the Compact mode box ON; while the box is OFF, a model that holds everything activated gets the complete request byte for byte. See `docs/claude/architecture.md` → *Compact mode* and `docs/claude/multi-turn.md` → *Multi-Turn on a small model — Compact mode*.
 
-> **Última versión publicada: Tlamatini 1.101.0.** Permite hablarle encima en el modo de voz y carga el modelo de voz desde el disco, e incluye el steering, las respuestas del modo de voz oración por oración, el modo de voz sin manos, Torrenter, configuración de 250 WPM, distribución verificada del desinstalador y entornos de compilación aislados. ACPX conserva sus 12 herramientas de ACPX/habilidades y su modelo de permisos.
+> **Última versión publicada: Tlamatini 1.102.0-beta.1.** Agrega comandos hablados, Multi-Turn y Ask Execs por voz, los archivos de su voz y la escucha en la tarjeta gráfica, e incluye hablarle encima en el modo de voz, el modelo de voz cargado desde el disco, el steering, las respuestas del modo de voz oración por oración, el modo de voz sin manos, Torrenter, configuración de 250 WPM, distribución verificada del desinstalador y entornos de compilación aislados. ACPX conserva sus 12 herramientas de ACPX/habilidades y su modelo de permisos.
 
 ---
 

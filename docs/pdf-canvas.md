@@ -1,6 +1,6 @@
 # PDF en las pestañas del Canvas y su contexto
 
-> Última versión publicada: **[v1.101.0](changes/2026-12-03-v1.101.0.md)**.
+> Última versión publicada: **[v1.102.0-beta.1](changes/2026-12-05-v1.102.0-beta.1.md)**.
 
 
 **Views → Canvas** keeps this document and its viewer alive while hiding the pane. Opening a document shows the pane again. **Views → Reset layout** restores both panes and their sizes without clearing the document or context. See [v1.85.0](changes/2026-10-16-v1.85.0.md).

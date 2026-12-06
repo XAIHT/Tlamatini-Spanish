@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/XAIHT/Tlamatini-Spanish/releases/tag/v1.101.0"><img src="https://img.shields.io/badge/RELEASE-v1.101.0-38BDF8?style=for-the-badge&labelColor=101827" alt="Tlamatini versión de lanzamiento v1.101.0" /></a>
+  <a href="https://github.com/XAIHT/Tlamatini-Spanish/releases/tag/v1.102.0-beta.1"><img src="https://img.shields.io/badge/RELEASE-v1.102.0--beta.1-38BDF8?style=for-the-badge&labelColor=101827" alt="Tlamatini versión de lanzamiento v1.102.0-beta.1" /></a>
   <a href="#installation"><img src="https://img.shields.io/badge/WINDOWS-10%20%7C%2011-14B8A6?style=for-the-badge&labelColor=101827" alt="Windows 10 and 11" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/OPEN%20SOURCE-MIT-E9C46A?style=for-the-badge&labelColor=101827" alt="MIT open source" /></a>
   <a href="https://discord.gg/WFQsrskgc"><img src="https://img.shields.io/badge/DISCORD-JOIN%20US-818CF8?style=for-the-badge&labelColor=101827&logo=discord&logoColor=white" alt="Join the community on Discord" /></a>
@@ -31,7 +31,7 @@
   <a href="https://xaiht.org">Sitio web</a> ·
   <a href="BookOfTlamatini.md">Guía completa</a> ·
   <a href="Tlamatini-Architecture.pdf">Atlas de arquitectura</a> ·
-  <a href="docs/changes/2026-12-03-v1.101.0.md">Novedades</a>
+  <a href="docs/changes/2026-12-05-v1.102.0-beta.1.md">Novedades</a>
 </p>
 
 > > [!IMPORTANT]
@@ -52,9 +52,21 @@
 </p>
 
 
-> Última versión publicada: **[v1.101.0](docs/changes/2026-12-03-v1.101.0.md)**.
+> Última versión publicada: **[v1.102.0-beta.1](docs/changes/2026-12-05-v1.102.0-beta.1.md)**.
 
-## v1.101.0 — Háblale encima, y te escucha antes
+## v1.102.0-beta.1 — Comandos de voz, Multi-Turn por voz, y te escucha en la tarjeta gráfica
+
+En el modo de voz ahora puedes decir "detente", "silencio" o "repítelo" y ella lo hace. Con
+Multi-Turn marcado, una petición hablada usa todas sus herramientas, puedes guiarla por voz
+mientras trabaja y puedes responder una pregunta de Ask Execs con un sí o un no hablado.
+**Config → Modo de voz** elige el preset, el idioma y su voz. Con una tarjeta NVIDIA adecuada
+te ofrece una sola vez los archivos de su voz, y con ellos te escucha en la tarjeta gráfica:
+hasta diez veces más rápido. Si marcas una casilla de la barra de herramientas durante el modo
+de voz, ella te dice qué cambió, y nunca hablan dos voces a la vez. Consulta
+[Modo de voz](docs/voice-mode.md) y el
+[registro de la versión v1.102.0-beta.1](docs/changes/2026-12-05-v1.102.0-beta.1.md).
+
+## Incluido desde v1.101.0 — Háblale encima, y te escucha antes
 
 En el modo de voz ya puedes hablarle encima mientras responde con su propia voz. Empieza a
 hablar y ella hace una pausa en aproximadamente un cuarto de segundo; si sigues hablando, se
@@ -151,7 +163,7 @@ El compilador combinado anticipa el número que informará cada edición antes d
 
 ## Edita, aprende, ejecuta
 
-La versión 1.101.0 mantiene a Tlamatini cerca del trabajo mismo: **un canvas editable, una tutora que lee tu texto en vivo y terminales reales que puedes ver.**
+La versión 1.102.0-beta.1 mantiene a Tlamatini cerca del trabajo mismo: **un canvas editable, una tutora que lee tu texto en vivo y terminales reales que puedes ver.**
 
 ### ✍️ Edita el archivo junto a la conversación
 
@@ -202,13 +214,13 @@ segmento de enseñanza, elige qué dice y cuándo, y deja que la voz termine ant
 teclear. Los presets **Estándar** y **Aprendizaje guiado** te dan un punto de partida;
 la Vista previa te deja probar el borrador antes de guardar. [Explora la configuración →](docs/interaction-settings.md)
 
-**Versión de lanzamiento [1.101.0](docs/changes/2026-12-03-v1.101.0.md).** Torrenter permite gestionar las descargas de cada cuenta desde el chat y el panel de control agéntico. El Editor en vivo y Terminater admiten hasta 250 WPM. El actualizador distribuye el desinstalador y conserva la bóveda. Cada compilación mantiene un bloqueo sobre el entorno de Python correspondiente a sus dependencias.
+**Versión de lanzamiento [1.102.0-beta.1](docs/changes/2026-12-05-v1.102.0-beta.1.md).** Torrenter permite gestionar las descargas de cada cuenta desde el chat y el panel de control agéntico. El Editor en vivo y Terminater admiten hasta 250 WPM. El actualizador distribuye el desinstalador y conserva la bóveda. Cada compilación mantiene un bloqueo sobre el entorno de Python correspondiente a sus dependencias.
 
 **Desde [v1.91.0](docs/changes/2026-10-23-v1.91.0.md):** el diálogo de configuración
 compartido controla el comportamiento real del editor y de la terminal en el chat y en ambos
-paneles de control. Esta configuración está incluida en la versión de lanzamiento **1.101.0**.
+paneles de control. Esta configuración está incluida en la versión de lanzamiento **1.102.0-beta.1**.
 
-**Historial de releases:** la edición en el canvas llegó con la v1.89.0; la tutoría del editor en vivo encabeza la [v1.90.0](docs/changes/2026-10-22-v1.90.0.md), junto con las terminales visibles que se presentaron en la [v1.88.0](docs/changes/2026-10-20-v1.88.0.md). El [registro de 1.97.0](docs/changes/2026-11-21-v1.97.0.md) agregó el Canvas con varios documentos, el [registro de 1.99.0](docs/changes/2026-11-30-v1.99.0.md) agregó el modo de voz, el [registro de 1.100.0](docs/changes/2026-12-01-v1.100.0.md) agregó el steering y las respuestas habladas, y el [registro de 1.101.0](docs/changes/2026-12-03-v1.101.0.md) describe la última versión publicada.
+**Historial de releases:** la edición en el canvas llegó con la v1.89.0; la tutoría del editor en vivo encabeza la [v1.90.0](docs/changes/2026-10-22-v1.90.0.md), junto con las terminales visibles que se presentaron en la [v1.88.0](docs/changes/2026-10-20-v1.88.0.md). El [registro de 1.97.0](docs/changes/2026-11-21-v1.97.0.md) agregó el Canvas con varios documentos, el [registro de 1.99.0](docs/changes/2026-11-30-v1.99.0.md) agregó el modo de voz, el [registro de 1.100.0](docs/changes/2026-12-01-v1.100.0.md) agregó el steering y las respuestas habladas, el [registro de 1.101.0](docs/changes/2026-12-03-v1.101.0.md) agregó hablarle encima, y el [registro de 1.102.0-beta.1](docs/changes/2026-12-05-v1.102.0-beta.1.md) describe la última versión publicada.
 
 ## Habla y escucha
 
@@ -389,7 +401,8 @@ Elige una puerta de entrada y profundiza tanto como lo necesite tu proyecto.
 | :--- | :--- |
 | [Book of Tlamatini](BookOfTlamatini.md) | La guía completa, la arquitectura, los workflows y la historia del desarrollo. |
 | [Todos los agents](agents_descriptions.md) | El catálogo de especialistas y el rol de cada agent. |
-| [Registro de la versión v1.101.0](docs/changes/2026-12-03-v1.101.0.md) | La última versión publicada: hablarle encima en el modo de voz y el modelo de voz desde el disco. |
+| [Registro de la versión v1.102.0-beta.1](docs/changes/2026-12-05-v1.102.0-beta.1.md) | La última versión publicada: comandos hablados, Multi-Turn y Ask Execs por voz, los archivos de su voz y la escucha en la tarjeta gráfica. |
+| [Registro de la versión v1.101.0](docs/changes/2026-12-03-v1.101.0.md) | Hablarle encima en el modo de voz y el modelo de voz desde el disco. |
 | [Registro de la versión v1.100.0](docs/changes/2026-12-01-v1.100.0.md) | Steering y respuestas del modo de voz oración por oración. |
 | [Registro de la versión v1.99.0](docs/changes/2026-11-30-v1.99.0.md) | Modo de voz, configuración guiada de xaiht.org y correcciones incluidas. |
 | [Registro de la versión v1.97.0](docs/changes/2026-11-21-v1.97.0.md) | Canvas con varios documentos, contexto explícito y funciones conservadas. |

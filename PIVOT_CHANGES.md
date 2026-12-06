@@ -8,9 +8,25 @@
 -->
 # Tlamatini — Change Pivot / Rollback Log
 
-> Última versión publicada: **[v1.101.0](docs/changes/2026-12-03-v1.101.0.md)**.
+> Última versión publicada: **[v1.102.0-beta.1](docs/changes/2026-12-05-v1.102.0-beta.1.md)**.
 
-## v1.101.0 — Interrumpirla en el modo de voz y el modelo de voz desde el disco
+## v1.102.0-beta.1 — Comandos hablados, los archivos de su voz y el Ear en la tarjeta gráfica
+
+En el modo de voz, un "detente", "silencio" o "repítelo" dicho como oración completa es un
+comando que nunca llega al chat. Con Multi-Turn activado, una petición hablada recorre la
+cadena completa, el steering funciona por voz y Ask Execs acepta un sí o un no hablado (dos
+intentos poco claros y el diálogo espera al mouse). Config → Modo de voz elige el preset, el
+idioma y la voz (`auto`, `processor`, `orpheus`, `browser`); `agent/voice_packs.py` descarga
+los archivos de su voz en el primer Hablar con una tarjeta NVIDIA adecuada (SHA-256 fijados,
+reanudación, instalación atómica), y una computadora sin ella habla con la voz del navegador.
+La versión 2 de esos archivos trae cuBLAS 12, así que el Ear decodifica en la tarjeta gráfica
+cuando la hay (78 ms en vez de 782 ms para una oración de 3 segundos); el procesador sigue
+como respaldo. Marcar una casilla de la barra de herramientas en el modo de voz hace que ella
+diga un aviso corto, y su propia voz y la voz del navegador nunca suenan juntas
+(`voice_mode.js`: `yieldVoice()`, `portraitClick()`). Consulta [Modo de voz](docs/voice-mode.md)
+y el [registro de la versión v1.102.0-beta.1](docs/changes/2026-12-05-v1.102.0-beta.1.md).
+
+## Incluido desde v1.101.0 — Interrumpirla en el modo de voz y el modelo de voz desde el disco
 
 Mientras ella habla con su propia voz, el Ear sigue escuchando: una voz más fuerte que lo que
 queda de su eco la pausa en aproximadamente un cuarto de segundo (el tiempo `barge` del preset
@@ -66,6 +82,20 @@ transporte, pero el sitio procesa el contenido; no hay cifrado de extremo a extr
 ni poscuántico en esta ruta. La instrucción/respuesta, recarga y aparición de permiso
 se comprobaron en un teléfono con la cuenta inglesa; denegación y cancelación
 siguen pendientes. Consulta [uso, límites y evidencia](docs/changes/2026-11-23-hosted-remote-prompts.md).
+
+## 2026-12-06 — Documentación de la versión 1.102.0-beta.1
+
+Solicitud textual: "Please update the documentation like Tlamatini.md and everywhere she takes
+the information to Self-modify in order to reflect the correct Tlamatinis' version number,
+please." La etiqueta anotada v1.102.0-beta.1 se creó el 2026-12-05 (inglés `1b2aa628`, español
+`e98ccab`) y se subió. Esta pasada agrega el
+[registro de la versión v1.102.0-beta.1](docs/changes/2026-12-05-v1.102.0-beta.1.md), lleva a
+1.102.0-beta.1 cada encabezado de versión actual, `package.json`, el marcador de
+autoconocimiento, el README, el Book y VERSIONING, y resume los comandos hablados, Multi-Turn y
+Ask Execs por voz, Config → Modo de voz con los archivos de su voz y el Ear en la tarjeta
+gráfica. El PDF, el PPTX y el atlas no se regeneraron. Para revertir, regresa los encabezados y
+`package.json` a 1.101.0 y borra el nuevo registro. Los registros históricos, la evidencia
+fechada, las versiones fijadas de dependencias y el historial de Git conservan su identidad.
 
 ## 2026-12-03 — Documentación de la versión publicada 1.101.0
 

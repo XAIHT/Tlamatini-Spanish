@@ -1,6 +1,6 @@
 # Modo de voz, el Ear en la tarjeta gráfica · 5 de diciembre de 2026
 
-Todavía sin publicar: este trabajo sigue a la v1.101.0
+Publicado en la [v1.102.0-beta.1](2026-12-05-v1.102.0-beta.1.md): este trabajo sigue a la v1.101.0
 ([registro de la versión](2026-12-03-v1.101.0.md)) y a los días 4 y 5
 ([registro del cambio](2026-12-04-voice-mode-days-4-5.md)).
 

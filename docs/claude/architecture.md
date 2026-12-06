@@ -8,7 +8,7 @@
 -->
 # Tlamatini — Architecture & Core Systems
 
-> Última versión publicada: **[v1.101.0](../changes/2026-12-03-v1.101.0.md)**.
+> Última versión publicada: **[v1.102.0-beta.1](../changes/2026-12-05-v1.102.0-beta.1.md)**.
 
 ## Modo de voz — interrumpirla y el modelo de voz desde el disco (v1.101.0)
 

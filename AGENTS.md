@@ -32,9 +32,25 @@ traducción anteriores que introduzcan diferencias de comportamiento.
 
 # Tlamatini instructions for Codex and every coding agent
 
-> Última versión publicada: **[v1.101.0](docs/changes/2026-12-03-v1.101.0.md)**.
+> Última versión publicada: **[v1.102.0-beta.1](docs/changes/2026-12-05-v1.102.0-beta.1.md)**.
 
-## v1.101.0 — Interrumpirla en el modo de voz y el modelo de voz desde el disco
+## v1.102.0-beta.1 — Comandos hablados, los archivos de su voz y el Ear en la tarjeta gráfica
+
+En el modo de voz, un "detente", "silencio" o "repítelo" dicho como oración completa es un
+comando que nunca llega al chat. Con Multi-Turn activado, una petición hablada recorre la
+cadena completa, el steering funciona por voz y Ask Execs acepta un sí o un no hablado (dos
+intentos poco claros y el diálogo espera al mouse). Config → Modo de voz elige el preset, el
+idioma y la voz (`auto`, `processor`, `orpheus`, `browser`); `agent/voice_packs.py` descarga
+los archivos de su voz en el primer Hablar con una tarjeta NVIDIA adecuada (SHA-256 fijados,
+reanudación, instalación atómica), y una computadora sin ella habla con la voz del navegador.
+La versión 2 de esos archivos trae cuBLAS 12, así que el Ear decodifica en la tarjeta gráfica
+cuando la hay (78 ms en vez de 782 ms para una oración de 3 segundos); el procesador sigue
+como respaldo. Marcar una casilla de la barra de herramientas en el modo de voz hace que ella
+diga un aviso corto, y su propia voz y la voz del navegador nunca suenan juntas
+(`voice_mode.js`: `yieldVoice()`, `portraitClick()`). Consulta [Modo de voz](docs/voice-mode.md)
+y el [registro de la versión v1.102.0-beta.1](docs/changes/2026-12-05-v1.102.0-beta.1.md).
+
+## Incluido desde v1.101.0 — Interrumpirla en el modo de voz y el modelo de voz desde el disco
 
 Mientras ella habla con su propia voz, el Ear sigue escuchando: una voz más fuerte que lo que
 queda de su eco la pausa en aproximadamente un cuarto de segundo (el tiempo `barge` del preset
@@ -98,7 +114,7 @@ las cuotas lo evalúen. Consulta [Modo de voz](docs/voice-mode.md) y el
   de resultados tardíos y aislamiento de cuenta; no aplicar texto a otra pestaña.
 - Incluir gestor, estilos, adaptadores y `canvas_documents_context.py` en recursos
   estáticos, importaciones y copia del código. No añadir agentes ni migraciones
-  por este módulo. Versión actual publicada: **1.101.0**.
+  por este módulo. Versión actual publicada: **1.102.0-beta.1**.
 
 Contrato y comprobaciones: [pestañas del Canvas](docs/changes/2026-11-21-canvas-document-tabs.md)
 y [guía de edición](docs/canvas-editing.md).
@@ -438,7 +454,7 @@ Contract: [CLAUDE.md](CLAUDE.md) → *Self-modify*,
 for every page: each dropped file is recognised by its bytes and sent to its own mechanism, so an MCP
 .json imports everywhere and never errors, opens as text or navigates away."* It was published on GitHub
 on 2026-10-14 ("Tlamatini Release v1.83.0 Win11x64", marked Latest), so self-update delivered `v1.83.0` then;
-that historical runtime version was `1.83.0`. La versión actual es `v1.101.0`. `v1.83.0` carried everything in `v1.82.0` plus the three
+that historical runtime version was `1.83.0`. La versión actual es `v1.102.0-beta.1`. `v1.83.0` carried everything in `v1.82.0` plus the three
 changes below. `v1.83.0` added no migration after 0213 (0214 arrived in v1.87.0); the frontend has 60 JS modules and 26
 stylesheets, and the live `STATIC_VERSION` cache suffix is now `-agent-catalog-1-quality-cleanup-1-usage-status-2`.
 

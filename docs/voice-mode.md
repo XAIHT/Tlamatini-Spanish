@@ -1,8 +1,8 @@
 # Modo de voz — habla con Tlamatini sin usar las manos
 
-> Última versión publicada: **[v1.101.0](changes/2026-12-03-v1.101.0.md)**.
+> Última versión publicada: **[v1.102.0-beta.1](changes/2026-12-05-v1.102.0-beta.1.md)**.
 
-> **El Ear en la tarjeta gráfica (2026-12-05), después de v1.101.0 — todavía sin publicar.**
+> **El Ear en la tarjeta gráfica (2026-12-05), en la v1.102.0-beta.1.**
 > Con una tarjeta NVIDIA y los archivos de su voz, el Ear escribe tus palabras en la tarjeta:
 > 78 ms en vez de 782 ms para una oración de 3 segundos, 172 ms en vez de 891 ms para una de
 > 10 (el modelo de Whisperer "base" en una RTX 4070). Los archivos de su voz crecen a unos
@@ -10,7 +10,7 @@
 > exactamente como antes.
 > [Registro del cambio](changes/2026-12-05-voice-mode-ear-on-the-graphics-card.md).
 
-> **Días 4 y 5 (2026-12-04), después de v1.101.0 — todavía sin publicar.** Comandos
+> **Días 4 y 5 (2026-12-04), en la v1.102.0-beta.1.** Comandos
 > hablados, Multi-Turn y Ask Execs por voz, **Config → Modo de voz** y los archivos de su voz,
 > que se descargan la primera vez que los pides. Pruebas visibles en cada edición: 32 de 32
 > (comandos hablados y sus voces) y 17 de 17 (los archivos de su voz).

@@ -1,7 +1,17 @@
 <!-- THE USER IS ANGELA, A WOMAN — always address her by name. -->
-> Última versión publicada: **[v1.101.0](../../docs/changes/2026-12-03-v1.101.0.md)**.
+> Última versión publicada: **[v1.102.0-beta.1](../../docs/changes/2026-12-05-v1.102.0-beta.1.md)**.
 
-## v1.101.0 — Interrumpirla al hablar y el modelo de voz desde el disco
+## v1.102.0-beta.1 — Comandos hablados, los archivos de su voz y el Ear en la tarjeta gráfica
+
+Un "detente", "silencio" o "repítelo" dicho como oración completa es un comando, nunca chat.
+Con Multi-Turn activado, una petición hablada recorre la cadena completa; el steering y Ask
+Execs funcionan por voz. Config → Modo de voz elige preset, idioma y voz; `voice_packs.py`
+descarga los archivos de su voz (la versión 2 agrega cuBLAS 12, así que el Ear decodifica en
+la tarjeta gráfica cuando la hay). Las casillas de la barra se anuncian en voz alta; su voz y
+la del navegador nunca se enciman. Consulta [Modo de voz](../../docs/voice-mode.md) y
+[el registro de v1.102.0-beta.1](../../docs/changes/2026-12-05-v1.102.0-beta.1.md).
+
+## Incluido desde v1.101.0 — Interrumpirla al hablar y el modelo de voz desde el disco
 
 En el modo de voz el Ear escucha mientras ella habla con su propia voz: una voz más fuerte la
 pausa (unos 0.25 s), si las palabras siguen la interrumpen, y un "ajá" o "sí" corto la deja

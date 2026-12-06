@@ -1,7 +1,7 @@
 # Modo de voz, días 4 y 5 · 4 de diciembre de 2026
 
-Todavía sin publicar: este trabajo sigue a la v1.101.0
-([registro de la versión](2026-12-03-v1.101.0.md)) y no se ha hecho commit.
+Publicado en la [v1.102.0-beta.1](2026-12-05-v1.102.0-beta.1.md): este trabajo sigue a la v1.101.0
+([registro de la versión](2026-12-03-v1.101.0.md)) y se hizo commit el 4 de diciembre de 2026 (inglés `005d0bab`, español `cbdbe95`).
 
 El 4 de diciembre Angela pidió cubrir al menos dos días del plan del modo de voz, en las dos
 ediciones: el día 4 (comandos hablados, Multi-Turn y Ask Execs por voz, Config → Modo de voz,

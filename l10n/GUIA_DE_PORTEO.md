@@ -8,7 +8,7 @@
 -->
 # Guía de porteo: Tlamatini al español de México
 
-> Última versión publicada: **[v1.101.0](../docs/changes/2026-12-03-v1.101.0.md)**.
+> Última versión publicada: **[v1.102.0-beta.1](../docs/changes/2026-12-05-v1.102.0-beta.1.md)**.
 
 Esta guía explica cómo se construye y cómo se mantiene **Tlamatini-Spanish** a partir de
 **Tlamatini** (inglés). Reúne el estilo, la terminología, el alcance, el método y el control
