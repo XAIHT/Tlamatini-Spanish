@@ -354,6 +354,13 @@
                 </svg>
                 <span class="voice-mode-label" aria-hidden="true">Hablar</span>
               </button>
+              <!-- Steering (chat_steering.js): shown only while Tlamatini works, beside
+                   Cancel. It sends what you typed to the running request, like Enter. -->
+              <button type="button" id="chat-steer-button" hidden aria-disabled="true"
+                title="Envía lo que escribiste a Tlamatini mientras trabaja (o pulsa Enter)">
+                <span class="steer-button-icon" aria-hidden="true">&#9997;</span>
+                <span class="steer-button-label">Guiar</span>
+              </button>
               <button type="submit" id="chat-message-submit">Enviar</button>
             </div>
 <div id="tlm-avatar-dock" title="Haz clic y te cuento cómo va todo" role="button" tabindex="0" aria-label="Avatar de Tlamatini: haz clic para escuchar cómo va todo"><div id="tlm-face-outer"><div id="tlm-face"><img id="tlm-s-eo-mc" class="tlm-on" src="{% static 'agent/img/avatar/eo_mc.jpg' %}?v={{ STATIC_VERSION }}" alt="Tlamatini" draggable="false"><img id="tlm-s-ec-mc" src="{% static 'agent/img/avatar/ec_mc.jpg' %}?v={{ STATIC_VERSION }}" alt="" draggable="false"><img id="tlm-s-eo-mo" src="{% static 'agent/img/avatar/eo_mo.jpg' %}?v={{ STATIC_VERSION }}" alt="" draggable="false"><img id="tlm-s-ec-mo" src="{% static 'agent/img/avatar/ec_mo.jpg' %}?v={{ STATIC_VERSION }}" alt="" draggable="false"></div></div></div>

@@ -7,7 +7,8 @@
  * typed to the RUNNING request instead of starting a new one. With Multi-Turn
  * she reads it at her next step; without it, it goes next, right after the
  * current answer. A message that is just "stop" works like Cancel. The Cancel
- * button itself is unchanged.
+ * button itself is unchanged. The Guiar button beside it (shown only while she
+ * works) does exactly what Enter does, for anyone who would rather click.
  *
  * Contracts (do NOT weaken):
  * - Only a REQUEST opens the box (openComposer). Context loading keeps it
@@ -24,10 +25,14 @@
     const send = document.getElementById('chat-message-submit');
     const strip = document.getElementById('steer-queue');
     if (!input || !send || !strip) return;
+    // Optional: a page without the button keeps Enter-only steering.
+    const steerButton = document.getElementById('chat-steer-button');
+    const actions = send.closest('.chat-composer-actions');
 
     // The whole message, alone, means Cancel (agent/steering.py keeps the same list).
     const STOP_WORDS = new Set(['stop', 'cancel', 'abort', 'halt', 'alto', 'para', 'detente', 'cancela', 'cancelar', 'basta', 'aborta', 'abortar']);
-    const STEER_PLACEHOLDER = 'Tlamatini está trabajando. Escribe aquí y pulsa Enter para guiarla, o escribe alto para detenerla.';
+    const STEER_PLACEHOLDER = 'Tlamatini está trabajando. Escribe aquí y pulsa Enter o el botón Guiar para guiarla; escribe alto para detenerla.';
+    const EMPTY_STEER_NOTE = 'Primero escribe tu mensaje en el cuadro y luego haz clic en Guiar (o pulsa Enter).';
     const NOTE_MS = 9000;
     let open = false;
     let noteTimer = null;
@@ -57,6 +62,7 @@
         input.style.backgroundColor = '#40414F';
         input.placeholder = STEER_PLACEHOLDER;
         input.dataset.steering = 'on';
+        syncSteerButton();
     }
 
     // enableControlsAfterOperation(): the request is over.
@@ -64,6 +70,35 @@
         open = false;
         delete input.dataset.steering;
         if (input.placeholder === STEER_PLACEHOLDER) input.placeholder = idlePlaceholder();
+        syncSteerButton();
+    }
+
+    // The Guiar button stands beside Cancelar only while the box is open, and is
+    // dimmed while the box is empty. The row widens so Cancelar keeps its room.
+    function syncSteerButton() {
+        if (actions) {
+            if (open) actions.dataset.steering = 'on';
+            else delete actions.dataset.steering;
+        }
+        if (!steerButton) return;
+        steerButton.hidden = !open;
+        steerButton.setAttribute('aria-disabled', open && input.value.trim() ? 'false' : 'true');
+    }
+
+    // A click on Guiar does what Enter does while she works (sendFromInput),
+    // so "alto" alone still works like Cancelar.
+    function steerFromButton(event) {
+        if (event) event.preventDefault();
+        if (!canSteer()) {
+            syncSteerButton();
+            return;
+        }
+        if (input.value.trim()) {
+            sendFromInput();
+        } else {
+            showNote(EMPTY_STEER_NOTE);
+        }
+        input.focus();
     }
 
     function newSteerId() {
@@ -155,6 +190,7 @@
         if (!words) return;
         const draft = input.value;
         input.value = draft.trim() ? words + '\n\n' + draft : words;
+        syncSteerButton();
     }
 
     // Enter while she works (agent_page_chat.js::handleHistoryKeydown).
@@ -184,6 +220,7 @@
         rememberInHistory(text);
         input.value = '';
         putChip(steerId, text, 'sending');
+        syncSteerButton();
         return true;
     }
 
@@ -223,5 +260,9 @@
         }
     }
 
-    window.TlamatiniSteering = { canSteer, sendFromInput, openComposer, closeComposer, onUpdate, isStopRequest };
+    ['input', 'keyup', 'change', 'cut', 'focus'].forEach((type) => input.addEventListener(type, syncSteerButton));
+    input.addEventListener('paste', () => setTimeout(syncSteerButton, 0));
+    if (steerButton) steerButton.addEventListener('click', steerFromButton);
+
+    window.TlamatiniSteering = { canSteer, sendFromInput, openComposer, closeComposer, onUpdate, isStopRequest, syncSteerButton };
 })();

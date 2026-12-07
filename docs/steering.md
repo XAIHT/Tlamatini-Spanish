@@ -9,10 +9,14 @@
 ## Cómo se usa
 
 Mientras Tlamatini trabaja en una solicitud, el cuadro de mensaje sigue abierto. Su texto de
-ayuda dice *"Tlamatini está trabajando. Escribe aquí y pulsa Enter para guiarla, o escribe
-alto para detenerla."* El botón **Cancelar** se queda donde está y funciona igual que antes.
+ayuda dice *"Tlamatini está trabajando. Escribe aquí y pulsa Enter o el botón Guiar para
+guiarla; escribe alto para detenerla."* Junto a **Cancelar** aparece el botón **✍ Guiar**
+mientras ella trabaja: se ve atenuado mientras el cuadro está vacío y se enciende en cuanto
+escribes. Hace exactamente lo mismo que Enter. El botón **Cancelar** se queda donde está y
+funciona igual que antes.
 
-1. Escribe una corrección, algo que quieras agregar o un detalle nuevo, y pulsa **Enter**.
+1. Escribe una corrección, algo que quieras agregar o un detalle nuevo, y pulsa **Enter** o haz
+   clic en **Guiar**.
 2. Una pequeña ficha encima del cuadro de mensaje muestra tu mensaje mientras espera.
 3. Lo que pasa después depende de **Multi-Turn**:
 
@@ -23,9 +27,10 @@ alto para detenerla."* El botón **Cancelar** se queda donde está y funciona ig
 
 | Escribes | Qué pasa |
 |---|---|
-| Solo **alto** (o *para*, *detente*, *basta*, *cancela*, *cancelar*, *aborta*, *abortar*; también en inglés: *stop*, *cancel*, *abort*, *halt*) y Enter | Cancela la solicitud de inmediato, como el botón **Cancelar**, pero sin el diálogo de confirmación. |
+| Solo **alto** (o *para*, *detente*, *basta*, *cancela*, *cancelar*, *aborta*, *abortar*; también en inglés: *stop*, *cancel*, *abort*, *halt*) y Enter o **Guiar** | Cancela la solicitud de inmediato, como el botón **Cancelar**, pero sin el diálogo de confirmación. |
 | Una frase más larga que contiene "alto" | Un mensaje normal: *"alto con la parte del correo"* se lee como una instrucción. |
 | Enter con el cuadro vacío | Nada. |
+| **Guiar** con el cuadro vacío | No se envía nada; una nota breve te pide escribir primero tu mensaje. |
 
 **Cancelar te devuelve tus palabras.** Los mensajes que seguían en espera no se envían:
 regresan al cuadro de mensaje, antes de lo que estuvieras escribiendo, con la nota *"No se
@@ -70,8 +75,10 @@ agent/consumers.py  AgentConsumer._route_steer() → steering.SteerBox, uno por 
 | `agent/mcp_agent.py` | `_read_steers()`: lee la caja en cada paso y antes de la respuesta final |
 | `agent/remote_controller_runtime.py` | `STEERING = False` para las solicitudes del teléfono |
 | `agent/constants.py` | `MSG_STEER_QUEUE_FULL` |
-| `static/agent/js/chat_steering.js` | El cuadro abierto, Enter, las fichas, las notas, las palabras devueltas, la insignia de leído |
-| `static/agent/css/chat_steering.css` | Las fichas, las notas, el contorno del cuadro abierto, la insignia |
+| `static/agent/js/chat_steering.js` | El cuadro abierto, Enter, el botón Guiar, las fichas, las notas, las palabras devueltas, la insignia de leído |
+| `static/agent/css/chat_steering.css` | Las fichas, las notas, el contorno del cuadro abierto, el botón Guiar y la fila de botones más ancha, la insignia |
+| `templates/agent/agent_page.html` | `#chat-steer-button`, junto a `#chat-message-submit`, oculto hasta que corre una solicitud |
+| `static/agent/js/agent_page_state.js` | Una conexión perdida cierra el cuadro abierto y oculta el botón Guiar |
 | `static/agent/js/agent_page_init.js` | `cancelCurrentRequest()`, compartida por el botón Cancelar y un alto escrito; `TlamatiniChat.cancelRun()` |
 | `static/agent/js/agent_page_chat.js` | Enter, los marcos `steer-update`, la tarjeta de un mensaje leído |
 | `agent/test_steering.py` | La caja, las palabras de alto (también las de español), el ejecutor, el consumidor, los contratos de la página |
@@ -103,7 +110,10 @@ El servidor responde con marcos `steer-update`:
 4. La página ocupada no cambia: la tarjeta de un mensaje leído solo se dibuja, así que el
    botón nunca pasa de Cancelar a Enviar antes de tiempo; el cuadro se abre solo para
    solicitudes, nunca al cargar un contexto; `#steer-queue` cuenta en la altura del cuadro
-   (`computeFormMinHeight()` y su ResizeObserver).
+   (`computeFormMinHeight()` y su ResizeObserver). El botón **Guiar** se muestra solo mientras
+   el cuadro está abierto y solo agrega una segunda forma de enviar lo que envía Enter:
+   Cancelar conserva su lugar, su texto y su confirmación. Su estado atenuado es
+   `aria-disabled`, así que sigue recibiendo el foco y un clic explica qué hacer.
 5. Una palabra de alto cancela solo cuando es todo el mensaje (sin importar mayúsculas ni la
    puntuación final).
 6. `agent/steering.py` usa solo la biblioteca estándar y nunca lanza errores hacia quien la
@@ -122,11 +132,12 @@ El servidor responde con marcos `steer-update`:
 ## Verificación
 
 * Pruebas unitarias (consola visible): `python Tlamatini/manage.py test agent.test_steering`
-* Prueba visible (Chrome con ventana, fotos de Shoter), cuatro corridas y 22 revisiones:
-  `python .claude/skills/tlamatini-daily-chat-test/harness/steering_visible.py` — 22 de 22 el
-  1 de diciembre de 2026 en las dos ediciones. Inicia un servidor de código fuente nuevo en
-  :8001 y necesita Ollama: si Ollama no responde, se detiene antes de abrir Chrome, con el
-  código de salida 4 y la razón.
+* Prueba visible (Chrome con ventana, fotos de Shoter), cuatro corridas y 26 revisiones:
+  `python .claude/skills/tlamatini-daily-chat-test/harness/steering_visible.py` — 26 de 26 el
+  6 de diciembre de 2026 en las dos ediciones, con el botón Guiar (22 de 22 el 1 de diciembre
+  de 2026, antes de él). Las corridas 1 y 4 envían con Enter; las corridas 2 y 3, con el botón
+  Guiar. Inicia un servidor de código fuente nuevo en :8001 y necesita Ollama: si Ollama no
+  responde, se detiene antes de abrir Chrome, con el código de salida 4 y la razón.
 * Después de cambiar `chat_steering.js` u otros scripts del chat, ejecuta
   `python Tlamatini/manage.py collectstatic --noinput`: `test_terminater_reliability` compara
   la copia recolectada de `agent_page_chat.js` con la del código fuente.
