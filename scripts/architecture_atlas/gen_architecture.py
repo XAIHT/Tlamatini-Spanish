@@ -2267,32 +2267,32 @@ def sheet_torrenter():
 
 
 def sheet_current_release():
-    sh = new_sheet('Hablarle encima en el modo de voz',
+    sh = new_sheet('El botón Guiar y los comandos de voz',
                    f"Última versión publicada {TAG}", "presentation")
     cards = [
-        ['Háblale encima', 'Lpresentation', [
-            'Mientras ella habla con su propia voz el Ear sigue escuchando; tu voz la pausa en un cuarto de segundo.',
-            'Si sigues hablando se detiene y te escucha; el chat conserva sólo lo que escuchaste de su respuesta.',
+        ['Guíala mientras trabaja', 'Lpresentation', [
+            'Mientras ella trabaja el cuadro de mensaje sigue abierto y un botón Guiar aparece junto a Cancelar.',
+            'Escribe y haz clic en Guiar o presiona Enter: Multi-Turn lo lee en su siguiente paso.',
         ]],
-        ['Sonidos cortos y eco', 'Lintelligence', [
-            'Un "ajá", "sí" o "claro" corto la deja continuar donde se detuvo.',
-            'Su propio eco, sus palabras recientes y los sonidos fantasma se descartan antes de detenerla.',
+        ['Solo mientras trabaja', 'Lintelligence', [
+            'El botón solo se muestra durante una solicitud y sigue atenuado hasta que escribes.',
+            'Un clic con el cuadro vacío solo muestra un aviso; una palabra de alto la sigue deteniendo.',
         ]],
-        ['Lo que lee el modelo', 'Ltransport', [
-            'Una respuesta cortada se guarda como se escuchó, más la marca de interrupción que muestra el chat.',
-            'La vía de conversación quita la marca y agrega una nota que dice dónde la cortaron.',
+        ['Comandos hablados', 'Ltransport', [
+            'Un "detente", "silencio" o "repítelo" como oración completa es un comando que nunca llega al chat.',
+            'Con Multi-Turn activado, una petición hablada recorre la cadena completa; Ask Execs acepta un sí o un no.',
         ]],
-        ['Turnos y labios', 'Lplatform', [
-            'Smart Turn v3.2 termina un turno al instante cuando está seguro de que terminaste de hablar.',
-            'Sus labios siguen la envolvente de volumen de 20 ms de su voz real.',
+        ['Los archivos de su voz', 'Lplatform', [
+            'En Config, la página Modo de voz elige el preset, el idioma y su voz.',
+            'En el primer Hablar con una tarjeta NVIDIA adecuada, ella ofrece una sola vez los archivos de su voz.',
         ]],
-        ['Modelo de voz desde el disco', 'Lintegration', [
-            'El Ear, el Mic, Whisperer y Video-Analyzer cargan faster-whisper primero desde esta computadora.',
-            'Con una ruta IPv6 rota las primeras palabras esperaban 170 s; ahora el modelo carga en medio segundo.',
+        ['La escucha en la GPU', 'Lintegration', [
+            'La versión 2 de sus archivos de voz agrega cuBLAS 12: 78 ms en vez de 782 ms para 3 segundos de voz.',
+            'Sin la tarjeta o sin los archivos, el Ear escucha en el procesador exactamente como antes.',
         ]],
         ['Verificación registrada', 'Lquality', [
-            '2 de diciembre: hablarle encima 16/16 por edición (pausa unos 230 ms después de la primera palabra).',
-            '15 sonidos cortos y 15 interrupciones pasaron por edición; 10 minutos de prueba de eco sin pausas falsas.',
+            '6 de diciembre: la suite visible de steering pasó 26/26 por edición con el botón Guiar.',
+            '4 y 5 de diciembre: comandos 32/32, archivos de voz 17/17, avisos 55/55 y una voz 29/29 por edición.',
         ]],
     ]
     for i, (title, color, lines) in enumerate(cards):

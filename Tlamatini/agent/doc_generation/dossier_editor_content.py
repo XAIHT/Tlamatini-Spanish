@@ -286,6 +286,25 @@ def wizard_section(section):
 
 def release_sections(section, facts):
     return [
+        section("release11030_steerbutton", f"PUBLICADO · v{facts['version']}", "Guíala desde el cuadro de mensaje",
+                "Un botón Guiar junto a Cancelar envía lo que escribiste a su solicitud en curso, como Enter.",
+                body=[
+                    "Mientras corre una solicitud del chat, el cuadro de mensaje sigue abierto y un botón Guiar "
+                    "(Steer en la edición en inglés) aparece junto a Cancelar. Solo se muestra mientras ella "
+                    "trabaja y desaparece cuando termina o cuando se pierde la conexión. Está atenuado mientras "
+                    "el cuadro está vacío, y entonces un clic solo muestra un aviso corto y no envía nada; se "
+                    "ilumina en cuanto escribes.",
+                    "Un clic hace exactamente lo mismo que Enter: con Multi-Turn activado ella lee tus palabras "
+                    "en su siguiente paso, y sin Multi-Turn se ejecutan justo después de la respuesta en curso. "
+                    "Un mensaje que es solo una palabra de alto la sigue deteniendo, y Cancelar conserva su "
+                    "lugar, su texto y su confirmación. Verificado el 6 de diciembre de 2026: la suite visible "
+                    "de steering pasó 26 de 26 comprobaciones en cada edición con el botón Guiar.",
+                ], deck_points=[
+                    ("Botón", "Guiar está junto a Cancelar mientras trabaja."),
+                    ("Como Enter", "Multi-Turn lo lee en su siguiente paso."),
+                    ("Vacío", "Atenuado; un clic solo muestra un aviso."),
+                    ("Evidencia", "26/26 comprobaciones visibles por edición."),
+                ]),
         section("release11020_voicecommands", f"PUBLICADO · v{facts['version']}", "Comandos de voz y escucha más rápida",
                 "Detente, silencio y repítelo por voz, Multi-Turn y Ask Execs por voz, y la escucha en la GPU.",
                 body=[
