@@ -8,9 +8,21 @@
 -->
 # docs/claude/ — Tlamatini AI-Assistant Docs Index
 
-> Última versión publicada: **[v1.102.0-beta.1](../changes/2026-12-05-v1.102.0-beta.1.md)**.
+> Última versión publicada: **[v1.103.0](../changes/2026-12-06-v1.103.0.md)**.
 
-## v1.102.0-beta.1 — Comandos hablados, los archivos de su voz y el Ear en la tarjeta gráfica
+## v1.103.0 — El botón Guiar: guiarla desde el cuadro de mensaje
+
+Mientras corre una solicitud del chat, el cuadro de mensaje sigue abierto y un botón **Guiar**
+(**Steer** en la edición en inglés) aparece junto a Cancelar. Solo se muestra mientras ella
+trabaja, está atenuado mientras el cuadro está vacío (entonces un clic muestra un aviso y no
+envía nada) y un clic hace exactamente lo mismo que Enter: `chat_steering.js`
+(`syncSteerButton()`, `steerFromButton()`) envía las palabras por el mismo `sendFromInput()`,
+así que una palabra de alto sigue cancelando y Cancelar conserva su lugar, su texto y su
+confirmación. Una conexión perdida lo oculta (`applyDisconnectedSocketUi()` cierra el cuadro).
+Consulta [Guiar a Tlamatini](../steering.md) y el
+[registro de la versión v1.103.0](../changes/2026-12-06-v1.103.0.md).
+
+## Incluido desde v1.102.0-beta.1 — Comandos hablados, los archivos de su voz y el Ear en la tarjeta gráfica
 
 En el modo de voz, un "detente", "silencio" o "repítelo" dicho como oración completa es un
 comando que nunca llega al chat. Con Multi-Turn activado, una petición hablada recorre la

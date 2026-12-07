@@ -8,7 +8,7 @@
 -->
 # Tlamatini — Frontend Architecture
 
-> Última versión publicada: **[v1.102.0-beta.1](../changes/2026-12-05-v1.102.0-beta.1.md)**.
+> Última versión publicada: **[v1.103.0](../changes/2026-12-06-v1.103.0.md)**.
 
 ## Modo de voz — interrumpirla y labios con su voz (v1.101.0)
 
@@ -58,6 +58,13 @@ separado y termina ahí. La tarjeta de un mensaje leído la dibuja `TlamatiniSte
 Cancelar en Enviar. `#steer-queue` contiene las fichas y cuenta en `computeFormMinHeight()` y
 en el ResizeObserver del cuadro; `chat_steering.css` se carga antes de `dialog_theme.css`.
 Consulta [Guiar a Tlamatini](../steering.md).
+
+Desde la v1.103.0, un botón **Guiar** (`#chat-steer-button`, **Steer** en inglés) aparece junto
+a Cancelar: `syncSteerButton()` lo muestra solo mientras el cuadro está abierto y pone
+`aria-disabled` mientras el cuadro está vacío, y `steerFromButton()` envía por el mismo
+`sendFromInput()` que Enter (con el cuadro vacío muestra un aviso). La fila de botones se
+ensancha a 320 px (`.chat-composer-actions[data-steering="on"]`), y una conexión perdida oculta
+el botón (`applyDisconnectedSocketUi()` llama a `closeComposer()`).
 
 ## Canvas con varios documentos: estado y controles actuales
 

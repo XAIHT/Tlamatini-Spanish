@@ -1,6 +1,6 @@
 # 2026-10-07: installed PDF delivery and Desktop deletion incident
 
-> Última versión publicada: **[v1.102.0-beta.1](2026-12-05-v1.102.0-beta.1.md)**.
+> Última versión publicada: **[v1.103.0](2026-12-06-v1.103.0.md)**.
 
 
 ## Evidence

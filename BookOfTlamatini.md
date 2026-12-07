@@ -8,9 +8,19 @@
 -->
 # Tlamatini
 
-> Última versión publicada: **[v1.102.0-beta.1](docs/changes/2026-12-05-v1.102.0-beta.1.md)**.
+> Última versión publicada: **[v1.103.0](docs/changes/2026-12-06-v1.103.0.md)**.
 
-## v1.102.0-beta.1 — Comandos de voz, Multi-Turn por voz, y te escucha en la tarjeta gráfica
+## v1.103.0 — Un botón Guiar: guíala mientras trabaja
+
+Mientras ella trabaja en tu solicitud, el cuadro de mensaje sigue abierto y un botón **Guiar**
+aparece junto a **Cancelar**. Escribe una nueva indicación y haz clic en **Guiar** o presiona
+Enter: con Multi-Turn ella la lee en su siguiente paso, y sin Multi-Turn se ejecuta justo
+después de su respuesta en curso. El botón solo se muestra mientras ella trabaja y sigue
+atenuado hasta que escribes, y escribir "alto" la sigue deteniendo. Consulta
+[Guiar a Tlamatini](docs/steering.md) y el
+[registro de la versión v1.103.0](docs/changes/2026-12-06-v1.103.0.md).
+
+## Incluido desde v1.102.0-beta.1 — Comandos de voz, Multi-Turn por voz, y te escucha en la tarjeta gráfica
 
 En el modo de voz ahora puedes decir "detente", "silencio" o "repítelo" y ella lo hace. Con
 Multi-Turn marcado, una petición hablada usa todas sus herramientas, puedes guiarla por voz
@@ -540,7 +550,7 @@ esperan una consulta a internet. Consulta [Modo de voz](docs/voice-mode.md).
 ### Steering y respuestas habladas (v1.100.0)
 
 Mientras ella trabaja en una solicitud, sigue escribiendo en el cuadro de mensaje y
-presiona **Enter**:
+presiona **Enter** o haz clic en **Guiar**, el botón junto a **Cancelar** (desde la v1.103.0):
 
 1. Con **Multi-Turn** activado, lee tu mensaje en su siguiente paso y se ajusta.
 2. Sin Multi-Turn, tu mensaje se ejecuta como la siguiente solicitud.
@@ -1183,7 +1193,7 @@ When the migrations finish and you have a superuser, run the server (chapter 7).
 
 ### Path B — Pre-built one-click installer (end users)
 
-Este libro documenta la **v1.102.0-beta.1**. En el modo de voz puedes dar comandos hablados, usar Multi-Turn y responder Ask Execs por voz, y elegir su voz en Config → Modo de voz, y ella te escucha en la tarjeta gráfica cuando la hay. También puedes hablarle encima, y su modelo de voz se carga desde esta computadora. El steering te permite escribir mientras ella trabaja. El modo de voz agrega una conversación hablada sin manos que ella responde oración por oración. Torrenter permite gestionar las descargas de cada cuenta desde el chat y el panel de control agéntico. El Editor en vivo y Terminater admiten hasta 250 WPM. El actualizador distribuye el desinstalador y conserva la bóveda. Cada compilación mantiene un bloqueo sobre el entorno de Python correspondiente a sus dependencias. Obtén el paquete desde las [versiones de Tlamatini en español](https://github.com/XAIHT/Tlamatini-Spanish/releases) y comprueba su versión antes de instalarlo.
+Este libro documenta la **v1.103.0**. Mientras ella trabaja puedes guiarla con el botón **Guiar** junto a **Cancelar**, o con Enter. En el modo de voz puedes dar comandos hablados, usar Multi-Turn y responder Ask Execs por voz, y elegir su voz en Config → Modo de voz, y ella te escucha en la tarjeta gráfica cuando la hay. También puedes hablarle encima, y su modelo de voz se carga desde esta computadora. El steering te permite escribir mientras ella trabaja. El modo de voz agrega una conversación hablada sin manos que ella responde oración por oración. Torrenter permite gestionar las descargas de cada cuenta desde el chat y el panel de control agéntico. El Editor en vivo y Terminater admiten hasta 250 WPM. El actualizador distribuye el desinstalador y conserva la bóveda. Cada compilación mantiene un bloqueo sobre el entorno de Python correspondiente a sus dependencias. Obtén el paquete desde las [versiones de Tlamatini en español](https://github.com/XAIHT/Tlamatini-Spanish/releases) y comprueba su versión antes de instalarlo.
 
 1. Open the unzipped folder.
 2. Double-click **`Installer.exe`**.
@@ -3025,7 +3035,7 @@ Requires `pkg.zip` and `Uninstaller.exe` from steps 1 and 2. Builds `install.py`
 
 ## 48. Versioning
 
-Tlamatini sigue [Semantic Versioning 2.0.0](https://semver.org/) — `MAJOR.MINOR.PATCH`. La última versión publicada es **1.102.0-beta.1**. Mantén sincronizados la documentación actual y los manifiestos con esa única versión; la compilación resuelve el mismo número a partir de una opción explícita o de la etiqueta Git y lo incorpora en los tres artefactos descritos en §47.
+Tlamatini sigue [Semantic Versioning 2.0.0](https://semver.org/) — `MAJOR.MINOR.PATCH`. La última versión publicada es **1.103.0**. Mantén sincronizados la documentación actual y los manifiestos con esa única versión; la compilación resuelve el mismo número a partir de una opción explícita o de la etiqueta Git y lo incorpora en los tres artefactos descritos en §47.
 
 ### What the three numbers mean
 
@@ -3039,14 +3049,14 @@ Pre-releases use the standard SemVer suffixes — `2.0.0-alpha.1`, `2.0.0-beta.1
 
 ```powershell
 git status                                          # clean tree, on main
-git tag -a vMAJOR.MINOR.PATCH -m "Release MAJOR.MINOR.PATCH: <one-liner>"   # annotated tag, an unused version (1.102.0-beta.1 is taken)
+git tag -a vMAJOR.MINOR.PATCH -m "Release MAJOR.MINOR.PATCH: <one-liner>"   # annotated tag, an unused version (1.103.0 is taken)
 git push origin vMAJOR.MINOR.PATCH
 python build.py
 python build_uninstaller.py
 python build_installer.py
 ```
 
-All three build scripts pick the tag up from `git describe --tags` automatically. The final artefact lands in `dist/Tlamatini-Spanish_Release_v1.102.0-beta.1/`, named for the version so the file you hand to a user is unambiguous before they even unzip it. La versión publicada es `1.102.0-beta.1`; pasa `--version 1.102.0-beta.1` a los generadores completos para fijar ese número. Tlamatini deliberately never puts a `.devN`, `+gSHA` or `.dirty` suffix into its version string — it always reports the base tag, which is the designed behaviour described in `VERSIONING.md`. That is exactly why the five commands above start with `git status` on a clean tree: a release cut from a dirty tree would ship a version number that says nothing about what is actually inside it.
+All three build scripts pick the tag up from `git describe --tags` automatically. The final artefact lands in `dist/Tlamatini-Spanish_Release_v1.103.0/`, named for the version so the file you hand to a user is unambiguous before they even unzip it. La versión publicada es `1.103.0`; pasa `--version 1.103.0` a los generadores completos para fijar ese número. Tlamatini deliberately never puts a `.devN`, `+gSHA` or `.dirty` suffix into its version string — it always reports the base tag, which is the designed behaviour described in `VERSIONING.md`. That is exactly why the five commands above start with `git status` on a clean tree: a release cut from a dirty tree would ship a version number that says nothing about what is actually inside it.
 
 ### Where the version shows up in a running install
 
@@ -3054,8 +3064,8 @@ The build computes the version once and bakes it into four surfaces:
 
 - **`Tlamatini/agent/_version.py`** — generated at build time, gitignored, read at runtime by `agent.version.get_version()`. This is what every in-process surface reads.
 - **Win32 `VERSIONINFO`** — `Tlamatini.exe`, `Installer.exe`, and `Uninstaller.exe` all carry the version in their resource fork. Right-click the file → Properties → Details → ProductVersion.
-- **Release folder name** — `dist/Tlamatini-Spanish_Release_v1.102.0-beta.1/`.
-- **Runtime surfaces** — the About dialog renders `Tlamatini v{{ version }}` (Django context processor); after the release tag/build, the startup banner prints `--- [VERSION] Tlamatini 1.102.0-beta.1` to both the console and `tlamatini.log`; `GET /agent/version/` returns `{"version":"1.102.0-beta.1","commit":"abc1234","date":"…","source":"generated"}` as an **open** endpoint suitable for a health-check.
+- **Release folder name** — `dist/Tlamatini-Spanish_Release_v1.103.0/`.
+- **Runtime surfaces** — the About dialog renders `Tlamatini v{{ version }}` (Django context processor); after the release tag/build, the startup banner prints `--- [VERSION] Tlamatini 1.103.0` to both the console and `tlamatini.log`; `GET /agent/version/` returns `{"version":"1.103.0","commit":"abc1234","date":"…","source":"generated"}` as an **open** endpoint suitable for a health-check.
 
 If the four surfaces ever disagree, your build was run with a stale `$env:TLAMATINI_VERSION` or against an out-of-date `_version.py` — clear them and re-run `build.py`.
 

@@ -1,6 +1,6 @@
 # Modo de voz — habla con Tlamatini sin usar las manos
 
-> Última versión publicada: **[v1.102.0-beta.1](changes/2026-12-05-v1.102.0-beta.1.md)**.
+> Última versión publicada: **[v1.103.0](changes/2026-12-06-v1.103.0.md)**.
 
 > **El Ear en la tarjeta gráfica (2026-12-05), en la v1.102.0-beta.1.**
 > Con una tarjeta NVIDIA y los archivos de su voz, el Ear escribe tus palabras en la tarjeta:

@@ -1,7 +1,15 @@
 <!-- THE USER IS ANGELA, A WOMAN — always address her by name. -->
-> Última versión publicada: **[v1.102.0-beta.1](../../docs/changes/2026-12-05-v1.102.0-beta.1.md)**.
+> Última versión publicada: **[v1.103.0](../../docs/changes/2026-12-06-v1.103.0.md)**.
 
-## v1.102.0-beta.1 — Comandos hablados, los archivos de su voz y el Ear en la tarjeta gráfica
+## v1.103.0 — El botón Guiar
+
+Mientras ella trabaja, un botón **Guiar** (**Steer** en inglés) aparece junto a Cancelar y hace
+lo mismo que Enter (`chat_steering.js`: `syncSteerButton()`, `steerFromButton()`); está
+atenuado mientras el cuadro está vacío, una palabra de alto sigue cancelando y una conexión
+perdida lo oculta. Consulta [Guiar a Tlamatini](../../docs/steering.md) y
+[el registro de v1.103.0](../../docs/changes/2026-12-06-v1.103.0.md).
+
+## Incluido desde v1.102.0-beta.1 — Comandos hablados, los archivos de su voz y el Ear en la tarjeta gráfica
 
 Un "detente", "silencio" o "repítelo" dicho como oración completa es un comando, nunca chat.
 Con Multi-Turn activado, una petición hablada recorre la cadena completa; el steering y Ask
