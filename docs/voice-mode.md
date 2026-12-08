@@ -1,6 +1,6 @@
 # Modo de voz — habla con Tlamatini sin usar las manos
 
-> Última versión publicada: **[v1.103.0](changes/2026-12-06-v1.103.0.md)**.
+> Última versión publicada: **[v1.105.0](changes/2026-12-07-v1.105.0.md)**.
 
 > **El Ear en la tarjeta gráfica (2026-12-05), en la v1.102.0-beta.1.**
 > Con una tarjeta NVIDIA y los archivos de su voz, el Ear escribe tus palabras en la tarjeta:
@@ -105,6 +105,29 @@ ediciones.
   ejecuta; un *"No"* o *"No lo hagas"* la rechaza, y el diálogo Permitir/Denegar sigue tu
   respuesta. Si después de dos intentos no te entiende, el diálogo se queda en la pantalla
   para el mouse.
+
+## El modo de voz y el avatar se turnan (v1.105.0)
+
+El modo de voz y el avatar comparten las mismas bocinas, y el modo de voz va primero:
+
+- Haz clic en **Hablar** mientras el avatar habla y el avatar se calla al instante, para que
+  escuches que empieza el modo de voz.
+- Mientras el modo de voz está activo, ninguna otra página de Tlamatini habla; las otras páginas
+  pueden volver a hablar cuando el modo de voz termina o se cierra su página.
+- Cuando marcas una casilla de la barra de herramientas, el avatar (con el modo de voz apagado) y
+  el modo de voz dicen las mismas palabras sobre ella, cada uno con su propia voz. Desmarcar una
+  casilla no dice nada en ninguno de los dos.
+- Para **Compact mode** y **Self-modify**, la línea "está activado" o "está desactivado" del
+  propio servidor se queda en el chat y no se lee en voz alta.
+
+Cómo funciona: `voice_runtime.js` le da un dueño a las bocinas. `TLM_VOICE.claim('voice-mode')`
+calla al avatar y avisa a sus otras páginas por el BroadcastChannel `tlm-voice`, que se renueva
+mientras corre el modo de voz; `release()` o cerrar la página las libera. `voice_mode.js` guarda
+en un solo lugar las palabras de cada casilla, `boxText()`: el modo de voz las dice y, con el
+modo de voz apagado, `avatarSays()` le pasa las mismas palabras a `avatar.js`
+(`TlmAvatar.say()`). Compact mode y Self-modify hablan solo después de que responde el servidor
+(`SERVER_BOXES`). Verificaciones: `agent/test_voice_mode_phase3.py` y las suites visibles
+`voice_mode_same_words_visible.py` y `voice_mode_avatar_yields_visible.py`.
 
 ## Config → Modo de voz
 

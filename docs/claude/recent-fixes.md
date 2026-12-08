@@ -8,9 +8,27 @@
 -->
 # Tlamatini — Recent Fixes / Gotchas (archived fix log)
 
-> Última versión publicada: **[v1.103.0](../changes/2026-12-06-v1.103.0.md)**.
+> Última versión publicada: **[v1.105.0](../changes/2026-12-07-v1.105.0.md)**.
 
-## v1.103.0 — El botón Guiar: guiarla desde el cuadro de mensaje
+## v1.105.0 — El modo de voz y el avatar se turnan; la instalación va justo donde dices
+
+El modo de voz es dueño de las bocinas desde Hablar hasta que termina: `voice_runtime.js`
+(`TLM_VOICE.claim('voice-mode')`) calla al avatar al instante y avisa a sus otras páginas de
+Tlamatini por el BroadcastChannel `tlm-voice`, así que ninguna habla hasta `release()` o hasta
+que se cierra la página. Las dos voces dicen cada casilla de la barra con las mismas palabras:
+`voice_mode.js` (`boxText()`) es la única fuente, el modo de voz la dice y, con el modo de voz
+apagado, `avatarSays()` se la pasa a `avatar.js` (`TlmAvatar.say()`); desmarcar no dice nada en
+ninguna de las dos, y la línea "está activado"/"está desactivado" del servidor para Compact mode
+y Self-modify se queda en el chat sin leerse. Los asistentes de instalación (`install.py`,
+`uninstall.py`, `setup_*.py`) instalan exactamente en la carpeta escrita (sin agregar ni adivinar
+nada, con una vista previa en vivo), ofrecen **Abortar instalación** (el diario de recuperación
+deshace cada cambio), explican cada falla con palabras claras y aceptan `--install-dir` y
+`--unattended` con códigos de salida; el desinstalador ejecuta su copia desde la carpeta Temp del
+propio usuario. Consulta [Modo de voz](../voice-mode.md),
+[Ventanas de instalación](../setup-wizards.md) y el
+[registro de la versión v1.105.0](../changes/2026-12-07-v1.105.0.md).
+
+## Incluido desde v1.103.0 — El botón Guiar: guiarla desde el cuadro de mensaje
 
 Mientras corre una solicitud del chat, el cuadro de mensaje sigue abierto y un botón **Guiar**
 (**Steer** en la edición en inglés) aparece junto a Cancelar. Solo se muestra mientras ella

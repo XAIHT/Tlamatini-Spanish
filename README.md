@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/XAIHT/Tlamatini-Spanish/releases/tag/v1.103.0"><img src="https://img.shields.io/badge/RELEASE-v1.103.0-38BDF8?style=for-the-badge&labelColor=101827" alt="Tlamatini versión de lanzamiento v1.103.0" /></a>
+  <a href="https://github.com/XAIHT/Tlamatini-Spanish/releases/tag/v1.105.0"><img src="https://img.shields.io/badge/RELEASE-v1.105.0-38BDF8?style=for-the-badge&labelColor=101827" alt="Tlamatini versión de lanzamiento v1.105.0" /></a>
   <a href="#installation"><img src="https://img.shields.io/badge/WINDOWS-10%20%7C%2011-14B8A6?style=for-the-badge&labelColor=101827" alt="Windows 10 and 11" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/OPEN%20SOURCE-MIT-E9C46A?style=for-the-badge&labelColor=101827" alt="MIT open source" /></a>
   <a href="https://discord.gg/WFQsrskgc"><img src="https://img.shields.io/badge/DISCORD-JOIN%20US-818CF8?style=for-the-badge&labelColor=101827&logo=discord&logoColor=white" alt="Join the community on Discord" /></a>
@@ -31,7 +31,7 @@
   <a href="https://xaiht.org">Sitio web</a> ·
   <a href="BookOfTlamatini.md">Guía completa</a> ·
   <a href="Tlamatini-Architecture.pdf">Atlas de arquitectura</a> ·
-  <a href="docs/changes/2026-12-06-v1.103.0.md">Novedades</a>
+  <a href="docs/changes/2026-12-07-v1.105.0.md">Novedades</a>
 </p>
 
 > > [!IMPORTANT]
@@ -52,9 +52,22 @@
 </p>
 
 
-> Última versión publicada: **[v1.103.0](docs/changes/2026-12-06-v1.103.0.md)**.
+> Última versión publicada: **[v1.105.0](docs/changes/2026-12-07-v1.105.0.md)**.
 
-## v1.103.0 — Un botón Guiar: guíala mientras trabaja
+## v1.105.0 — El modo de voz y su avatar se turnan; la instalación va justo donde dices
+
+Haz clic en **Hablar** mientras su avatar habla y el avatar se calla al instante, para que
+escuches que empieza el modo de voz; mientras el modo de voz está activo, ninguna otra página de
+Tlamatini habla encima. Cuando marcas una casilla de la barra de herramientas, su avatar y el modo
+de voz dicen las mismas palabras sobre ella, cada uno con su propia voz, y desmarcar una casilla
+no dice nada. Los asistentes de instalación instalan exactamente en la carpeta que escribes y
+muestran a dónde irá mientras escribes; **Abortar instalación** detiene la instalación y deshace
+todo, cada problema se explica con palabras claras, y `--install-dir` con `--unattended` ejecuta
+la instalación desde un script. Consulta [Modo de voz](docs/voice-mode.md),
+[Ventanas de instalación](docs/setup-wizards.md) y el
+[registro de la versión v1.105.0](docs/changes/2026-12-07-v1.105.0.md).
+
+## Incluido desde v1.103.0 — Un botón Guiar: guíala mientras trabaja
 
 Mientras ella trabaja en tu solicitud, el cuadro de mensaje sigue abierto y un botón **Guiar**
 aparece junto a **Cancelar**. Escribe una nueva indicación y haz clic en **Guiar** o presiona
@@ -173,7 +186,7 @@ El compilador combinado anticipa el número que informará cada edición antes d
 
 ## Edita, aprende, ejecuta
 
-La versión 1.103.0 mantiene a Tlamatini cerca del trabajo mismo: **un canvas editable, una tutora que lee tu texto en vivo y terminales reales que puedes ver.**
+La versión 1.105.0 mantiene a Tlamatini cerca del trabajo mismo: **un canvas editable, una tutora que lee tu texto en vivo y terminales reales que puedes ver.**
 
 ### ✍️ Edita el archivo junto a la conversación
 
@@ -224,13 +237,13 @@ segmento de enseñanza, elige qué dice y cuándo, y deja que la voz termine ant
 teclear. Los presets **Estándar** y **Aprendizaje guiado** te dan un punto de partida;
 la Vista previa te deja probar el borrador antes de guardar. [Explora la configuración →](docs/interaction-settings.md)
 
-**Versión de lanzamiento [1.103.0](docs/changes/2026-12-06-v1.103.0.md).** Torrenter permite gestionar las descargas de cada cuenta desde el chat y el panel de control agéntico. El Editor en vivo y Terminater admiten hasta 250 WPM. El actualizador distribuye el desinstalador y conserva la bóveda. Cada compilación mantiene un bloqueo sobre el entorno de Python correspondiente a sus dependencias.
+**Versión de lanzamiento [1.105.0](docs/changes/2026-12-07-v1.105.0.md).** Torrenter permite gestionar las descargas de cada cuenta desde el chat y el panel de control agéntico. El Editor en vivo y Terminater admiten hasta 250 WPM. El actualizador distribuye el desinstalador y conserva la bóveda. Cada compilación mantiene un bloqueo sobre el entorno de Python correspondiente a sus dependencias.
 
 **Desde [v1.91.0](docs/changes/2026-10-23-v1.91.0.md):** el diálogo de configuración
 compartido controla el comportamiento real del editor y de la terminal en el chat y en ambos
-paneles de control. Esta configuración está incluida en la versión de lanzamiento **1.103.0**.
+paneles de control. Esta configuración está incluida en la versión de lanzamiento **1.105.0**.
 
-**Historial de releases:** la edición en el canvas llegó con la v1.89.0; la tutoría del editor en vivo encabeza la [v1.90.0](docs/changes/2026-10-22-v1.90.0.md), junto con las terminales visibles que se presentaron en la [v1.88.0](docs/changes/2026-10-20-v1.88.0.md). El [registro de 1.97.0](docs/changes/2026-11-21-v1.97.0.md) agregó el Canvas con varios documentos, el [registro de 1.99.0](docs/changes/2026-11-30-v1.99.0.md) agregó el modo de voz, el [registro de 1.100.0](docs/changes/2026-12-01-v1.100.0.md) agregó el steering y las respuestas habladas, el [registro de 1.101.0](docs/changes/2026-12-03-v1.101.0.md) agregó hablarle encima, el [registro de 1.102.0-beta.1](docs/changes/2026-12-05-v1.102.0-beta.1.md) agregó los comandos de voz y la escucha en la tarjeta gráfica, y el [registro de 1.103.0](docs/changes/2026-12-06-v1.103.0.md) describe la última versión publicada.
+**Historial de releases:** la edición en el canvas llegó con la v1.89.0; la tutoría del editor en vivo encabeza la [v1.90.0](docs/changes/2026-10-22-v1.90.0.md), junto con las terminales visibles que se presentaron en la [v1.88.0](docs/changes/2026-10-20-v1.88.0.md). El [registro de 1.97.0](docs/changes/2026-11-21-v1.97.0.md) agregó el Canvas con varios documentos, el [registro de 1.99.0](docs/changes/2026-11-30-v1.99.0.md) agregó el modo de voz, el [registro de 1.100.0](docs/changes/2026-12-01-v1.100.0.md) agregó el steering y las respuestas habladas, el [registro de 1.101.0](docs/changes/2026-12-03-v1.101.0.md) agregó hablarle encima, el [registro de 1.102.0-beta.1](docs/changes/2026-12-05-v1.102.0-beta.1.md) agregó los comandos de voz y la escucha en la tarjeta gráfica, el [registro de 1.103.0](docs/changes/2026-12-06-v1.103.0.md) agregó el botón Guiar, y el [registro de 1.105.0](docs/changes/2026-12-07-v1.105.0.md) describe la última versión publicada.
 
 ## Habla y escucha
 
@@ -411,7 +424,8 @@ Elige una puerta de entrada y profundiza tanto como lo necesite tu proyecto.
 | :--- | :--- |
 | [Book of Tlamatini](BookOfTlamatini.md) | La guía completa, la arquitectura, los workflows y la historia del desarrollo. |
 | [Todos los agents](agents_descriptions.md) | El catálogo de especialistas y el rol de cada agent. |
-| [Registro de la versión v1.103.0](docs/changes/2026-12-06-v1.103.0.md) | La última versión publicada: un botón Guiar junto a Cancelar para guiarla desde el cuadro de mensaje mientras trabaja. |
+| [Registro de la versión v1.105.0](docs/changes/2026-12-07-v1.105.0.md) | La última versión publicada: el modo de voz y su avatar se turnan, las dos voces dicen cada casilla con las mismas palabras, y la instalación va justo donde dices, con un Abortar que deshace todo. |
+| [Registro de la versión v1.103.0](docs/changes/2026-12-06-v1.103.0.md) | Un botón Guiar junto a Cancelar para guiarla desde el cuadro de mensaje mientras trabaja. |
 | [Registro de la versión v1.102.0-beta.1](docs/changes/2026-12-05-v1.102.0-beta.1.md) | Comandos hablados, Multi-Turn y Ask Execs por voz, los archivos de su voz y la escucha en la tarjeta gráfica. |
 | [Registro de la versión v1.101.0](docs/changes/2026-12-03-v1.101.0.md) | Hablarle encima en el modo de voz y el modelo de voz desde el disco. |
 | [Registro de la versión v1.100.0](docs/changes/2026-12-01-v1.100.0.md) | Steering y respuestas del modo de voz oración por oración. |

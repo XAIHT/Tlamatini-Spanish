@@ -1,6 +1,6 @@
 # Tlamatini Windows access and Blue-hat toolkit
 
-> Última versión publicada: **[v1.103.0](../docs/changes/2026-12-06-v1.103.0.md)**.
+> Última versión publicada: **[v1.105.0](../docs/changes/2026-12-07-v1.105.0.md)**.
 
 
 Created by **Angela López Mendoza** (`@angelahack1`). Tlamatini — the one who knows.

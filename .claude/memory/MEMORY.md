@@ -1,7 +1,18 @@
 <!-- THE USER IS ANGELA, A WOMAN — always address her by name. -->
-> Última versión publicada: **[v1.103.0](../../docs/changes/2026-12-06-v1.103.0.md)**.
+> Última versión publicada: **[v1.105.0](../../docs/changes/2026-12-07-v1.105.0.md)**.
 
-## v1.103.0 — El botón Guiar
+## v1.105.0 — El modo de voz y el avatar se turnan; la instalación va justo donde dices
+
+Hablar calla al avatar y ninguna otra página habla mientras el modo de voz está activo
+(`voice_runtime.js`: `TLM_VOICE.claim()`, `release()`, el BroadcastChannel `tlm-voice`); las dos
+voces dicen cada casilla con las palabras de `boxText()` en `voice_mode.js`, y desmarcar no dice
+nada. La instalación va exactamente a la carpeta escrita, **Abortar instalación** deshace todo,
+las fallas se explican con palabras claras y `--install-dir`/`--unattended` la ejecutan desde
+scripts. Consulta [Modo de voz](../../docs/voice-mode.md),
+[Ventanas de instalación](../../docs/setup-wizards.md) y
+[el registro de v1.105.0](../../docs/changes/2026-12-07-v1.105.0.md).
+
+## Incluido desde v1.103.0 — El botón Guiar
 
 Mientras ella trabaja, un botón **Guiar** (**Steer** en inglés) aparece junto a Cancelar y hace
 lo mismo que Enter (`chat_steering.js`: `syncSteerButton()`, `steerFromButton()`); está

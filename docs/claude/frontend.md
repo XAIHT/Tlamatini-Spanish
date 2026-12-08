@@ -8,7 +8,19 @@
 -->
 # Tlamatini — Frontend Architecture
 
-> Última versión publicada: **[v1.103.0](../changes/2026-12-06-v1.103.0.md)**.
+> Última versión publicada: **[v1.105.0](../changes/2026-12-07-v1.105.0.md)**.
+
+## Modo de voz — un solo dueño para las bocinas (v1.105.0)
+
+`voice_runtime.js` le da un dueño a las bocinas de la página: `TLM_VOICE.claim('voice-mode')`
+(Hablar) calla al avatar al instante y anuncia el reclamo en el BroadcastChannel `tlm-voice`, que
+se renueva con un temporizador, así que sus otras páginas de Tlamatini se quedan calladas;
+`release()` o `pagehide` las liberan, y `TLM_VOICE.owner` vale `'voice-mode'`, `'elsewhere'` o `''`.
+`voice_mode.js` guarda en un solo lugar las palabras de cada casilla de la barra, `boxText(id)`:
+el modo de voz las dice y, con el modo de voz apagado, `avatarSays()` le pasa las mismas palabras
+a `avatar.js` (`TlmAvatar.say()`). Desmarcar no dice nada en ninguno de los dos; Compact mode y
+Self-modify (`SERVER_BOXES`) hablan solo después de que responde el servidor, y `avatar.js` deja
+sin leer esa línea del servidor. Consulta [Modo de voz](../voice-mode.md).
 
 ## Modo de voz — interrumpirla y labios con su voz (v1.101.0)
 

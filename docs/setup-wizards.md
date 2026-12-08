@@ -1,12 +1,42 @@
 <!-- Tlamatini Author Banner — Angela López Mendoza · @angelahack1 -->
 # Installation and removal windows
 
-> Última versión publicada: **[v1.103.0](changes/2026-12-06-v1.103.0.md)**.
+> Última versión publicada: **[v1.105.0](changes/2026-12-07-v1.105.0.md)**.
 
 
 **Status: shipped in the published `v1.82.0` release (tag at `880a335e`, 2026-10-12).**
 The validation campaign below describes that released implementation and is dated
 2026-10-11/12. The following removal redesign is newer: it is part of v1.87.0 (it landed on `main` right after the tag, 2026-10-18).
+
+## Carpeta exacta, Abortar y ejecución por script — v1.105.0
+
+- **Carpeta exacta.** La carpeta que se escribe o se elige es exactamente donde se instala
+  Tlamatini: no se agrega ni se adivina nada (`setup_recovery.parse_folder`). Una unidad sola
+  (`C:`), `C:carpeta` y otras rutas relativas se rechazan. Una vista previa en vivo bajo el cuadro
+  dice dónde se instala exactamente, con el espacio necesario y el libre, o por qué no se puede
+  usar la carpeta; una pequeña prueba de escritura se ejecuta y se borra sola.
+- **Espacio y rutas largas.** Una carpeta cuyo archivo más profundo sería demasiado largo para
+  Windows se rechaza, salvo que las rutas largas estén activadas, y la copia vuelve a revisar el
+  espacio libre mientras avanza, y se detiene limpiamente (y se deshace) antes de llenar el disco.
+- **Abortar.** Mientras se copian los archivos, **Abortar instalación** (o Escape, el botón de
+  cerrar de la barra de título o Cancelar) pide detenerse; luego el diario de recuperación deshace
+  cada cambio. Cuando la instalación ya se está confirmando, ya no se ofrece detenerla.
+- **Palabras claras.** Cada falla se explica para personas (`setup_logging.explain()`): tamaños en
+  KB o MB, y el programa que tiene abierto un archivo se nombra cuando Windows lo sabe. El
+  registro de instalación guarda la excepción, el código de Windows y el traceback.
+- **Ejecución por script.** `Installer.exe` y `Uninstaller.exe` aceptan `--install-dir <carpeta>`
+  (`/DIR=<carpeta>`) y `--unattended` (`/SILENT`, `/VERYSILENT`). Las ventanas desatendidas se
+  cierran solas para que el código de salida llegue a quien las llamó. Instalador: 0 instalado,
+  1 no iniciado (nada cambió), 2 abortado (deshecho), 3 falló (deshecho), 4 requiere atención.
+  Desinstalador: 0 eliminado, 1 no iniciado (nada se eliminó), 3 falló (todo se restauró),
+  4 requiere atención, 5 la ventana no pudo abrirse.
+- **Copia del desinstalador.** El desinstalador ejecuta su copia desde la carpeta Temp de la
+  persona que inició sesión, nunca desde `C:\Windows\Temp` (donde Tk no puede arrancar), y avisa
+  cuando su ventana está en pantalla; si la copia se cierra antes, el desinstalador instalado se
+  ejecuta en su lugar.
+
+Pruebas: `Tests/test_setup_exact_abort.py`, `Tests/test_setup_powershell.py`,
+`Tests/test_setup_release_paths.py` y `agent/test_uninstaller_lifecycle.py`.
 
 ## Removal redesign in the working tree — 2026-10-18
 

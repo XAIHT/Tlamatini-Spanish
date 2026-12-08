@@ -1,6 +1,6 @@
-# OOB_shift_reaper y NAMU — Tlamatini 1.103.0
+# OOB_shift_reaper y NAMU — Tlamatini 1.105.0
 
-> Última versión publicada: **[v1.103.0](changes/2026-12-06-v1.103.0.md)**.
+> Última versión publicada: **[v1.105.0](changes/2026-12-07-v1.105.0.md)**.
 
 Creado por Angela López Mendoza · @angelahack1.
 Revisado contra la fuente a771d27c, 2026-10-23; el tag v1.91.0 resuelve al mismo commit.

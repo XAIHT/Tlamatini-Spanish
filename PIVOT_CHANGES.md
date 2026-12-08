@@ -8,9 +8,27 @@
 -->
 # Tlamatini — Change Pivot / Rollback Log
 
-> Última versión publicada: **[v1.103.0](docs/changes/2026-12-06-v1.103.0.md)**.
+> Última versión publicada: **[v1.105.0](docs/changes/2026-12-07-v1.105.0.md)**.
 
-## v1.103.0 — El botón Guiar: guiarla desde el cuadro de mensaje
+## v1.105.0 — El modo de voz y el avatar se turnan; la instalación va justo donde dices
+
+El modo de voz es dueño de las bocinas desde Hablar hasta que termina: `voice_runtime.js`
+(`TLM_VOICE.claim('voice-mode')`) calla al avatar al instante y avisa a sus otras páginas de
+Tlamatini por el BroadcastChannel `tlm-voice`, así que ninguna habla hasta `release()` o hasta
+que se cierra la página. Las dos voces dicen cada casilla de la barra con las mismas palabras:
+`voice_mode.js` (`boxText()`) es la única fuente, el modo de voz la dice y, con el modo de voz
+apagado, `avatarSays()` se la pasa a `avatar.js` (`TlmAvatar.say()`); desmarcar no dice nada en
+ninguna de las dos, y la línea "está activado"/"está desactivado" del servidor para Compact mode
+y Self-modify se queda en el chat sin leerse. Los asistentes de instalación (`install.py`,
+`uninstall.py`, `setup_*.py`) instalan exactamente en la carpeta escrita (sin agregar ni adivinar
+nada, con una vista previa en vivo), ofrecen **Abortar instalación** (el diario de recuperación
+deshace cada cambio), explican cada falla con palabras claras y aceptan `--install-dir` y
+`--unattended` con códigos de salida; el desinstalador ejecuta su copia desde la carpeta Temp del
+propio usuario. Consulta [Modo de voz](docs/voice-mode.md),
+[Ventanas de instalación](docs/setup-wizards.md) y el
+[registro de la versión v1.105.0](docs/changes/2026-12-07-v1.105.0.md).
+
+## Incluido desde v1.103.0 — El botón Guiar: guiarla desde el cuadro de mensaje
 
 Mientras corre una solicitud del chat, el cuadro de mensaje sigue abierto y un botón **Guiar**
 (**Steer** en la edición en inglés) aparece junto a Cancelar. Solo se muestra mientras ella
@@ -94,6 +112,22 @@ transporte, pero el sitio procesa el contenido; no hay cifrado de extremo a extr
 ni poscuántico en esta ruta. La instrucción/respuesta, recarga y aparición de permiso
 se comprobaron en un teléfono con la cuenta inglesa; denegación y cancelación
 siguen pendientes. Consulta [uso, límites y evidencia](docs/changes/2026-11-23-hosted-remote-prompts.md).
+
+## 2026-12-07 — Documentación de la versión 1.105.0
+
+Solicitud textual: "Then update everywhere the latest version is referenced to as 1.105.0 *.md,
+*.pptx, *.pdf, exhaustively update that version ('cause I don't want Tlamatini in the
+self-modify and self-update to fail!!!), go deeply!!!." El modo de voz y el avatar que se turnan
+y los asistentes de instalación se confirmaron, y la etiqueta anotada v1.105.0 se creó y se
+subió el 2026-12-07 (inglés `68af5992`, español `93c7945`). Esta pasada agrega el
+[registro de la versión v1.105.0](docs/changes/2026-12-07-v1.105.0.md), lleva a 1.105.0 cada
+encabezado de versión actual, `package.json`, el marcador de autoconocimiento, el README, el
+Book y VERSIONING, agrega el nuevo comportamiento a las notas del modo de voz, de las ventanas
+de instalación y del frontend, y regenera el dossier PDF, la presentación de PowerPoint y el
+atlas de arquitectura. Para revertir, regresa los encabezados y `package.json` a 1.103.0, borra
+el nuevo registro y restaura desde Git el PDF, la presentación y el atlas. Los registros
+históricos, la evidencia fechada, las versiones fijadas de dependencias y el historial de Git
+conservan su identidad.
 
 ## 2026-12-06 — Documentación de la versión 1.103.0
 
