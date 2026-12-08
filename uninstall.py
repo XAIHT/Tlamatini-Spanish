@@ -29,8 +29,10 @@ import sys
 import threading
 import tempfile
 import time
+import traceback
 from setup_wizard import WizardView, SetupDialog, button as wizard_button
-from setup_recovery import Recovery, setup_lock, checked_path, remove_tree, atomic_json
+from setup_recovery import Recovery, setup_lock, checked_path, remove_tree, atomic_json, parse_folder
+from setup_logging import explain, fatal_message
 from setup_windows import run_powershell
 import tkinter as tk
 from ctypes import wintypes
@@ -68,6 +70,91 @@ STAGING_PREFIX = "Tlamatini-Spanish-Uninstaller-"
 PENDING_PREFIX = ".tlamatini-uninstall-pending-"
 CLEANUP_ATTEMPTS = 90          # one attempt every ~2 s: about three minutes
 STALE_STAGING_SECONDS = 600    # older Temp copies are leftovers of past runs
+
+
+PRODUCT = "Tlamatini-Spanish"
+APP_EXE = "Tlamatini-Spanish.exe"
+DEFAULT_FOLDER_NAME = "Tlamatini-Spanish"
+EXIT_DONE = 0             # removed
+EXIT_NOT_STARTED = 1      # refused or could not start; nothing was removed
+EXIT_FAILED = 3           # could not finish; everything was put back
+EXIT_NEEDS_ATTENTION = 4  # finished or stopped, but something needs a person
+EXIT_WINDOW_FAILED = 5    # the window itself could not open
+# The relocated copy tells its launcher "my window is on screen" through this file.
+READY_ENV = "TLAMATINI_UNINSTALLER_READY"
+READY_NAME = ".tlamatini-window-ready"
+HANDOFF_SECONDS = 45
+
+
+class UninstallOutcome(Exception):
+    """A finished, explained result: an exit code and what to tell the person."""
+
+    def __init__(self, code, detail):
+        super().__init__(detail)
+        self.code, self.detail = code, detail
+
+
+def parse_arguments(argv):
+    """--install-dir <exact folder> and --unattended (/DIR=<folder> and /SILENT also work)."""
+    options = {"install_dir": None, "unattended": False}
+    args = list(argv[1:])
+    index = 0
+    while index < len(args):
+        arg = args[index]
+        key = arg.casefold()
+        if key in ("--install-dir", "/dir") and index + 1 < len(args):
+            options["install_dir"] = args[index + 1]
+            index += 2
+            continue
+        if key.startswith(("--install-dir=", "/dir=")):
+            options["install_dir"] = arg.split("=", 1)[1]
+        elif key in ("--unattended", "/silent", "/verysilent"):
+            options["unattended"] = True
+        index += 1
+    return options
+
+
+UNINSTALL_TEXT = {
+    "invalid_title": "Elige la carpeta instalada",
+    "missing_folder": "“{folder}” no existe. Elige la carpeta donde está instalada Tlamatini-Spanish.",
+    "protected_title": "Esta carpeta no se puede desinstalar",
+    "protected": ("Selecciona la carpeta instalada de Tlamatini-Spanish. Nunca se quita la raíz de una unidad, una "
+                  "carpeta compartida del sistema, una copia del código fuente ni una carpeta redirigida."),
+    "not_installation_title": "No es una instalación de Tlamatini-Spanish",
+    "not_installation": ("“{folder}” no contiene una instalación de Tlamatini-Spanish. Selecciona la carpeta de la "
+                         "aplicación instalada."),
+    "running_title": "Tlamatini-Spanish sigue en ejecución",
+    "running": ("Tlamatini-Spanish sigue ejecutándose desde “{folder}”: {processes}. Ciérrala y vuelve a ejecutar "
+                "el desinstalador. No se quitó nada."),
+    "stopping_workers": "Deteniendo los procesos de agentes que quedan…",
+    "inspecting": "Revisando los archivos instalados y el contenido que se conserva…",
+    "interrupted": "Antes de continuar con la desinstalación hay que restaurar una operación de instalación interrumpida.",
+    "restoring": "Restaurando la instalación anterior…",
+    "deleting": "Borrando los archivos de la aplicación…",
+    "empty_cleanup": "La limpieza de carpetas vacías se puede reintentar: {cause}",
+    "removed_attention": "Aplicación quitada; la limpieza necesita atención.",
+    "removed_done": "¡Desinstalación completa!",
+    "failed_restored": ("La desinstalación no se pudo terminar.\n\nPor qué: {cause}\n\nLo que hizo el asistente: "
+                        "regresó cada archivo y cada registro de Windows exactamente como estaban, así que "
+                        "Tlamatini-Spanish sigue funcionando. Corrige la causa y luego elige Reintentar."),
+    "failed_undo_incomplete": ("La desinstalación no se pudo terminar y el asistente no pudo regresarlo todo.\n\n"
+                               "Por qué se detuvo: {cause}\n\nLo que todavía necesita atención: {undo}\n\nVuelve a "
+                               "ejecutar el desinstalador: primero completará la restauración antes de hacer "
+                               "cualquier otra cosa."),
+    "not_started": "La desinstalación no empezó.\n\nPor qué: {cause}\n\nNo se quitó nada.",
+    "removed_cleanup_failed": ("Tlamatini-Spanish se quitó, pero el asistente no pudo terminar la limpieza.\n\n"
+                               "Por qué: {cause}\n\nVuelve a ejecutar el desinstalador para terminar la limpieza."),
+    "fatal_title": "Desinstalador de Tlamatini-Spanish",
+    "fatal_window": ("No se pudo abrir la ventana del desinstalador.\n\nPor qué: {cause}\n\nVuelve a ejecutar el "
+                     "desinstalador. Si sigue fallando, reinicia Windows e inténtalo una vez más."),
+    "log_no_temp": "Desinstalador: no hay una carpeta Temp personal utilizable; se ejecuta en su lugar.",
+    "log_relocate_failed": ("Desinstalador: no se pudo iniciar una copia fuera de la instalación ({cause}); se "
+                            "ejecuta en su lugar."),
+    "log_handoff": "Desinstalador: la copia en {folder} está en pantalla; este lanzador se cierra.",
+    "log_worker_died": ("Desinstalador: la copia se cerró antes de abrir su ventana (código {code}); se ejecuta en su "
+                        "lugar."),
+    "log_still_starting": "Desinstalador: la copia todavía está iniciando; se deja que termine.",
+}
 
 
 def removal_cleanup_pending(target):
@@ -448,8 +535,10 @@ class FancyUninstaller:
         ("Actualizando el escritorio de Windows…",          0.05),
     ]
 
-    def __init__(self, root: tk.Tk):
+    def __init__(self, root: tk.Tk, *, unattended: bool = False):
         self.root = root
+        self.unattended = unattended
+        self.exit_code = EXIT_NOT_STARTED
         self.version = resolve_version()
         title = f"Desinstalador de Tlamatini-Spanish v{self.version}" if self.version else "Desinstalador de Tlamatini-Spanish"
         self.root.title(title)
@@ -470,14 +559,17 @@ class FancyUninstaller:
         self.deferred_in_place: list[str] = []
 
         self._build_ui()
+        if unattended:
+            self.root.after(600, self._start_uninstall)
 
     # ─── Auto-detect install path ────────────────────────────────────
     @staticmethod
     def _detect_install_path() -> str:
         """Try to auto-detect the Tlamatini installation directory."""
 
-        if len(sys.argv) == 3 and sys.argv[1] == "--install-dir":
-            return os.path.abspath(sys.argv[2])
+        requested = parse_arguments(sys.argv)["install_dir"]
+        if requested:
+            return requested  # checked strictly (never guessed) when Uninstall is pressed
 
         # 1. Check for CreateShortcut.json next to this executable
         if getattr(sys, 'frozen', False):
@@ -558,26 +650,20 @@ class FancyUninstaller:
 
     # ─── Validation ──────────────────────────────────────────────────
     def _validate_path(self) -> str | None:
-        """Return the validated install dir path or None on failure.
+        """Return the validated install dir path or None after explaining why not.
 
-        Existence + "does this look like a Tlamatini installation" only.  The
-        still-running gate and the final confirmation run afterwards, in
-        ``_start_uninstall``, in that order.
+        Strict: what is typed must be a complete path ("C:" alone is refused,
+        never read as the current folder). Existence + "does this look like a
+        Tlamatini installation" only; the still-running gate and the final
+        confirmation run afterwards, in ``_start_uninstall``, in that order.
         """
-        raw = self.install_path.get().strip()
-        if not raw:
-            messagebox.showwarning("No seleccionaste un path",
-                                   "Selecciona el directorio de instalación.")
+        raw, problem = parse_folder(self.install_path.get(), product=PRODUCT, name=DEFAULT_FOLDER_NAME)
+        if problem:
+            self._refuse(UNINSTALL_TEXT["invalid_title"], problem)
             return None
-
         if not os.path.isdir(raw):
-            messagebox.showerror(
-                "Path inválido",
-                f"El directorio no existe:\n{raw}",
-            )
+            self._refuse(UNINSTALL_TEXT["invalid_title"], UNINSTALL_TEXT["missing_folder"].format(folder=raw))
             return None
-
-        raw = os.path.abspath(raw)
         # A typo must never turn uninstall into removal of a drive, a shared
         # system directory, the development checkout, or a redirected folder.
         protected = {os.path.normcase(os.path.abspath(path)) for path in (
@@ -589,27 +675,33 @@ class FancyUninstaller:
                            or os.path.isfile(os.path.join(raw, "Tlamatini", "manage.py")))
         if (os.path.dirname(raw) == raw or os.path.normcase(raw) in protected
                 or redirected or source_checkout):
-            messagebox.showerror(
-                "Directorio de instalación inválido",
-                "Selecciona la carpeta instalada de Tlamatini-Spanish. Una raíz de unidad, una carpeta de sistema "
-                "compartida, una copia del código fuente o un directorio redirigido no se pueden desinstalar.",
-            )
+            self._refuse(UNINSTALL_TEXT["protected_title"], UNINSTALL_TEXT["protected"])
             return None
-
         # Check if it looks like a Tlamatini installation. Arbitrary directories
         # are never accepted, even if the user clicks through a warning.
-        markers = ["Tlamatini-Spanish.exe", "Tlamatini.ps1", "CreateShortcut.json"]
+        markers = [APP_EXE, "Tlamatini.ps1", "CreateShortcut.json"]
         found = (any(os.path.isfile(os.path.join(raw, m)) for m in markers)
                  or Recovery.pending(raw) or removal_cleanup_pending(raw))
         if not found:
-            messagebox.showerror(
-                "No es una instalación de Tlamatini-Spanish",
-                f"El directorio que elegiste no parece contener una "
-                f"instalación de Tlamatini-Spanish:\n{raw}\n\nSelecciona la carpeta de la aplicación instalada.",
-            )
+            self._refuse(UNINSTALL_TEXT["not_installation_title"],
+                         UNINSTALL_TEXT["not_installation"].format(folder=raw))
             return None
-
+        if self.install_path.get().strip() != raw:
+            self.install_path.set(raw)  # the same folder, written the standard way
         return raw
+
+    def _refuse(self, title: str, message: str):
+        print(f"[UNINSTALL] Refused: {message}", flush=True)
+        if getattr(self, "unattended", False):
+            self.exit_code = EXIT_NOT_STARTED
+            self._show_error(message)
+        else:
+            messagebox.showerror(title, message)
+
+    def _close_soon(self):
+        """Unattended runs close by themselves so the result reaches the caller."""
+        if getattr(self, "unattended", False):
+            self.root.after(2500, self.root.destroy)
 
     def _confirm_removal(self, raw: str) -> bool:
         """Last chance to back out.
@@ -761,10 +853,17 @@ class FancyUninstaller:
         # Nothing may be running out of the directory we are about to erase.
         # Exit inside the gate closes the uninstaller, so there is nothing to
         # clean up here — just stop.
-        if not self._ensure_tlamatini_not_running(target):
+        if getattr(self, "unattended", False):
+            running = self._blocking_processes(target)
+            if running:
+                names = ", ".join(f"{row['name']} ({row['pid']})" for row in running)
+                self._refuse(UNINSTALL_TEXT["running_title"],
+                             UNINSTALL_TEXT["running"].format(folder=target, processes=names))
+                return
+        elif not self._ensure_tlamatini_not_running(target):
             return
 
-        if not self._confirm_removal(target):
+        if not getattr(self, "unattended", False) and not self._confirm_removal(target):
             return
 
         self.preserved_dirs = []
@@ -796,12 +895,13 @@ class FancyUninstaller:
         from setup_logging import registry_context
         registry_context("uninstallation worker start")
         recovery = None
+        committed = False
         self._removal_phase = False
         self._uninstall_started = time.monotonic()
         self._cleanup_deadline = self._uninstall_started + UNINSTALL_LIMIT_SECONDS
         self.cleanup_warnings = []
         try:
-            if removal_cleanup_pending(target) and not os.path.isfile(os.path.join(target, "Tlamatini-Spanish.exe")):
+            if removal_cleanup_pending(target) and not os.path.isfile(os.path.join(target, APP_EXE)):
                 self._cleanup_recovery = Recovery(target)
                 if self._cleanup_recovery.journal.exists():
                     self._cleanup_recovery.load()
@@ -811,9 +911,9 @@ class FancyUninstaller:
                 self._run_cleanup_retry(target)
                 return
             with setup_lock():
-                self._set_progress(0, "Deteniendo los agent workers que quedan…")
+                self._set_progress(0, UNINSTALL_TEXT["stopping_workers"])
                 self.cleanup_report = stop_owned_workers(target)
-                self._set_progress(0, "Revisando los archivos instalados y el contenido conservado…")
+                self._set_progress(0, UNINSTALL_TEXT["inspecting"])
                 recovery = Recovery(
                     target, lambda message: self._set_progress(getattr(self, "_progress_value", 0), message),
                     progress=lambda fraction: self._set_progress(.2 * fraction),
@@ -821,7 +921,7 @@ class FancyUninstaller:
                 )
                 recovery.cleanup_deadline = self._cleanup_deadline
                 if Recovery.pending(target):
-                    self.root.after(0, self.ui.begin_recovery, "Hay que restaurar una operación de instalación interrumpida antes de poder continuar con la eliminación.")
+                    self.root.after(0, self.ui.begin_recovery, UNINSTALL_TEXT["interrupted"])
                     recovery.recover_previous()
                     self.root.after(0, lambda: self.ui.begin(target, reset_clock=False))
                 else:
@@ -834,39 +934,52 @@ class FancyUninstaller:
                 try:
                     self._run_uninstall_steps(target)
                 except Exception as exc:
-                    import traceback
                     traceback.print_exc()
                     self._removal_phase = False
-                    self.root.after(0, self.ui.begin_recovery, str(exc))
-                    self._set_progress(0, "Restaurando la instalación anterior…")
+                    cause = explain(exc)
+                    self.root.after(0, self.ui.begin_recovery, cause)
+                    self._set_progress(0, UNINSTALL_TEXT["restoring"])
                     # Failed removal must never schedule deletion of restored files.
                     self.deferred_in_place = []
                     self.removal_target = ""
                     try:
                         recovery.rollback()
                     except Exception as rollback_error:
-                        raise RuntimeError(f"{exc}\n\n{rollback_error}") from exc
-                    raise RuntimeError(f"{exc}\n\nSe restauraron los archivos de instalación y los registros de Windows. Puedes volver a intentarlo.") from exc
+                        traceback.print_exc()
+                        raise UninstallOutcome(EXIT_NEEDS_ATTENTION, UNINSTALL_TEXT["failed_undo_incomplete"].format(
+                            cause=cause, undo=explain(rollback_error))) from exc
+                    raise UninstallOutcome(EXIT_FAILED, UNINSTALL_TEXT["failed_restored"].format(cause=cause)) from exc
                 self._removal_phase = False
-                self._set_progress(None, "Eliminando los archivos de la aplicación…")
+                self._set_progress(None, UNINSTALL_TEXT["deleting"])
                 recovery.cleanup_deadline = self._cleanup_deadline
                 self._cleanup_recovery = recovery
                 recovery.commit(defer_cleanup=True)
+                committed = True
                 self._finish_committed_cleanup(target, recovery)
                 self.setup_notice = "\n".join(self.cleanup_warnings)
                 try:
                     self._cleanup_install_dir(target)
                 except OSError as exc:
-                    self.setup_notice += f"\nSe puede reintentar la limpieza de carpetas vacías: {exc}"
+                    self.setup_notice += "\n" + UNINSTALL_TEXT["empty_cleanup"].format(cause=explain(exc))
             self._set_progress(None if self.setup_notice else 1,
-                               "Aplicación quitada; la limpieza necesita atención." if self.setup_notice
-                               else "¡Desinstalación completa!")
+                               UNINSTALL_TEXT["removed_attention"] if self.setup_notice
+                               else UNINSTALL_TEXT["removed_done"])
             elapsed = time.monotonic() - self._uninstall_started
             print(f"UNINSTALL ELAPSED: {elapsed:.2f}s; target {UNINSTALL_TARGET_SECONDS}s; "
                   f"limit {UNINSTALL_LIMIT_SECONDS}s; cleanup warnings: {len(self.cleanup_warnings)}", flush=True)
             self.root.after(0, self._show_success, target)
+        except UninstallOutcome as outcome:
+            self.exit_code = outcome.code
+            self.root.after(0, self._show_error, outcome.detail)
         except Exception as exc:
-            self.root.after(0, self._show_error, str(exc))
+            traceback.print_exc()
+            if committed:
+                self.exit_code = EXIT_NEEDS_ATTENTION
+                detail = UNINSTALL_TEXT["removed_cleanup_failed"].format(cause=explain(exc))
+            else:
+                self.exit_code = EXIT_NOT_STARTED
+                detail = UNINSTALL_TEXT["not_started"].format(cause=explain(exc))
+            self.root.after(0, self._show_error, detail)
         finally:
             self._recovery = None
             self._removal_phase = False
@@ -1318,6 +1431,8 @@ class FancyUninstaller:
             + agents_note + self._preserved_content_note() + self._deferred_note()
             + ("\n\n" + self.setup_notice if getattr(self, "setup_notice", "") else "")
         ))
+        self.exit_code = EXIT_NEEDS_ATTENTION if getattr(self, "setup_notice", "") else EXIT_DONE
+        self._close_soon()
 
     def _retry_cleanup(self, target):
         """Retry this operation's residue only, never the uninstall transaction."""
@@ -1354,7 +1469,7 @@ class FancyUninstaller:
                 self._finish_committed_cleanup(target, recovery)
                 self._cleanup_install_dir(target)
         except Exception as exc:
-            self.cleanup_warnings.append(str(exc))
+            self.cleanup_warnings.append(explain(exc))
         self.setup_notice = "\n".join(self.cleanup_warnings)
         self.root.after(0, self._show_success, target)
 
@@ -1401,41 +1516,136 @@ class FancyUninstaller:
 
     def _show_error(self, detail: str):
         self._uninstalling = False
+        if getattr(self, "exit_code", EXIT_NOT_STARTED) == EXIT_DONE:
+            self.exit_code = EXIT_NOT_STARTED
         self.ui.finish(success=False, detail=detail)
+        self._close_soon()
 
 
 
-def relocate_installed_uninstaller() -> bool:
-    """Run the frozen GUI from Temp so its installed EXE can be removed.
+def _shell_local_appdata() -> str:
+    """%LOCALAPPDATA% straight from Windows (SHGetKnownFolderPath), for a stripped environment."""
+    try:
+        class GUID(ctypes.Structure):
+            _fields_ = [("data1", wintypes.DWORD), ("data2", wintypes.WORD),
+                        ("data3", wintypes.WORD), ("data4", ctypes.c_ubyte * 8)]
 
-    The original bootloader exits before the user confirms removal. A fresh
-    PyInstaller environment prevents the child borrowing its parent's extraction
-    directory, which is deleted when that parent exits. No removal is automatic:
-    the ordinary running-process gate and confirmation still apply.
+        # FOLDERID_LocalAppData = {F1B32785-6FBA-4FCF-9D55-7B8E7F157091}
+        guid = GUID(0xF1B32785, 0x6FBA, 0x4FCF,
+                    (ctypes.c_ubyte * 8)(0x9D, 0x55, 0x7B, 0x8E, 0x7F, 0x15, 0x70, 0x91))
+        result = ctypes.c_wchar_p()
+        if ctypes.windll.shell32.SHGetKnownFolderPath(ctypes.byref(guid), 0, None, ctypes.byref(result)) != 0:
+            return ""
+        try:
+            return result.value or ""
+        finally:
+            ctypes.windll.ole32.CoTaskMemFree(result)
+    except Exception:
+        return ""
+
+
+def user_temp_directory() -> str:
+    """The signed-in person's own Temp folder; never C:\\Windows\\Temp.
+
+    Windows can start a program with TEMP set to C:\\Windows\\Temp (some system
+    dialogs do). An ordinary account may create files there but cannot list the
+    folder, and Tcl/Tk then cannot find its own files: the relocated window died
+    with "Can't find a usable init.tcl" (2026-12-06). Returns "" when no usable
+    folder exists, so the caller runs in place instead.
+    """
+    windows = os.environ.get("SystemRoot") or os.environ.get("WINDIR") or "C:\\Windows"
+    system_temp = os.path.normcase(os.path.normpath(os.path.join(windows, "Temp")))
+    candidates = []
+    local = os.environ.get("LOCALAPPDATA") or _shell_local_appdata()
+    if local:
+        candidates.append(os.path.join(local, "Temp"))
+    candidates += [os.environ.get("TEMP", ""), os.environ.get("TMP", "")]
+    for candidate in candidates:
+        if not candidate:
+            continue
+        folder = os.path.normpath(os.path.abspath(candidate))
+        if os.path.normcase(folder) == system_temp:
+            continue
+        try:
+            os.makedirs(folder, exist_ok=True)
+            probe = tempfile.mkdtemp(prefix=".tlamatini-probe-", dir=folder)
+            os.listdir(folder)  # Tcl/Tk must be able to look around in it
+            os.rmdir(probe)
+        except OSError:
+            continue
+        return folder
+    return ""
+
+
+def worker_environment(temp_dir: str, ready_file: str) -> dict:
+    """A clean start for the relocated copy: its own PyInstaller extraction in the person's Temp."""
+    env = {name: value for name, value in os.environ.items()
+           if not name.upper().startswith(("_PYI_", "_MEIPASS"))
+           and name.upper() not in ("TCL_LIBRARY", "TK_LIBRARY")}
+    env["PYINSTALLER_RESET_ENVIRONMENT"] = "1"
+    if temp_dir:
+        env["TEMP"] = env["TMP"] = temp_dir
+    env[READY_ENV] = ready_file
+    return env
+
+
+def signal_ready() -> None:
+    """Tell the launching copy that this window is on screen (relocated copies only). Never raises."""
+    marker = os.environ.get(READY_ENV, "")
+    staging = relocated_staging_dir()
+    try:
+        if (marker and staging and os.path.normcase(os.path.dirname(os.path.abspath(marker)))
+                == os.path.normcase(staging)):
+            with open(marker, "w", encoding="utf-8") as stream:
+                stream.write(str(os.getpid()))
+    except OSError:
+        pass
+
+
+def relocate_installed_uninstaller(*, unattended: bool = False) -> bool:
+    """Run the frozen GUI from the person's Temp so its installed EXE can be removed.
+
+    The copy starts with a clean PyInstaller environment, extracted into the
+    person's OWN Temp folder (never C:\\Windows\\Temp, where Tk cannot start), and
+    reports when its window is on screen. If it closes before that, this copy
+    runs in place instead, so there is always a working uninstaller. No removal
+    is automatic: the running-process gate and the confirmation still apply.
     """
     if not getattr(sys, "frozen", False) or sys.platform != "win32":
         return False
     source = os.path.abspath(sys.executable)
     install_dir = os.path.dirname(source)
-    if not os.path.isfile(os.path.join(install_dir, "Tlamatini-Spanish.exe")):
+    if not os.path.isfile(os.path.join(install_dir, APP_EXE)):
         return False
-    # Fail-open: when the copy or the launch fails, the uninstaller runs in
-    # place instead of crashing; its own EXE is then left to the cleanup.
+    temp_dir = user_temp_directory()
+    if not temp_dir:
+        print(UNINSTALL_TEXT["log_no_temp"], flush=True)
+        return False
     staging = ""
     try:
-        staging = tempfile.mkdtemp(prefix=STAGING_PREFIX)
+        staging = tempfile.mkdtemp(prefix=STAGING_PREFIX, dir=temp_dir)
         worker = os.path.join(staging, "Uninstaller.exe")
         shutil.copy2(source, worker)
-        subprocess.Popen(
-            [worker, "--install-dir", install_dir], cwd=staging,
-            env={**os.environ, "PYINSTALLER_RESET_ENVIRONMENT": "1"},
-        )
+        ready = os.path.join(staging, READY_NAME)
+        command = [worker, "--install-dir", install_dir] + (["--unattended"] if unattended else [])
+        process = subprocess.Popen(command, cwd=staging, env=worker_environment(temp_dir, ready))
     except Exception as exc:
-        print(f"WARNING: could not relocate the uninstaller to Temp ({exc}); "
-              "running in place.")
+        print(UNINSTALL_TEXT["log_relocate_failed"].format(cause=explain(exc)), flush=True)
         if staging:
             shutil.rmtree(staging, ignore_errors=True)
         return False
+    deadline = time.monotonic() + HANDOFF_SECONDS
+    while time.monotonic() < deadline:
+        if os.path.isfile(ready):
+            print(UNINSTALL_TEXT["log_handoff"].format(folder=staging), flush=True)
+            return True
+        code = process.poll()
+        if code is not None:
+            print(UNINSTALL_TEXT["log_worker_died"].format(code=code), flush=True)
+            shutil.rmtree(staging, ignore_errors=True)
+            return False
+        time.sleep(0.2)
+    print(UNINSTALL_TEXT["log_still_starting"], flush=True)
     return True
 
 
@@ -1570,15 +1780,27 @@ def cleanup_after_exit(app) -> bool:
 if __name__ == "__main__":
     from setup_logging import configure
     configure("uninstallation")
-    if relocate_installed_uninstaller():
+    OPTIONS = parse_arguments(sys.argv)
+    print(f"[UNINSTALL] Options: {OPTIONS}", flush=True)
+    if relocate_installed_uninstaller(unattended=OPTIONS["unattended"]):
         sys.exit(0)
     sweep_stale_staging(keep=relocated_staging_dir())
     app = None
+    exit_code = EXIT_NOT_STARTED
     try:
-        root = tk.Tk()
+        try:
+            root = tk.Tk()
+        except tk.TclError as exc:
+            traceback.print_exc()
+            # A relocated copy stays quiet: its launcher runs in place and reports.
+            fatal_message(UNINSTALL_TEXT["fatal_title"],
+                          UNINSTALL_TEXT["fatal_window"].format(cause=explain(exc)),
+                          show=not OPTIONS["unattended"] and not os.environ.get(READY_ENV))
+            exit_code = EXIT_WINDOW_FAILED
+            raise SystemExit(exit_code)
         root.withdraw()
 
-        app = FancyUninstaller(root)
+        app = FancyUninstaller(root, unattended=OPTIONS["unattended"])
 
         root.update_idletasks()
 
@@ -1587,8 +1809,12 @@ if __name__ == "__main__":
         except tk.TclError:
             pass
 
+        root.after(300, signal_ready)
         root.mainloop()
+        exit_code = getattr(app, "exit_code", EXIT_NOT_STARTED)
     finally:
         # Last one out turns off the lights: after success, an error or Exit,
         # the Temp copy and anything set aside are removed once this ends.
         cleanup_after_exit(app)
+    print(f"[UNINSTALL] Exit code {exit_code}", flush=True)
+    sys.exit(exit_code)

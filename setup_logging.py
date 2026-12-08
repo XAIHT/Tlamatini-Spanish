@@ -159,3 +159,245 @@ def configure(operation):
 
 def result_detail(detail):
     return detail + (f"\n\nSetup log:\n{LOG_PATH}" if LOG_PATH else "")
+
+
+# ─── Plain-language causes: what a person reads, never a bare number ─────────
+EXPLAIN_TEXT = {
+    "nothing": "El asistente se detuvo sin indicar el motivo.",
+    "memory": "La computadora se quedó sin memoria mientras el asistente trabajaba. Cierra otros programas y vuelve a intentarlo.",
+    "package": ("El paquete de instalación (pkg.zip) está dañado o incompleto. Vuelve a extraer la versión completa "
+                "y deja pkg.zip junto al instalador."),
+    "timeout": "Un auxiliar de Windows no terminó a tiempo, así que el asistente lo detuvo.",
+    "unreadable": ("Un archivo que el asistente necesitaba está dañado o no es texto válido. Vuelve a extraer la "
+                   "versión; si vuelve a pasar, el registro del asistente tiene los detalles."),
+    "internal": "El asistente se detuvo por un error interno. El registro del asistente tiene los detalles técnicos.",
+    "a_file": "un archivo que el asistente necesitaba",
+    "busy": "{path} está abierto en otro programa{owners}. Cierra ese programa y vuelve a intentarlo.",
+    "busy_owners": ": {owners}",
+    "full": ("El disco está lleno: la unidad {drive} solo tiene {free} libres. Libera espacio o elige otra "
+             "unidad y vuelve a intentarlo."),
+    "full_unknown": "El disco está lleno. Libera espacio o elige otra unidad y vuelve a intentarlo.",
+    "too_long": ("Una ruta es demasiado larga para Windows ({length} caracteres; el límite de Windows es 260): "
+                 "{path}. Elige una carpeta de instalación más corta."),
+    "missing": "Windows no encontró {path}. Quizá se movió o se borró mientras el asistente trabajaba.",
+    "missing_folder": ("Windows no encontró la carpeta de {path}. Quizá se movió o se borró mientras el asistente "
+                       "trabajaba."),
+    "denied": ("Windows negó el acceso a {path}. Puede que esta cuenta no tenga permiso para cambiarlo, o que un "
+               "programa (un antivirus, o el Acceso controlado a carpetas de Seguridad de Windows) lo esté bloqueando."),
+    "read_only": ("{path} está marcado como de solo lectura, así que Windows no dejó que el asistente "
+                  "lo cambiara. Quita la casilla «Solo lectura» en las Propiedades del archivo y vuelve a "
+                  "intentarlo."),
+    "denied_passed": ("Windows negó el acceso a {path} por un momento, pero ahora el archivo ya se puede "
+                      "cambiar: otro programa, a menudo un análisis del antivirus, lo tenía ocupado "
+                      "brevemente. Vuelve a intentarlo."),
+    "no_drive": "La unidad de {path} no está disponible.",
+    "write_protected": "La unidad de {path} está protegida contra escritura.",
+    "not_ready": "La unidad de {path} no está lista (quizá se quitó o se desconectó).",
+    "disk_error": ("El disco informó un error al leer o escribir {path}. La unidad podría estar fallando; "
+                   "revísala con la comprobación de errores de Windows (chkdsk) y vuelve a intentarlo."),
+    "network": "No se puede llegar a la ubicación de red de {path}.",
+    "exists": "{path} ya existe y no se pudo reemplazar.",
+    "invalid_name": "{path} no es un nombre de archivo o carpeta válido en Windows.",
+    "not_empty": "La carpeta {path} no está vacía, así que no se pudo quitar.",
+    "threat": "Seguridad de Windows bloqueó {path} porque considera que el archivo es una posible amenaza.",
+    "not_folder": "{path} es un archivo donde el asistente esperaba una carpeta.",
+    "is_folder": "{path} es una carpeta donde el asistente esperaba un archivo.",
+    "policy": ("Una directiva de seguridad de Windows (Control inteligente de aplicaciones o Control de "
+               "aplicaciones) bloqueó {path}."),
+    "resources": ("Windows se quedó sin memoria o sin recursos del sistema mientras el asistente trabajaba. Cierra "
+                  "otros programas y vuelve a intentarlo."),
+    "windows_said": "Windows informó: {message}",
+    "windows_said_path": "Windows informó: {message} ({path})",
+    "windows_silent": "Windows detuvo este paso sin decir por qué.",
+    "windows_silent_path": "Windows detuvo este paso en {path} sin decir por qué.",
+    "plain_error": "{message}",
+    "plain_error_path": "{message}: {path}",
+}
+
+
+def human_size(count):
+    """1536 -> "1.5 KB": sizes people can compare at a glance."""
+    value = float(max(count, 0))
+    for unit in ("bytes", "KB", "MB", "GB"):
+        if value < 1024 or unit == "GB":
+            return f"{int(value):,} {unit}" if unit == "bytes" else f"{value:,.1f} {unit}"
+        value /= 1024
+    return f"{value:,.1f} GB"
+
+
+def _free_bytes(path):
+    import shutil
+    try:
+        probe = os.path.abspath(path)
+        while not os.path.exists(probe):
+            parent = os.path.dirname(probe)
+            if parent == probe:
+                return None
+            probe = parent
+        return shutil.disk_usage(probe).free
+    except (OSError, ValueError):
+        return None
+
+
+def _windows_message(code):
+    try:
+        import ctypes
+        message = " ".join(ctypes.FormatError(code).split())
+    except Exception:
+        return ""
+    return "" if not message or message.startswith("<") else message
+
+
+_INTERNAL_ERRORS = (AssertionError, AttributeError, ImportError, IndexError,
+                    KeyError, NameError, TypeError, UnboundLocalError)
+_WINDOWS_ERROR_KEYS = {
+    2: "missing", 3: "missing_folder", 5: "denied", 15: "no_drive", 19: "write_protected",
+    21: "not_ready", 23: "disk_error", 53: "network", 64: "network", 67: "network",
+    80: "exists", 123: "invalid_name", 145: "not_empty", 161: "invalid_name", 183: "exists",
+    225: "threat", 226: "threat", 267: "not_folder", 1117: "disk_error", 1260: "policy",
+    1392: "disk_error", 1450: "resources", 1455: "resources", 4551: "policy",
+}
+
+
+def _access_problem(path):
+    """Ask Windows why it refused an existing file: returns (text key, owners).
+
+    Python reports a file that another program holds open with the same
+    "Permission denied" as a real permission problem, so the window must not
+    guess. Restart Manager names the program holding the file; an open probe
+    for reading and writing (it reads and writes nothing) tells "in use" from
+    "read-only". (None, "") means Windows gave no better answer, and the
+    general sentence stays.
+    """
+    try:
+        if sys.platform != "win32" or not os.path.isfile(path):
+            return None, ""
+    except (OSError, TypeError, ValueError):
+        return None, ""
+    try:
+        from setup_windows import file_lock_description
+        owners = file_lock_description(path)
+    except Exception:
+        owners = ""
+    if owners:
+        return "busy", owners
+    try:
+        import ctypes
+        from ctypes import wintypes
+        kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        kernel32.CreateFileW.argtypes = [wintypes.LPCWSTR, wintypes.DWORD, wintypes.DWORD, wintypes.LPVOID,
+                                         wintypes.DWORD, wintypes.DWORD, wintypes.HANDLE]
+        kernel32.CreateFileW.restype = wintypes.HANDLE
+        kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
+        kernel32.GetFileAttributesW.argtypes = [wintypes.LPCWSTR]
+        kernel32.GetFileAttributesW.restype = wintypes.DWORD
+        # GENERIC_READ | GENERIC_WRITE, shared with everyone, OPEN_EXISTING:
+        # the file is opened and closed again, nothing is read or written.
+        handle = kernel32.CreateFileW(os.fspath(path), 0xC0000000, 0x7, None, 3, 0x80, None)
+        if handle not in (None, wintypes.HANDLE(-1).value):
+            kernel32.CloseHandle(handle)
+            return "denied_passed", ""
+        error = ctypes.get_last_error()
+        attributes = kernel32.GetFileAttributesW(os.fspath(path))
+    except Exception:
+        return None, ""
+    if error in (32, 33):
+        return "busy", ""
+    if error == 5 and attributes != 0xFFFFFFFF and attributes & 0x1:
+        return "read_only", ""
+    return None, ""
+
+
+def explain(exc):
+    """What went wrong, in words a person can act on: never a bare error number.
+
+    The exception type, the Windows code and the traceback still go to the
+    setup log; the window shows only this explanation.
+    """
+    if exc is None:
+        return EXPLAIN_TEXT["nothing"]
+    if isinstance(exc, MemoryError):
+        return EXPLAIN_TEXT["memory"]
+    kind = type(exc)
+    if (kind.__name__ in ("BadZipFile", "BadZipfile", "LargeZipFile")
+            or kind.__module__ == "zlib" or isinstance(exc, EOFError)):
+        return EXPLAIN_TEXT["package"]
+    if kind.__name__ == "TimeoutExpired":
+        return EXPLAIN_TEXT["timeout"]
+    if isinstance(exc, UnicodeError) or kind.__name__ == "JSONDecodeError":
+        return EXPLAIN_TEXT["unreadable"]
+    if isinstance(exc, OSError):
+        return _explain_os_error(exc)
+    if isinstance(exc, _INTERNAL_ERRORS):
+        return EXPLAIN_TEXT["internal"]
+    return str(exc).strip() or EXPLAIN_TEXT["internal"]
+
+
+def _explain_os_error(exc):
+    import errno
+    winerror = getattr(exc, "winerror", None)
+    code = exc.errno
+    path = exc.filename
+    if isinstance(path, bytes):
+        path = os.fsdecode(path)
+    path = str(path) if path else ""
+    shown = f"“{path}”" if path else EXPLAIN_TEXT["a_file"]
+    if winerror is None and code is None:
+        # Setup's own sentence (for example from retry_file_access): already human.
+        return str(exc).strip() or EXPLAIN_TEXT["internal"]
+    if winerror in (32, 33):
+        owners = ""
+        if path:
+            try:
+                from setup_windows import file_lock_description
+                owners = file_lock_description(path)
+            except Exception:
+                owners = ""
+        tail = EXPLAIN_TEXT["busy_owners"].format(owners=owners) if owners else ""
+        return EXPLAIN_TEXT["busy"].format(path=shown, owners=tail)
+    if winerror in (39, 112) or code == errno.ENOSPC:
+        free = _free_bytes(path) if path else None
+        drive = os.path.splitdrive(os.path.abspath(path))[0] if path else ""
+        if free is not None and drive:
+            return EXPLAIN_TEXT["full"].format(drive=drive, free=human_size(free))
+        return EXPLAIN_TEXT["full_unknown"]
+    if winerror == 206 or code == errno.ENAMETOOLONG:
+        return EXPLAIN_TEXT["too_long"].format(length=len(path), path=shown)
+    if path and isinstance(exc, PermissionError) and winerror in (None, 5):
+        # Python reports a file another program holds open with the same
+        # "Permission denied" as a real permission problem: ask Windows which.
+        problem, owners = _access_problem(path)
+        if problem == "busy":
+            tail = EXPLAIN_TEXT["busy_owners"].format(owners=owners) if owners else ""
+            return EXPLAIN_TEXT["busy"].format(path=shown, owners=tail)
+        if problem:
+            return EXPLAIN_TEXT[problem].format(path=shown)
+    if winerror in _WINDOWS_ERROR_KEYS:
+        return EXPLAIN_TEXT[_WINDOWS_ERROR_KEYS[winerror]].format(path=shown)
+    for kind, key in ((PermissionError, "denied"), (FileNotFoundError, "missing"),
+                      (FileExistsError, "exists"), (NotADirectoryError, "not_folder"),
+                      (IsADirectoryError, "is_folder")):
+        if isinstance(exc, kind):
+            return EXPLAIN_TEXT[key].format(path=shown)
+    if winerror:
+        message = _windows_message(winerror)
+        if message:
+            return EXPLAIN_TEXT["windows_said_path" if path else "windows_said"].format(
+                message=message, path=shown)
+        return EXPLAIN_TEXT["windows_silent_path" if path else "windows_silent"].format(path=shown)
+    if code:
+        return EXPLAIN_TEXT["plain_error_path" if path else "plain_error"].format(
+            message=os.strerror(code), path=shown)
+    return str(exc).strip() or EXPLAIN_TEXT["internal"]
+
+
+def fatal_message(title, text, *, show=True):
+    """Last resort when the setup window itself cannot open: a plain Windows dialog."""
+    print(f"FATAL {title}: {text}", flush=True)
+    if not show or sys.platform != "win32":
+        return
+    try:
+        import ctypes
+        ctypes.windll.user32.MessageBoxW(None, result_detail(text), title, 0x10 | 0x10000)
+    except Exception:
+        pass

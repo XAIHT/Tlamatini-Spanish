@@ -12,11 +12,15 @@ import sys
 import json
 import ctypes
 from ctypes import wintypes
+import shutil
 import subprocess
 import threading
+import traceback
+import uuid
 from setup_wizard import WizardView
-from setup_recovery import Recovery, setup_lock
+from setup_recovery import Recovery, SetupCancelled, parse_folder, setup_lock
 from setup_windows import run_powershell
+from setup_logging import explain, fatal_message, human_size, outside_user_profiles
 from uninstall_processes import owned_processes
 import tkinter as tk
 from tkinter import filedialog, messagebox
@@ -25,6 +29,168 @@ import zipfile
 from build_runtime_assets import verify_package
 
 PRESERVED_AGENTS_MARKER = "agents/.tlamatini-preserved-agents.json"
+
+PRODUCT = "Tlamatini-Spanish"
+APP_EXE = "Tlamatini-Spanish.exe"
+SHORTCUT_NAME = "Tlamatini-Spanish.lnk"
+DEFAULT_FOLDER_NAME = "Tlamatini-Spanish"
+ARP_KEY = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\Tlamatini-Spanish"
+
+# ─── Exact destination, Abort and unattended runs ─────────────────────────────
+# What the person types (or picks with Browse) IS the installation folder:
+# nothing is appended and nothing is guessed. Every failure and every Abort is
+# undone by the recovery journal, and the result is told in plain words.
+INSTALLATION_MARKERS = (APP_EXE, "runtime-assets.json", "CreateShortcut.json", PRESERVED_AGENTS_MARKER,
+                        ".tlamatini-removal.json", "Temp/.setup-recovery/journal.json")
+SPACE_MARGIN = 256 * 1024 * 1024   # room for the first start: database, caches, logs
+MAX_PATH_SHORT = 259               # Windows' classic MAX_PATH, without its terminator
+BACKUP_PREFIX = len("\\Temp\\.setup-recovery\\files\\")  # updates keep a recovery copy here
+# Exit codes of an --unattended run (also written to the setup log).
+EXIT_INSTALLED = 0        # installed
+EXIT_NOT_STARTED = 1      # refused or could not start; nothing was changed
+EXIT_ABORTED = 2          # stopped by the person; every change undone
+EXIT_FAILED = 3           # could not finish; every change undone
+EXIT_NEEDS_ATTENTION = 4  # could not finish, and the undo needs a person
+
+
+class SetupNotStarted(Exception):
+    """Setup refused to begin and changed nothing; the message is written for people."""
+
+
+def parse_arguments(argv):
+    """--install-dir <exact folder> and --unattended (/DIR=<folder> and /SILENT also work)."""
+    options = {"install_dir": None, "unattended": False}
+    args = list(argv[1:])
+    index = 0
+    while index < len(args):
+        arg = args[index]
+        key = arg.casefold()
+        if key in ("--install-dir", "/dir") and index + 1 < len(args):
+            options["install_dir"] = args[index + 1]
+            index += 2
+            continue
+        if key.startswith(("--install-dir=", "/dir=")):
+            options["install_dir"] = arg.split("=", 1)[1]
+        elif key in ("--unattended", "/silent", "/verysilent"):
+            options["unattended"] = True
+        index += 1
+    return options
+
+
+def long_paths_enabled() -> bool:
+    """Windows' LongPathsEnabled switch (set by Group Policy or the registry)."""
+    try:
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r"SYSTEM\CurrentControlSet\Control\FileSystem") as key:
+            return int(winreg.QueryValueEx(key, "LongPathsEnabled")[0]) == 1
+    except (OSError, ValueError):
+        return False
+
+
+def same_or_inside(path, base) -> bool:
+    """True when path is base itself or anything inside it (case-insensitive)."""
+    if not path or not base:
+        return False
+    path = os.path.normcase(os.path.normpath(os.path.abspath(path)))
+    base = os.path.normcase(os.path.normpath(os.path.abspath(base)))
+    return path == base or path.startswith(base.rstrip("\\/") + os.sep)
+
+
+INSTALL_TEXT = {
+    "window_title": "Instalador de Tlamatini-Spanish",
+    "window_title_version": "Instalador de Tlamatini-Spanish v{version}",
+    "loading": "Cargando el instalador…",
+    "preview_ok": "Se instala exactamente en:  {folder}\nNecesita {needed} en la unidad {drive}; tiene {free} libres.",
+    "preview_update": ("Actualiza la Tlamatini-Spanish que ya está en:  {folder}\n"
+                       "Se conservan tu configuración, claves, base de datos, agentes y documentos."),
+    "preview_recover": ("Una ejecución anterior del asistente en “{folder}” se interrumpió. El asistente primero la "
+                        "deshará y luego instalará exactamente ahí."),
+    "browse_title": "Elige la carpeta exacta para Tlamatini-Spanish",
+    "invalid_title": "Elige otra carpeta",
+    "no_drive": "La unidad {drive} no está disponible en esta computadora.",
+    "no_share": "No se puede llegar a la carpeta de red {drive}.",
+    "inside_profiles": ("Tlamatini-Spanish se instala fuera de las carpetas de usuario de Windows (C:\\Users\\…), "
+                        "porque Windows las protege con reglas adicionales que rompen sus herramientas. Elige una "
+                        "carpeta como {example}."),
+    "inside_windows": "“{folder}” está dentro de la carpeta propia de Windows. Elige una carpeta como {example}.",
+    "setup_folder": ("“{folder}” es la carpeta de la versión desde la que se ejecuta este instalador, o una carpeta "
+                     "dentro de ella. Instala Tlamatini-Spanish en una carpeta propia, como {example}."),
+    "contains_setup": ("“{folder}” contiene la carpeta de la versión desde la que se ejecuta este instalador. Elige "
+                       "una carpeta aparte, como {example}."),
+    "too_long": ("La ruta de esta carpeta es demasiado larga. El archivo más profundo de Tlamatini-Spanish "
+                 "necesitaría {needed} caracteres ahí, y Windows permite {limit}. Usa una ruta de carpeta de {room} "
+                 "caracteres como máximo, por ejemplo {example}."),
+    "is_file": "“{folder}” es un archivo, no una carpeta. Elige una carpeta.",
+    "redirected": "“{folder}” es un vínculo a otro lugar. Elige una carpeta real, como {example}.",
+    "source_checkout": ("“{folder}” contiene el código fuente de Tlamatini-Spanish. Instala en una carpeta aparte, "
+                        "como {example}."),
+    "foreign": ("“{folder}” ya contiene otros archivos ({sample}). El asistente solo instala en una carpeta vacía o "
+                "sobre una Tlamatini-Spanish existente, para nunca mezclarse con tus archivos ni borrarlos. Elige una "
+                "carpeta vacía, como {suggestion}."),
+    "not_writable": ("Windows no deja que esta cuenta cree archivos en “{folder}”. {reason} Elige una carpeta en la "
+                     "que puedas escribir, como {example}."),
+    "no_space": ("No hay suficiente espacio libre en la unidad {drive}. Tlamatini-Spanish necesita {needed} ahí y la "
+                 "unidad tiene {free} libres. Libera al menos {missing} (por ejemplo, vaciando la Papelera de "
+                 "reciclaje) o elige otra unidad."),
+    "update_title": "¿Actualizar Tlamatini-Spanish?",
+    "update_question": ("Tlamatini-Spanish ya está instalada en:\n{folder}\n\n¿Actualizarla ahí mismo? Se conservan "
+                        "tu configuración, claves, base de datos, agentes y documentos. Si algo sale mal, el asistente "
+                        "deja la instalación actual exactamente como está."),
+    "recover_title": "¿Terminar la instalación interrumpida?",
+    "recover_question": ("Una ejecución anterior del asistente en:\n{folder}\nse interrumpió antes de terminar. El "
+                         "asistente primero deshará lo que quedó a medias y luego instalará Tlamatini-Spanish "
+                         "exactamente ahí.\n\n¿Continuar?"),
+    "abort_title": "¿Abortar la instalación?",
+    "abort_question": ("El asistente se detendrá y deshará todo lo que ha hecho hasta ahora: los archivos que copió, "
+                       "los accesos directos y los registros de Windows. Esta computadora quedará exactamente como "
+                       "estaba antes de que hicieras clic en Instalar.\n\n¿Abortar la instalación?"),
+    "abort_too_late": "El asistente está terminando y ya no se puede detener. Estará listo en un momento.",
+    "aborted_by_person": "Elegiste Abortar. El asistente se está deteniendo con seguridad y deshaciendo cada cambio.",
+    "checking": "Revisando el paquete de la versión…",
+    "undoing": "Deshaciendo la instalación…",
+    "restoring": "Restaurando la instalación anterior…",
+    "space_ran_out": ("La unidad {drive} se quedó sin espacio durante la instalación: quedan {free} y faltan "
+                      "{remaining} por copiar. Puede que otro programa esté llenando la unidad."),
+    "result_installed": ("Tlamatini-Spanish quedó instalada en:\n{folder}\n\nLos accesos directos del escritorio "
+                         "están listos.\nLos archivos de flow .flw y .fpmt ya están asociados con Tlamatini-Spanish."),
+    "result_aborted_nothing": "Detuviste la instalación antes de que cambiara algo en esta computadora.",
+    "result_aborted_removed": ("Detuviste la instalación.\n\nEl asistente deshizo todo lo que había hecho: los "
+                               "archivos copiados, los accesos directos y los registros de Windows ya no están, y "
+                               "“{folder}” se borró porque no existía antes. Esta computadora quedó como estaba antes "
+                               "de que hicieras clic en Instalar."),
+    "result_aborted_restored": ("Detuviste la instalación.\n\nEl asistente dejó “{folder}” exactamente como estaba, "
+                                "junto con los accesos directos y los registros de Windows. No se tocó nada más."),
+    "result_aborted_partial": ("Detuviste la instalación.\n\nEl asistente deshizo todo lo que había hecho, pero no "
+                               "pudo borrar “{folder}” porque todavía contiene: {items}. El asistente no creó esto, o "
+                               "Windows no lo liberó. Bórralo tú si no lo necesitas."),
+    "result_not_started": "La instalación no empezó.\n\nPor qué: {cause}\n\nEl asistente no instaló nada.",
+    "result_failed_removed": ("La instalación no se pudo terminar.\n\nPor qué: {cause}\n\nLo que hizo el asistente: "
+                              "deshizo cada cambio. Los archivos copiados, los accesos directos y los registros de "
+                              "Windows ya no están, y “{folder}” se borró porque no existía antes. Corrige la causa y "
+                              "luego elige Reintentar."),
+    "result_failed_restored": ("La instalación no se pudo terminar.\n\nPor qué: {cause}\n\nLo que hizo el asistente: "
+                               "dejó “{folder}”, los accesos directos y los registros de Windows exactamente como "
+                               "estaban. Corrige la causa y luego elige Reintentar."),
+    "result_failed_partial": ("La instalación no se pudo terminar.\n\nPor qué: {cause}\n\nLo que hizo el asistente: "
+                              "deshizo cada cambio, pero no pudo borrar “{folder}” porque todavía contiene: {items}. "
+                              "El asistente no creó esto, o Windows no lo liberó. Corrige la causa y luego elige "
+                              "Reintentar."),
+    "result_undo_incomplete": ("La instalación no se pudo terminar y el asistente no pudo deshacerlo todo.\n\n"
+                               "Por qué se detuvo: {cause}\n\nLo que todavía necesita atención: {undo}\n\nEl "
+                               "asistente conservó su copia de recuperación dentro de “{folder}”. Cierra cualquier "
+                               "programa que use esos archivos y vuelve a ejecutar el instalador: primero completará "
+                               "la reversión antes de hacer cualquier otra cosa."),
+    "missing_package": ("No se encontró pkg.zip junto al instalador, así que el asistente no cambió nada.\n\n"
+                        "Mantén junta la carpeta completa de la versión y vuelve a intentarlo."),
+    "verify_failed": ("No se pudo verificar el paquete de la versión, así que el asistente no cambió nada.\n\n"
+                      "Por qué: {cause}\n\nVuelve a extraer la versión completa, deja pkg.zip junto a Installer.exe "
+                      "y vuelve a intentarlo."),
+    "running": ("Tlamatini-Spanish, o uno de sus agentes, todavía se está ejecutando desde “{folder}”. Ciérrala y "
+                "vuelve a intentarlo. El asistente no cambió nada."),
+    "fatal_title": "Instalador de Tlamatini-Spanish",
+    "fatal_window": ("No se pudo abrir la ventana del instalador.\n\nPor qué: {cause}\n\nVuelve a ejecutar el "
+                     "instalador. Si sigue fallando, reinicia Windows e inténtalo una vez más."),
+}
 
 
 # ─── Version resolution ───────────────────────────────────────────────────────
@@ -193,21 +359,28 @@ class FancyInstaller:
         ("Actualizando el escritorio de Windows…",        0.05),
     ]
 
-    def __init__(self, root: tk.Tk):
+    def __init__(self, root: tk.Tk, *, install_dir: str | None = None, unattended: bool = False):
         self.root = root
         self.version = resolve_version()
-        title = f"Instalador de Tlamatini-Spanish v{self.version}" if self.version else "Instalador de Tlamatini-Spanish"
-        self.root.title(title)
+        self.root.title(INSTALL_TEXT["window_title_version"].format(version=self.version)
+                        if self.version else INSTALL_TEXT["window_title"])
+        self.unattended = unattended
+        self.exit_code = EXIT_NOT_STARTED
         self.zip_path = self._find_zip()
-
-        self.install_path = tk.StringVar()
+        self._package = self._read_package(self.zip_path)
+        # The box holds the EXACT folder Tlamatini goes into; nothing is ever appended to it.
+        self.install_path = tk.StringVar(value=install_dir if install_dir else self._default_folder())
         self._progress_value = 0.0
         self._installing = False
+        self._abort = threading.Event()
+        self._abort_lock = threading.Lock()
+        self._abort_locked = False
 
         self._build_ui()
         if not self.zip_path:
-            self._show_error("No se encontró pkg.zip junto al instalador.\n\n"
-                             "Mantén junta toda la carpeta del release y vuelve a intentarlo.")
+            self._show_error(INSTALL_TEXT["missing_package"])
+        elif unattended:
+            self.root.after(400, self._start_install)
 
     # ─── Resource helper ──────────────────────────────────────────────
     @staticmethod
@@ -227,6 +400,7 @@ class FancyInstaller:
             self.root, removal=False, version=self.version,
             path=self.install_path, steps=self.STEPS,
             start=self._start_install, browse=self._browse,
+            abort=self._request_abort, describe=self._describe_folder,
         )
         # Keep the worker and existing integrations on their public UI handles.
         self.path_entry = self.ui.path_entry
@@ -243,61 +417,41 @@ class FancyInstaller:
 
     # ─── Path helpers ─────────────────────────────────────────────────
     def _on_path_change(self, *_):
-        raw = self.install_path.get().strip()
-        if raw:
-            full = os.path.join(raw, "Tlamatini-Spanish")
-            self.target_label.config(text=f"➜  {full}")
-        else:
-            self.target_label.config(text="")
+        """Refresh the exact-destination preview (kept for older callers)."""
+        self.ui._path_changed()
 
     def _browse(self):
-        path = filedialog.askdirectory(title="Elige un directorio padre para Tlamatini-Spanish")
+        """Pick the EXACT folder: whatever is chosen here is where Tlamatini goes."""
+        current = self.install_path.get().strip().strip("\"'")
+        start = current if os.path.isdir(current) else os.path.dirname(current) if current else ""
+        options = {"title": INSTALL_TEXT["browse_title"], "mustexist": False, "parent": self.root}
+        if start and os.path.isabs(start) and os.path.isdir(start):
+            options["initialdir"] = start
+        path = filedialog.askdirectory(**options)
         if path:
-            self.install_path.set(path)
+            self.install_path.set(os.path.normpath(path))
 
     # ─── Validation ───────────────────────────────────────────────────
     def _validate_path(self) -> str | None:
-        """Return the full install dir or None on failure."""
-        raw = self.install_path.get().strip()
-        if not raw:
-            messagebox.showwarning("No seleccionaste un path",
-                                   "Selecciona un directorio de instalación.")
+        """Return the EXACT folder typed (never another one), or None after saying why not."""
+        folder, problem, info = self._inspect_folder(self.install_path.get(), probe=True)
+        if problem:
+            self._refuse(problem)
             return None
-
-        # Parent must exist
-        if not os.path.isdir(raw):
-            messagebox.showerror(
-                "Path inválido",
-                f"El directorio no existe:\n{raw}\n\n"
-                "Selecciona un directorio que exista.",
-            )
-            return None
-
-        target = os.path.join(raw, "Tlamatini-Spanish")
-
-        target = os.path.abspath(target)
-        if (os.path.normcase(os.path.realpath(target)) != os.path.normcase(target)
-                or os.path.exists(os.path.join(target, ".git"))
-                or os.path.isfile(os.path.join(target, "Tlamatini", "manage.py"))
-                or os.path.isfile(target)):
-            messagebox.showerror("Carpeta de instalación inválida",
-                                 "Elige una carpeta de aplicación aparte. El instalador no puede sobrescribir una copia del código fuente, un archivo ni un directorio redirigido.")
-            return None
-
-        # Warn if target is not empty
-        if os.path.isdir(target) and os.listdir(target):
-            ans = messagebox.askyesno(
-                "El directorio no está vacío",
-                f"El directorio de destino ya contiene archivos:\n{target}\n\n"
-                "¿Quieres elegir otro directorio?\n\n"
-                "Haz clic en Sí para elegir otro directorio.\n"
-                "Haz clic en No para continuar y sobrescribir.",
-            )
-            if ans:          # user chose "Yes" → pick another
-                self._browse()
-                return None  # abort this attempt (user can click Install again)
-
-        return target
+        if self.install_path.get().strip() != folder:
+            self.install_path.set(folder)  # the same folder, written the standard way
+        if not getattr(self, "unattended", False):
+            if info["pending"]:
+                question = INSTALL_TEXT["recover_question"].format(folder=folder)
+                if not messagebox.askyesno(INSTALL_TEXT["recover_title"], question, icon="question",
+                                           parent=self.root):
+                    return None
+            elif info["update"]:
+                question = INSTALL_TEXT["update_question"].format(folder=folder)
+                if not messagebox.askyesno(INSTALL_TEXT["update_title"], question, icon="question",
+                                           parent=self.root):
+                    return None
+        return folder
 
     # ─── Enter/Return key ─────────────────────────────────────────────
     def _on_enter_key(self, event=None):
@@ -310,14 +464,17 @@ class FancyInstaller:
 
         self.zip_path = self._find_zip()
         if not self.zip_path:
-            self._show_error("No se encontró pkg.zip junto al instalador.\n\n"
-                             "Mantén junta toda la carpeta del release y vuelve a intentarlo.")
+            self._show_error(INSTALL_TEXT["missing_package"])
             return
+        if self._package is None:
+            self._package = self._read_package(self.zip_path)
 
         target = self._validate_path()
         if target is None:
             return
 
+        self._abort.clear()
+        self._abort_locked = False
         self._installing = True
         self.ui.begin(target)
 
@@ -336,6 +493,8 @@ class FancyInstaller:
         self.root.after(0, self.ui.mark_step, idx, success)
 
     def _activate_step(self, idx: int):
+        # Every installation step starts here: the natural place to honour Abort.
+        self._check_abort()
         self.root.after(0, self.ui.activate_step, idx)
 
     # ─── Main install pipeline (runs in background thread) ────────────
@@ -397,58 +556,25 @@ class FancyInstaller:
         return os.path.exists(os.path.join(target, top))
 
     def _run_install(self, target: str):
-        recovery = None
+        """Install into exactly ``target``. A failure or Abort undoes every change made."""
         self.setup_warnings = []
+        self.setup_notice = ""
         try:
             with setup_lock():
-                self._set_progress(0, "Revisando la integridad del release y la recuperación…")
-                try:
-                    document = verify_package(self.zip_path)
-                except Exception as exc:
-                    raise RuntimeError(
-                        "No se pudo verificar el paquete del release. No se cambió ningún archivo de instalación.\n\n"
-                        "Vuelve a extraer el release completo, dejando pkg.zip junto a Installer.exe, y vuelve a intentarlo. "
-                        "Si Windows negó el acceso, cierra las aplicaciones que tengan abierto el paquete y revisa sus permisos.\n\n"
-                        f"Detalles: {exc}"
-                    ) from exc
-                if owned_processes(target):
-                    raise RuntimeError("Cierra Tlamatini-Spanish y los agents que sigan activos antes de instalar en esta carpeta, y vuelve a intentarlo.")
-                recovery = Recovery(target, lambda message: self._set_progress(0, message))
-                recovery.recover_previous()
-                self._existing_preserved = {name for name in self._preserved_names()
-                                            if os.path.exists(os.path.join(target, name))}
-                names = [name for name in document["files"] if not self._is_preserved_member(
-                    name, target, self._existing_preserved)]
-                names += ["runtime-assets.json", "CreateShortcut.json", "Uninstaller.exe", "Tlamatini-Spanish.lnk", "CreateShortcut_Temp.vbs"]
-                # Reinstall clears the uninstall-only marker. Include it in
-                # recovery so a later failure restores the preserved catalog.
-                names.append(PRESERVED_AGENTS_MARKER)
-                # The existing environment patcher can edit older retained code too.
-                for parent, _dirs, files in os.walk(os.path.join(target, "Tlamatini")):
-                    names += [os.path.relpath(os.path.join(parent, name), target).replace("\\", "/")
-                              for name in files if name.endswith(".py")]
-                required = sum(record["bytes"] for record in document["files"].values())
-                with zipfile.ZipFile(self.zip_path, 'r') as package:
-                    directories = [entry.filename.rstrip('/') for entry in package.infolist()
-                                   if entry.is_dir()]
-                recovery.prepare(names, required_space=required, created_directories=directories)
-                try:
-                    self._run_install_steps(target)
-                except Exception as exc:
-                    # Preserve the original cause before a potentially lengthy
-                    # rollback; the visible wizard continues to report recovery.
-                    import traceback
-                    traceback.print_exc()
-                    self._set_progress(0, "Restaurando la instalación anterior…")
-                    try:
-                        recovery.rollback()
-                    except Exception as rollback_error:
-                        raise RuntimeError(f"{exc}\n\n{rollback_error}") from exc
-                    raise RuntimeError(f"{exc}\n\nSe restauraron los archivos anteriores y los registros de Windows. Puedes volver a intentarlo.") from exc
-                self.setup_notice = "\n".join(filter(None, [recovery.commit(), *self.setup_warnings]))
-            self.root.after(0, self._show_success, target)
+                code, detail = self._install_transaction(target)
+        except SetupCancelled:
+            code, detail = EXIT_ABORTED, INSTALL_TEXT["result_aborted_nothing"]
+        except SetupNotStarted as exc:
+            code, detail = EXIT_NOT_STARTED, str(exc)
         except Exception as exc:
-            self.root.after(0, self._show_error, str(exc))
+            traceback.print_exc()
+            code, detail = EXIT_NOT_STARTED, INSTALL_TEXT["result_not_started"].format(cause=explain(exc))
+        self.exit_code = code
+        print(f"[INSTALL] Result {code}: {detail}", flush=True)
+        if code == EXIT_INSTALLED:
+            self.root.after(0, self._show_success, target)
+        else:
+            self.root.after(0, self._show_error, detail, code == EXIT_ABORTED)
 
     def _run_install_steps(self, target: str):
         self._set_progress(0.0, "Verificando la integridad del release antes de instalar…")
@@ -495,7 +621,15 @@ class FancyInstaller:
         with zipfile.ZipFile(self.zip_path, "r") as zf:
             members = zf.namelist()
             total = len(members)
+            sizes = {entry.filename: entry.file_size for entry in zf.infolist()}
+            remaining = sum(sizes.values())
             for i, member in enumerate(members, 1):
+                # Abort is honoured between files, and the disk is re-checked as we
+                # go, so a filling drive is reported (and undone) before a write fails.
+                self._check_abort()
+                if i % 250 == 1:
+                    self._check_space(target, remaining)
+                remaining -= sizes.get(member, 0)
                 if self._is_preserved_member(member, target, preserved):
                     top = member.replace("\\", "/").split("/")[0]
                     if top not in kept:
@@ -821,21 +955,315 @@ class FancyInstaller:
     # ─── Completion dialogs ───────────────────────────────────────────
     def _show_success(self, target: str):
         self._installing = False
-        self.ui.finish(success=True, target=target, detail=(
-            "Tlamatini-Spanish quedó instalada.\n\nLos accesos directos del escritorio están listos.\n"
-            "Los archivos de flow .flw y .fpmt ya están asociados con Tlamatini-Spanish."
-            + ("\n\n" + self.setup_notice if getattr(self, "setup_notice", "") else "")
-        ))
+        self.exit_code = EXIT_INSTALLED
+        notice = getattr(self, "setup_notice", "")
+        detail = INSTALL_TEXT["result_installed"].format(folder=target) + ("\n\n" + notice if notice else "")
+        self.ui.finish(success=True, target=target, detail=detail)
+        self._close_soon()
 
-    def _show_error(self, detail: str):
+    def _show_error(self, detail: str, aborted: bool = False):
         self._installing = False
-        self.ui.finish(success=False, detail=detail)
+        self.ui.finish(success=False, detail=detail, aborted=aborted)
+        self._close_soon()
+
+    # ─── Exact destination: checks, live preview and refusals ────────────────
+    @staticmethod
+    def _read_package(zip_path):
+        """Size, deepest path and file count of pkg.zip (its directory only; nothing is extracted)."""
+        if not zip_path:
+            return None
+        try:
+            with zipfile.ZipFile(zip_path, "r") as package:
+                entries = package.infolist()
+        except (OSError, zipfile.BadZipFile) as exc:
+            print(f"[INSTALL] pkg.zip could not be read: {exc!r}", flush=True)
+            return None
+        files = [entry for entry in entries if not entry.is_dir()]
+        return {
+            "bytes": sum(entry.file_size for entry in files),
+            "longest": max((len(entry.filename.rstrip("/")) for entry in entries), default=0),
+            "files": len(files),
+        }
+
+    @staticmethod
+    def _default_folder() -> str:
+        """The folder Windows lists for an existing installation, else <system drive>\\<product>."""
+        try:
+            import winreg
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, ARP_KEY) as key:
+                previous = str(winreg.QueryValueEx(key, "InstallLocation")[0] or "")
+            if previous and os.path.isfile(os.path.join(previous, APP_EXE)):
+                return os.path.normpath(previous)
+        except OSError:
+            pass
+        return (os.environ.get("SystemDrive") or "C:").rstrip("\\/") + "\\" + DEFAULT_FOLDER_NAME
+
+    @staticmethod
+    def _setup_dir() -> str:
+        if getattr(sys, "frozen", False):
+            return os.path.dirname(os.path.abspath(sys.executable))
+        return os.path.dirname(os.path.abspath(__file__))
+
+    @staticmethod
+    def _is_tlamatini_folder(folder) -> bool:
+        return any(os.path.exists(os.path.join(folder, *marker.split("/"))) for marker in INSTALLATION_MARKERS)
+
+    @staticmethod
+    def _write_test(folder) -> str:
+        """Create and delete a tiny folder and file; return why it failed ("" when writable)."""
+        probe = os.path.join(folder, f".tlamatini-write-test-{uuid.uuid4().hex[:12]}")
+        try:
+            os.mkdir(probe)
+            try:
+                with open(os.path.join(probe, "probe.txt"), "w", encoding="utf-8") as stream:
+                    stream.write("Tlamatini setup write test\n")
+            finally:
+                try:
+                    os.remove(os.path.join(probe, "probe.txt"))
+                except OSError:
+                    pass
+                os.rmdir(probe)
+        except OSError as exc:
+            return explain(exc)
+        return ""
+
+    def _inspect_folder(self, raw: str, *, probe: bool):
+        """Check the EXACT folder typed. Returns (folder, problem, info).
+
+        Nothing is guessed or appended. With probe=True a tiny write test runs
+        and removes itself; nothing else is ever created here.
+        """
+        folder, problem = parse_folder(raw, product=PRODUCT, name=DEFAULT_FOLDER_NAME)
+        if problem:
+            return None, problem, None
+        drive = os.path.splitdrive(folder)[0]
+        example = (os.environ.get("SystemDrive") or "C:").rstrip("\\/") + "\\" + DEFAULT_FOLDER_NAME
+        if not os.path.isdir(drive + "\\"):
+            key = "no_share" if drive.startswith("\\\\") else "no_drive"
+            return None, INSTALL_TEXT[key].format(drive=drive), None
+        if not outside_user_profiles(folder):
+            return None, INSTALL_TEXT["inside_profiles"].format(example=example), None
+        windows = os.environ.get("SystemRoot") or os.environ.get("WINDIR") or ""
+        if windows and same_or_inside(folder, windows):
+            return None, INSTALL_TEXT["inside_windows"].format(folder=folder, example=example), None
+        setup_dir = self._setup_dir()
+        if same_or_inside(folder, setup_dir):
+            return None, INSTALL_TEXT["setup_folder"].format(folder=folder, example=example), None
+        if same_or_inside(setup_dir, folder):
+            return None, INSTALL_TEXT["contains_setup"].format(folder=folder, example=example), None
+        update = pending = False
+        if os.path.lexists(folder):
+            if not os.path.isdir(folder):
+                return None, INSTALL_TEXT["is_file"].format(folder=folder), None
+            if os.path.normcase(os.path.realpath(folder)) != os.path.normcase(folder):
+                return None, INSTALL_TEXT["redirected"].format(folder=folder, example=example), None
+            if (os.path.exists(os.path.join(folder, ".git"))
+                    or os.path.isfile(os.path.join(folder, "Tlamatini", "manage.py"))):
+                return None, INSTALL_TEXT["source_checkout"].format(folder=folder, example=example), None
+            try:
+                entries = os.listdir(folder)
+            except OSError as exc:
+                return None, explain(exc), None
+            if entries:
+                if not self._is_tlamatini_folder(folder):
+                    shown = sorted(entries, key=str.casefold)
+                    sample = ", ".join(shown[:3]) + (", …" if len(shown) > 3 else "")
+                    return None, INSTALL_TEXT["foreign"].format(
+                        folder=folder, sample=sample,
+                        suggestion=os.path.join(folder, DEFAULT_FOLDER_NAME)), None
+                pending = Recovery.pending(folder)
+                update = not pending
+        package = self._package or {}
+        longest = int(package.get("longest", 0))
+        if longest and not long_paths_enabled():
+            extra = BACKUP_PREFIX if (update or pending) else 1
+            needed_length = len(folder) + extra + longest
+            if needed_length > MAX_PATH_SHORT:
+                return None, INSTALL_TEXT["too_long"].format(
+                    needed=needed_length, limit=MAX_PATH_SHORT + 1,
+                    room=max(MAX_PATH_SHORT - extra - longest, 3), example=example), None
+        anchor = folder
+        while not os.path.exists(anchor):
+            parent = os.path.dirname(anchor)
+            if parent == anchor:
+                break
+            anchor = parent
+        try:
+            free = shutil.disk_usage(anchor).free
+        except OSError as exc:
+            return None, explain(exc), None
+        needed = int(package.get("bytes", 0)) + SPACE_MARGIN
+        if free < needed:
+            return None, INSTALL_TEXT["no_space"].format(
+                drive=drive, needed=human_size(needed), free=human_size(free),
+                missing=human_size(needed - free)), None
+        if probe:
+            reason = self._write_test(folder if os.path.isdir(folder) else anchor)
+            if reason:
+                return None, INSTALL_TEXT["not_writable"].format(folder=folder, reason=reason, example=example), None
+        return folder, None, {"update": update, "pending": pending, "needed": needed, "free": free, "drive": drive}
+
+    def _describe_folder(self, raw: str):
+        """Live preview under the box: exactly where it goes, or why it cannot."""
+        folder, problem, info = self._inspect_folder(raw, probe=False)
+        if problem:
+            return problem, False
+        if info["pending"]:
+            return INSTALL_TEXT["preview_recover"].format(folder=folder), True
+        if info["update"]:
+            return INSTALL_TEXT["preview_update"].format(folder=folder), True
+        return INSTALL_TEXT["preview_ok"].format(folder=folder, needed=human_size(info["needed"]),
+                                                 drive=info["drive"], free=human_size(info["free"])), True
+
+    def _refuse(self, problem: str):
+        print(f"[INSTALL] Folder refused: {problem}", flush=True)
+        if getattr(self, "unattended", False):
+            self.exit_code = EXIT_NOT_STARTED
+            self._show_error(problem)
+        else:
+            messagebox.showerror(INSTALL_TEXT["invalid_title"], problem, parent=self.root)
+
+    def _close_soon(self):
+        """Unattended runs close by themselves so the exit code reaches the caller."""
+        if getattr(self, "unattended", False):
+            self.root.after(2500, self.root.destroy)
+
+    # ─── Abort: stop at any moment, undo everything ──────────────────────────
+    def _request_abort(self):
+        """Abort button, Escape, or the window's close button while installing."""
+        abort = getattr(self, "_abort", None)
+        if not self._installing or abort is None or abort.is_set():
+            return
+        if getattr(self, "_abort_locked", False):
+            self.ui.note(INSTALL_TEXT["abort_too_late"])
+            return
+        if not messagebox.askyesno(INSTALL_TEXT["abort_title"], INSTALL_TEXT["abort_question"],
+                                   icon="warning", default="no", parent=self.root):
+            return
+        with self._abort_guard():
+            if self._abort_locked or not self._installing:
+                self.ui.note(INSTALL_TEXT["abort_too_late"])
+                return
+            abort.set()
+        print("[INSTALL] Abort requested by the person running setup.", flush=True)
+        self.ui.aborting()
+
+    def _check_abort(self):
+        abort = getattr(self, "_abort", None)
+        if abort is not None and abort.is_set():
+            raise SetupCancelled()
+
+    def _abort_guard(self):
+        lock = getattr(self, "_abort_lock", None)
+        if lock is None:
+            lock = self._abort_lock = threading.Lock()
+        return lock
+
+    def _ui_later(self, method: str, *args, **kwargs):
+        ui = getattr(self, "ui", None)
+        if ui is not None:
+            self.root.after(0, lambda: getattr(ui, method)(*args, **kwargs))
+
+    # ─── The transaction ─────────────────────────────────────────────────────
+    def _install_transaction(self, target: str):
+        """Everything done under the setup lock. Returns (exit code, detail)."""
+        self._set_progress(0, INSTALL_TEXT["checking"])
+        self._check_abort()
+        try:
+            document = verify_package(self.zip_path)
+        except Exception as exc:
+            traceback.print_exc()
+            raise SetupNotStarted(INSTALL_TEXT["verify_failed"].format(cause=explain(exc))) from exc
+        self._check_abort()
+        if owned_processes(target):
+            raise SetupNotStarted(INSTALL_TEXT["running"].format(folder=target))
+        recovery = Recovery(target, lambda message: self._set_progress(0, message))
+        recovery.recover_previous()
+        target_existed = os.path.isdir(target)
+        self._existing_preserved = {name for name in self._preserved_names()
+                                    if os.path.exists(os.path.join(target, name))}
+        names = [name for name in document["files"] if not self._is_preserved_member(
+            name, target, self._existing_preserved)]
+        names += ["runtime-assets.json", "CreateShortcut.json", "Uninstaller.exe", SHORTCUT_NAME,
+                  "CreateShortcut_Temp.vbs"]
+        # Reinstall clears the uninstall-only marker. Include it in recovery so a
+        # later failure restores the preserved catalog.
+        names.append(PRESERVED_AGENTS_MARKER)
+        # The existing environment patcher can edit older retained code too.
+        for parent, _dirs, files in os.walk(os.path.join(target, "Tlamatini")):
+            names += [os.path.relpath(os.path.join(parent, name), target).replace("\\", "/")
+                      for name in files if name.endswith(".py")]
+        required = sum(record["bytes"] for record in document["files"].values())
+        with zipfile.ZipFile(self.zip_path, "r") as package:
+            directories = [entry.filename.rstrip("/") for entry in package.infolist() if entry.is_dir()]
+        self._check_abort()
+        abort = getattr(self, "_abort", None)
+        recovery.prepare(names, required_space=required, created_directories=directories,
+                         cancelled=abort.is_set if abort is not None else None)
+        try:
+            self._run_install_steps(target)
+            with self._abort_guard():
+                self._check_abort()
+                self._abort_locked = True
+        except Exception as exc:
+            return self._undo(recovery, exc, target, target_existed)
+        self._ui_later("lock_abort")
+        self.setup_notice = "\n".join(filter(None, [recovery.commit(), *self.setup_warnings]))
+        return EXIT_INSTALLED, ""
+
+    def _undo(self, recovery, exc, target, target_existed):
+        """Put everything back after a failure or Abort. Returns (exit code, detail)."""
+        aborted = isinstance(exc, SetupCancelled)
+        if not aborted:
+            traceback.print_exc()
+        cause = INSTALL_TEXT["aborted_by_person"] if aborted else explain(exc)
+        print(f"[INSTALL] {'Abort' if aborted else 'Failure'}: undoing every change in {target}. {cause}",
+              flush=True)
+        self._ui_later("begin_recovery", cause, aborted=aborted)
+        self._set_progress(0, INSTALL_TEXT["undoing"] if aborted else INSTALL_TEXT["restoring"])
+        try:
+            recovery.rollback()
+        except Exception as undo_error:
+            traceback.print_exc()
+            return EXIT_NEEDS_ATTENTION, INSTALL_TEXT["result_undo_incomplete"].format(
+                cause=cause, undo=explain(undo_error), folder=target)
+        code = EXIT_ABORTED if aborted else EXIT_FAILED
+        prefix = "result_aborted_" if aborted else "result_failed_"
+        if target_existed:
+            return code, INSTALL_TEXT[prefix + "restored"].format(folder=target, cause=cause)
+        if os.path.lexists(target):
+            items = ", ".join(self._leftovers(target)) or "…"
+            return code, INSTALL_TEXT[prefix + "partial"].format(folder=target, cause=cause, items=items)
+        return code, INSTALL_TEXT[prefix + "removed"].format(folder=target, cause=cause)
+
+    @staticmethod
+    def _leftovers(target, limit=8):
+        found = []
+        for parent, dirs, files in os.walk(target):
+            for name in files + dirs:
+                found.append(os.path.relpath(os.path.join(parent, name), target))
+                if len(found) >= limit:
+                    return found + ["…"]
+        return found
+
+    def _check_space(self, target: str, remaining: int):
+        """Stop cleanly (and undo) before Windows reports a full disk halfway through a file."""
+        try:
+            free = shutil.disk_usage(target).free
+        except OSError:
+            return
+        if free < remaining + 16 * 1024 * 1024:
+            raise RuntimeError(INSTALL_TEXT["space_ran_out"].format(
+                drive=os.path.splitdrive(target)[0] or target, free=human_size(free),
+                remaining=human_size(remaining)))
 
 
 # ─── Entry point ──────────────────────────────────────────────────────────────
 if __name__ == "__main__":
     from setup_logging import configure
     configure("installation")
+    OPTIONS = parse_arguments(sys.argv)
+    print(f"[INSTALL] Options: {OPTIONS}", flush=True)
     # ── Layer 1: reset DLL search path BEFORE anything else ──────────
     # This prevents child processes from discovering vcruntime140*.dll
     # inside PyInstaller's _internal/ directory.
@@ -846,14 +1274,20 @@ if __name__ == "__main__":
     try:
         if os.environ.get("_PYI_SPLASH_IPC"):
             import pyi_splash
-            pyi_splash.update_text("Cargando el instalador…")
+            pyi_splash.update_text(INSTALL_TEXT["loading"])
     except Exception:
         pass
 
-    root = tk.Tk()
+    try:
+        root = tk.Tk()
+    except tk.TclError as exc:
+        traceback.print_exc()
+        fatal_message(INSTALL_TEXT["fatal_title"], INSTALL_TEXT["fatal_window"].format(cause=explain(exc)),
+                      show=not OPTIONS["unattended"])
+        sys.exit(EXIT_NOT_STARTED)
     root.withdraw()             # hide the window while the UI is being built
 
-    app = FancyInstaller(root)
+    app = FancyInstaller(root, install_dir=OPTIONS["install_dir"], unattended=OPTIONS["unattended"])
 
     root.update_idletasks()     # flush geometry/draw events so the window is
                                 # fully rendered before the splash disappears
@@ -878,3 +1312,5 @@ if __name__ == "__main__":
     # This drops our in-process reference count so Windows can truly
     # unlock the files once the process terminates.
     _free_vc_runtime_handles()
+    print(f"[INSTALL] Exit code {app.exit_code}", flush=True)
+    sys.exit(app.exit_code)
