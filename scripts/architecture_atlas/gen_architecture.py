@@ -2267,32 +2267,32 @@ def sheet_torrenter():
 
 
 def sheet_current_release():
-    sh = new_sheet('El botón Guiar y los comandos de voz',
+    sh = new_sheet('El modo de voz se turna y la instalación va exacta',
                    f"Última versión publicada {TAG}", "presentation")
     cards = [
-        ['Guíala mientras trabaja', 'Lpresentation', [
-            'Mientras ella trabaja el cuadro de mensaje sigue abierto y un botón Guiar aparece junto a Cancelar.',
-            'Escribe y haz clic en Guiar o presiona Enter: Multi-Turn lo lee en su siguiente paso.',
+        ['Hablar calla al avatar', 'Lpresentation', [
+            'Haz clic en Hablar mientras el avatar habla y se calla al instante; escuchas que empieza el modo de voz.',
+            'Mientras el modo de voz está activo, ninguna otra página de Tlamatini habla encima.',
         ]],
-        ['Solo mientras trabaja', 'Lintelligence', [
-            'El botón solo se muestra durante una solicitud y sigue atenuado hasta que escribes.',
-            'Un clic con el cuadro vacío solo muestra un aviso; una palabra de alto la sigue deteniendo.',
+        ['Mismas palabras, dos voces', 'Lintelligence', [
+            'Marca una casilla y el avatar o el modo de voz dicen las mismas palabras, cada uno con su voz.',
+            'Desmarcar no dice nada; las respuestas de Compact mode y Self-modify quedan en el chat sin leerse.',
         ]],
-        ['Comandos hablados', 'Ltransport', [
-            'Un "detente", "silencio" o "repítelo" como oración completa es un comando que nunca llega al chat.',
-            'Con Multi-Turn activado, una petición hablada recorre la cadena completa; Ask Execs acepta un sí o un no.',
+        ['Carpeta exacta', 'Ltransport', [
+            'La carpeta que escribes es donde se instala Tlamatini: no se agrega ni se adivina nada.',
+            'Una vista previa muestra a dónde va y el espacio que necesita; las rutas largas se revisan antes.',
         ]],
-        ['Los archivos de su voz', 'Lplatform', [
-            'En Config, la página Modo de voz elige el preset, el idioma y su voz.',
-            'En el primer Hablar con una tarjeta NVIDIA adecuada, ella ofrece una sola vez los archivos de su voz.',
+        ['Abortar deshace todo', 'Lplatform', [
+            'Mientras instala, Abortar instalación la detiene y el diario de recuperación deshace cada cambio.',
+            'Cada problema se explica con palabras claras; el registro guarda el detalle técnico.',
         ]],
-        ['La escucha en la GPU', 'Lintegration', [
-            'La versión 2 de sus archivos de voz agrega cuBLAS 12: 78 ms en vez de 782 ms para 3 segundos de voz.',
-            'Sin la tarjeta o sin los archivos, el Ear escucha en el procesador exactamente como antes.',
+        ['Instalación por script', 'Lintegration', [
+            '--install-dir con --unattended ejecuta Installer.exe y Uninstaller.exe desde un script.',
+            'Los códigos de salida dicen: instalado, no iniciado, abortado, falló o requiere atención.',
         ]],
         ['Verificación registrada', 'Lquality', [
+            '7 de diciembre: mismas palabras 97/97, el avatar cede 53/53, avisos 55/55 y una voz 29/29 por edición.',
             '6 de diciembre: la suite visible de steering pasó 26/26 por edición con el botón Guiar.',
-            '4 y 5 de diciembre: comandos 32/32, archivos de voz 17/17, avisos 55/55 y una voz 29/29 por edición.',
         ]],
     ]
     for i, (title, color, lines) in enumerate(cards):

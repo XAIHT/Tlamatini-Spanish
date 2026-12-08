@@ -286,6 +286,40 @@ def wizard_section(section):
 
 def release_sections(section, facts):
     return [
+        section("release11050_voiceturns", f"PUBLICADO · v{facts['version']}", "El modo de voz y su avatar se turnan",
+                "Hablar calla al avatar al instante, y las dos voces dicen cada casilla con las mismas palabras.",
+                body=[
+                    "El modo de voz es dueño de las bocinas desde Hablar hasta que termina. Haz clic en Hablar "
+                    "mientras el avatar habla y el avatar se calla al instante, para que escuches que empieza el "
+                    "modo de voz; mientras está activo, ninguna otra página de Tlamatini habla, y pueden volver a "
+                    "hablar cuando termina o se cierra su página.",
+                    "Cuando marcas una casilla de la barra, el avatar (con el modo de voz apagado) y el modo de "
+                    "voz dicen las mismas palabras sobre ella, cada uno con su propia voz, y desmarcar no dice "
+                    "nada en ninguno de los dos. Verificado el 7 de diciembre de 2026 en cada edición: mismas "
+                    "palabras 97/97, el avatar cede 53/53, avisos 55/55 y una voz 29/29 comprobaciones visibles.",
+                ], deck_points=[
+                    ("Hablar", "El avatar se calla al instante."),
+                    ("Una voz", "Ninguna otra página habla encima."),
+                    ("Mismas palabras", "Las dos voces dicen cada casilla igual."),
+                    ("Evidencia", "97/97 y 53/53 visibles por edición."),
+                ]),
+        section("release11050_setupwindows", f"PUBLICADO · v{facts['version']}", "La instalación va justo donde dices",
+                "La carpeta que escribes es la carpeta de instalación, y Abortar deshace todo.",
+                body=[
+                    "La carpeta que escribes o eliges es exactamente donde se instala Tlamatini: no se agrega ni "
+                    "se adivina nada, una unidad sola o una ruta relativa se rechazan, y una vista previa en vivo "
+                    "muestra a dónde irá y el espacio que necesita. El espacio libre y el límite de rutas largas "
+                    "de Windows se revisan antes.",
+                    "Mientras instala, Abortar instalación la detiene y el diario de recuperación deshace cada "
+                    "cambio. Cada problema se explica con palabras claras, y --install-dir con --unattended "
+                    "ejecuta Installer.exe y Uninstaller.exe desde un script con códigos de salida claros; el "
+                    "desinstalador ejecuta su copia desde tu propia carpeta Temp.",
+                ], deck_points=[
+                    ("Carpeta exacta", "Nada se agrega ni se adivina."),
+                    ("Abortar", "Detiene y deshace cada cambio."),
+                    ("Palabras claras", "Cada problema se explica para personas."),
+                    ("Scripts", "--install-dir y --unattended."),
+                ]),
         section("release11030_steerbutton", f"PUBLICADO · v{facts['version']}", "Guíala desde el cuadro de mensaje",
                 "Un botón Guiar junto a Cancelar envía lo que escribiste a su solicitud en curso, como Enter.",
                 body=[

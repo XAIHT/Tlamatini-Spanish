@@ -443,7 +443,8 @@ def release_statements(rel: dict, version: str) -> tuple[list[str], list[list[st
         f"**La última versión publicada es {version}.** La aplicación, las guías, "
         "el dossier PDF y la presentación utilizan esta única versión.",
         f"Esta guía documenta el árbol de trabajo revisado a partir del commit `{rel['head_short']}` y las funciones "
-        "de la versión completa: el botón Guiar junto a Cancelar, comandos hablados, Multi-Turn y Ask "
+        "de la versión completa: el modo de voz y el avatar que se turnan, la instalación justo donde dices, "
+        "el botón Guiar junto a Cancelar, comandos hablados, Multi-Turn y Ask "
         "Execs por voz, los archivos de su "
         "voz y la escucha en la tarjeta gráfica, hablarle encima en el modo de voz, el modelo de voz cargado "
         "desde el disco, steering, respuestas del modo de voz oración por oración, "
