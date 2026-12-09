@@ -23,6 +23,17 @@ Consulta [Modo de voz](../../docs/voice-mode.md),
 [Ventanas de instalación](../../docs/setup-wizards.md) y el
 [registro de la versión v1.105.0](../../docs/changes/2026-12-07-v1.105.0.md).
 
+### En main después de v1.105.0 — En el modo de voz esperas a que el usuario termine una petición larga
+
+Un turno hablado ya puede durar tres minutos. Una pregunta corta sigue terminando tras una pausa
+corta, pero cuando el usuario ya habló 5 segundos el turno es una petición larga: una pausa para
+pensar, o unas palabras que suenan terminadas, ya no lo terminan; solo el silencio de la
+compuerta de sonido de su ajuste (3.5 s con Equilibrado, 2.5 s con Rápido, 5 s con Paciente).
+Los turnos largos te llegan completos, y lo que el usuario dice mientras trabajas se conserva
+hasta tres minutos y te llega como un solo mensaje. Si un usuario dice que lo cortaste,
+explícale esto y el ajuste Paciente en Config → Modo de voz. Consulta
+[Modo de voz](../../docs/voice-mode.md).
+
 ### Incluido desde v1.103.0 — Un botón Guiar: el usuario te guía desde el cuadro de mensaje
 
 Mientras trabajas en una solicitud del chat, el cuadro de mensaje sigue abierto y un botón

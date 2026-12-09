@@ -52,6 +52,23 @@ propio usuario. Consulta [Modo de voz](docs/voice-mode.md),
 [Ventanas de instalación](docs/setup-wizards.md) y el
 [registro de la versión v1.105.0](docs/changes/2026-12-07-v1.105.0.md).
 
+## En main después de v1.105.0 — El modo de voz espera a que termines una petición larga (la compuerta de sonido)
+
+Un turno hablado terminaba tras una pausa corta en cuanto sus últimas palabras parecían
+terminadas: una petición de 34 segundos de Angela se envió tras una pausa de 0.9 s. Ahora,
+cuando el usuario ya habló 5 s (`GATE_AFTER_S` en `agent/voice_mode_settings.py`), el turno es
+una petición larga: ni Smart Turn ni unas palabras que parecen terminadas lo terminan; solo el
+silencio de la compuerta de sonido de su ajuste (el valor `gate` en `PRESETS`: Rápido 2.5 s,
+Equilibrado 3.5 s, Paciente 5 s). Una pregunta corta sigue terminando como antes. Un turno puede
+durar tres minutos (`MAX_TURN_S`; antes 60 s) y entonces se escribe lo dicho hasta ahí; lo que se
+dice mientras ella trabaja se conserva como palabras para guiarla hasta tres minutos
+(`HOLD_MAX_S`; antes 30 s) y llega como un solo mensaje. El Ear y la página conservan hasta
+12,000 caracteres de un turno (`MAX_TURN_TEXT`; antes se cortaban en 4,000, y en 400 mientras
+ella trabaja), y un turno de más de 30 s se transcribe con marcas de tiempo, para que no se
+pierda ninguna palabra donde Whisper lo corta. Código: `Endpointer.gated()` / `_end()` y
+`BargeWatch` en `agents/whisperer/voice_ear_worker.py`. Nunca acortes estos límites: una
+petición cortada se envía a medias. Consulta [Modo de voz](docs/voice-mode.md).
+
 ## Incluido desde v1.103.0 — El botón Guiar: guiarla desde el cuadro de mensaje
 
 Mientras corre una solicitud del chat, el cuadro de mensaje sigue abierto y un botón **Guiar**

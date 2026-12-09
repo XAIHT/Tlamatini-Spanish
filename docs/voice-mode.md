@@ -35,6 +35,13 @@
    (ver abajo). El código y las tablas se quedan en la pantalla y no se leen. Después te
    vuelve a escuchar.
 
+**Peticiones largas (la compuerta de sonido, 2026-12-08).** Habla todo lo que necesites, hasta
+**tres minutos**. Una pregunta rápida sigue terminando tras una pausa corta. Cuando ya llevas
+unos 5 segundos hablando, una pausa para pensar ya no termina tu turno: ella espera a que lleves
+**3.5 segundos** en silencio (2.5 s con Rápido, 5 s con Paciente), la misma compuerta de sonido
+de Whisperer. Lo que dices mientras ella trabaja también se conserva hasta tres minutos (antes
+se descartaba a los 30 s).
+
 | Tecla / palabras | Qué pasa |
 |---|---|
 | **Esc** | Termina el modo de voz al instante |
@@ -237,11 +244,23 @@ computadora lenta, esa versión escrita puede seguir en proceso cuando termina l
 larga: entonces el Ear la espera en lugar de escribir las mismas palabras por segunda vez
 (en la máquina de prueba V1, una segunda decodificación sumaba 3–4 s a cada turno).
 
-| Ajuste | Revisa las palabras tras | Contesta de todos modos tras |
-|---|---|---|
-| snappy | 0.6 s | 1.6 s |
-| **balanced** (predeterminado) | 0.9 s | 2.6 s |
-| patient | 1.4 s | 4.0 s |
+**La compuerta de sonido (2026-12-08).** Tras 5 s de habla (`GATE_AFTER_S`) el turno es una
+petición larga: ni Smart Turn ni unas palabras que parecen terminadas lo cierran, y no se revisan
+las palabras en sus pausas. Solo el silencio de la compuerta de su ajuste lo termina, y sus
+palabras se escriben una sola vez. Un turno dura como máximo tres minutos (`MAX_TURN_S`); entonces
+se escribe lo dicho hasta ahí. Un turno más largo que una ventana de Whisper (30 s) se escribe con
+marcas de tiempo, para que no se pierda ninguna palabra donde Whisper lo corta. La petición de
+Angela, de 34 segundos, se había enviado tras una pausa de 0.9 s porque sus últimas palabras
+parecían terminadas. El Ear y la página conservan hasta 12,000 caracteres de un turno
+(`MAX_TURN_TEXT`; antes se cortaban en 4,000, y en 400 mientras ella trabaja); la vía de
+conversación (`voice_brain.py`) todavía lee como máximo 4,000 caracteres de una pregunta
+(`QUESTION_CHARS`).
+
+| Ajuste | Revisa las palabras tras | Contesta de todos modos tras | Una petición larga termina tras |
+|---|---|---|---|
+| snappy | 0.6 s | 1.6 s | 2.5 s |
+| **balanced** (predeterminado) | 0.9 s | 2.6 s | 3.5 s |
+| patient | 1.4 s | 4.0 s | 5.0 s |
 
 **Config → Modo de voz** guarda el ajuste, el idioma (`auto`, `en`, `es`; en esta edición el
 predeterminado es `es`) y su voz (`auto`, `processor`, `orpheus`, `browser`) en el
@@ -276,6 +295,10 @@ tomó el modo de voz · 4413 trama demasiado grande · 4429 demasiadas tramas.
    trabajador que habla los carga: el proceso web nunca los importa. Su cuBLAS 12 solo lo
    carga el trabajador que escucha, por ruta completa; una biblioteca que no se puede cargar se
    informa como error, nunca como una ventana de Windows que el trabajador tendría que esperar.
+9. Una petición larga termina solo con la compuerta de sonido de su ajuste, y un turno, igual que
+   lo que dices mientras ella trabaja (`HOLD_MAX_S`), puede durar `MAX_TURN_S` (tres minutos).
+   Nunca acortes ninguno: una petición cortada se envía a medias, y las palabras descartadas
+   mientras ella trabaja se pierden.
 
 ## Límites
 

@@ -2301,6 +2301,33 @@ def sheet_current_release():
     return sh
 
 
+def sheet_sound_gate():
+    sh = new_sheet('El modo de voz espera a que termines',
+                   f"En main después de {TAG}", "presentation")
+    cards = [
+        ['Peticiones largas', 'Lpresentation', [
+            'Tras 5 s de habla el turno es una petición larga: una pausa para pensar ya no lo termina.',
+            'Una pregunta corta sigue terminando tras una pausa corta, como antes.',
+        ]],
+        ['La compuerta de sonido', 'Lintelligence', [
+            'Solo el silencio del ajuste termina una petición larga: Rápido 2.5 s, Equilibrado 3.5 s, Paciente 5 s.',
+            'Smart Turn y las palabras que parecen terminadas esperan; se escribe una sola vez, en la compuerta.',
+        ]],
+        ['Tres minutos', 'Ltransport', [
+            'Un turno puede durar tres minutos (antes 60 s); entonces se escribe lo dicho hasta ahí.',
+            'Lo que dices mientras ella trabaja se conserva tres minutos (antes 30 s) y llega como un mensaje.',
+        ]],
+        ['Cada palabra se conserva', 'Lplatform', [
+            'El Ear y la página conservan hasta 12,000 caracteres de un turno (antes se cortaban en 4,000).',
+            'Un turno de más de 30 s se transcribe con marcas de tiempo, para no perder palabras en un corte.',
+        ]],
+    ]
+    for i, (title, color, lines) in enumerate(cards):
+        box(sh.body, 12 if i % 2 == 0 else 215, TOP - 82 * (i // 2),
+            193, color, title, lines, h=72, size=14, tsize=14)
+    return sh
+
+
 def sheet_release_builds():
     sh = new_sheet("Versiones coincidentes y compilaciones aisladas",
                    f"Última versión publicada {TAG} — inglés y español", "build")
@@ -2591,6 +2618,7 @@ sheet_canvas_documents()
 sheet_interaction_settings()
 sheet_torrenter()
 sheet_current_release()
+sheet_sound_gate()
 sheet_release_builds()
 autofit(sheet_intelligence, BOTTOM + 1.5)
 sheet_agents()

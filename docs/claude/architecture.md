@@ -10,6 +10,21 @@
 
 > Última versión publicada: **[v1.105.0](../changes/2026-12-07-v1.105.0.md)**.
 
+## Modo de voz — la compuerta de sonido para peticiones largas (en main después de v1.105.0)
+
+| Pieza | Dónde | Función |
+|---|---|---|
+| Compuerta de sonido | `voice_mode_settings.PRESETS`, `GATE_AFTER_S` | Tras 5 s de habla un turno es una petición larga; solo el silencio `gate` del preset lo termina (snappy 2.5 s, balanced 3.5 s, patient 5.0 s) |
+| Fin de una petición larga | `voice_ear_worker.Endpointer.gated()`, `_end()` | Con la compuerta activa, ni Smart Turn ni unas palabras que parecen terminadas terminan el turno y no se revisan las palabras en sus pausas; se escriben una sola vez, al cerrarse la compuerta |
+| Turno más largo | `MAX_TURN_S` (180 s) = `MAX_UTTERANCE_S` | A los tres minutos se escribe lo dicho hasta ahí (antes 60 s) |
+| Hablar mientras ella trabaja | `HOLD_MAX_S` (180 s), `BargeWatch(gate_s=...)` | Se conserva como palabras para guiarla hasta tres minutos (antes 30 s), como un solo mensaje tras el silencio de la compuerta; lo que dura más se suelta |
+| Límite de texto | `MAX_TURN_TEXT` (12,000) | Los eventos `final` y `barge_short` del Ear y `thinking_heard` del consumidor llevan hasta 12,000 caracteres (antes 4,000 y 400); `voice_brain.QUESTION_CHARS` todavía corta una pregunta a 4,000 |
+| Transcripciones largas | `Recognizer` | El audio de más de una ventana de Whisper (`WHISPER_WINDOW_S`, 30 s) se transcribe con marcas de tiempo, para que faster-whisper no lo corte a ciegas |
+
+El Ear registra `VOICE-EAR turn N: a long request (… of speech) ended after … of silence (the
+sound gate)` y `VOICE-EAR turn N: 180s reached; writing down what was said`. Consulta
+[Modo de voz](../voice-mode.md).
+
 ## Modo de voz — interrumpirla y el modelo de voz desde el disco (v1.101.0)
 
 | Pieza | Dónde | Función |

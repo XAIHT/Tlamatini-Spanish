@@ -23,6 +23,15 @@ la instalación desde un script. Consulta [Modo de voz](docs/voice-mode.md),
 [Ventanas de instalación](docs/setup-wizards.md) y el
 [registro de la versión v1.105.0](docs/changes/2026-12-07-v1.105.0.md).
 
+## En main después de v1.105.0 — El modo de voz espera a que termines una petición larga
+
+En el modo de voz ya puedes hablar todo lo que necesites, hasta tres minutos. Una pregunta
+rápida sigue recibiendo una respuesta rápida, pero cuando ya llevas unos 5 segundos hablando,
+una pausa para pensar ya no termina tu turno: ella espera a que lleves 3.5 segundos en silencio
+(2.5 s con Rápido, 5 s con Paciente en **Config → Modo de voz**). Las peticiones largas se
+escriben completas, y lo que dices mientras ella trabaja se conserva hasta tres minutos y le
+llega como un solo mensaje. Consulta [Modo de voz](docs/voice-mode.md).
+
 ## Incluido desde v1.103.0 — Un botón Guiar: guíala mientras trabaja
 
 Mientras ella trabaja en tu solicitud, el cuadro de mensaje sigue abierto y un botón **Guiar**

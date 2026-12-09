@@ -10,6 +10,20 @@
 
 > Última versión publicada: **[v1.105.0](../changes/2026-12-07-v1.105.0.md)**.
 
+## Modo de voz: fallos que hay que evitar (la compuerta de sonido, en main después de v1.105.0)
+
+- Smart Turn y unas palabras que parecían terminadas cortaron una petición de 34 segundos tras
+  una pausa de 0.9 s. Pasado `GATE_AFTER_S` (5 s de habla), solo el silencio `gate` del preset
+  puede terminar un turno; mantén ambos fuera de un turno con la compuerta activa.
+- No revises las palabras en las pausas de una petición larga: en una computadora sin tarjeta
+  gráfica cada revisión vuelve a decodificar todo el turno, que sigue creciendo. Se escribe una
+  sola vez, en la compuerta.
+- Whisper oye 30 s a la vez: sin marcas de tiempo faster-whisper corta a ciegas un turno más
+  largo y puede perder la palabra del corte. Deja `without_timestamps` solo para audio de 30 s o
+  menos.
+- `HOLD_MAX_S` era de 30 s y lo que se decía mientras ella trabajaba se tiraba. Nunca vuelvas a
+  acortar `MAX_TURN_S`, `HOLD_MAX_S` ni `MAX_TURN_TEXT`.
+
 ## Modo de voz: fallos que hay que evitar (v1.101.0)
 
 - `WhisperModel(name)` de faster-whisper consulta Hugging Face por la red en cada carga; con
