@@ -18,7 +18,7 @@
 | Fin de una petición larga | `voice_ear_worker.Endpointer.gated()`, `_end()` | Con la compuerta activa, ni Smart Turn ni unas palabras que parecen terminadas terminan el turno y no se revisan las palabras en sus pausas; se escriben una sola vez, al cerrarse la compuerta |
 | Turno más largo | `MAX_TURN_S` (180 s) = `MAX_UTTERANCE_S` | A los tres minutos se escribe lo dicho hasta ahí (antes 60 s) |
 | Hablar mientras ella trabaja | `HOLD_MAX_S` (180 s), `BargeWatch(gate_s=...)` | Se conserva como palabras para guiarla hasta tres minutos (antes 30 s), como un solo mensaje tras el silencio de la compuerta; lo que dura más se suelta |
-| Límite de texto | `MAX_TURN_TEXT` (12,000) | Los eventos `final` y `barge_short` del Ear y `thinking_heard` del consumidor llevan hasta 12,000 caracteres (antes 4,000 y 400); `voice_brain.QUESTION_CHARS` todavía corta una pregunta a 4,000 |
+| Límite de texto | `MAX_TURN_TEXT` (12,000) | Los eventos `final` y `barge_short` del Ear y `thinking_heard` del consumidor llevan hasta 12,000 caracteres (antes 4,000 y 400); la vía de conversación también lee el turno completo (`voice_brain.QUESTION_CHARS`, 12,000; antes 4,000) |
 | Transcripciones largas | `Recognizer` | El audio de más de una ventana de Whisper (`WHISPER_WINDOW_S`, 30 s) se transcribe con marcas de tiempo, para que faster-whisper no lo corte a ciegas |
 
 El Ear registra `VOICE-EAR turn N: a long request (… of speech) ended after … of silence (the

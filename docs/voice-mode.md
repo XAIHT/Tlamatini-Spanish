@@ -251,10 +251,10 @@ palabras se escriben una sola vez. Un turno dura como máximo tres minutos (`MAX
 se escribe lo dicho hasta ahí. Un turno más largo que una ventana de Whisper (30 s) se escribe con
 marcas de tiempo, para que no se pierda ninguna palabra donde Whisper lo corta. La petición de
 Angela, de 34 segundos, se había enviado tras una pausa de 0.9 s porque sus últimas palabras
-parecían terminadas. El Ear y la página conservan hasta 12,000 caracteres de un turno
-(`MAX_TURN_TEXT`; antes se cortaban en 4,000, y en 400 mientras ella trabaja); la vía de
-conversación (`voice_brain.py`) todavía lee como máximo 4,000 caracteres de una pregunta
-(`QUESTION_CHARS`).
+parecían terminadas. El Ear, la página y la vía de conversación conservan hasta 12,000
+caracteres de un turno (`MAX_TURN_TEXT`, y `QUESTION_CHARS` en `voice_brain.py`); antes se
+cortaban en 4,000, y en 400 mientras ella trabaja: una petición larga llegaba cortada al
+modelo.
 
 | Ajuste | Revisa las palabras tras | Contesta de todos modos tras | Una petición larga termina tras |
 |---|---|---|---|
