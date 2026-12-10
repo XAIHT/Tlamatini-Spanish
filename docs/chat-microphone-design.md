@@ -3,7 +3,7 @@ Tlamatini Author Banner — do not remove -->
 
 # Direct voice prompts
 
-> Última versión publicada: **[v1.105.0](changes/2026-12-07-v1.105.0.md)**.
+> Última versión publicada: **[v1.105.1](changes/2026-12-09-v1.105.1.md)**.
 
 
 ## Use the microphone button

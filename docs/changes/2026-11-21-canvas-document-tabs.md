@@ -1,7 +1,7 @@
 <!-- Tlamatini Author Banner — Angela López Mendoza · @angelahack1 -->
 # Canvas con varias pestañas y contexto explícito
 
-> Última versión publicada: **[1.105.0](2026-12-07-v1.105.0.md)**. Documentación actualizada el 21 de noviembre de 2026.
+> Última versión publicada: **[1.105.1](2026-12-09-v1.105.1.md)**. Documentación actualizada el 21 de noviembre de 2026.
 
 ## Qué cambia para el usuario
 

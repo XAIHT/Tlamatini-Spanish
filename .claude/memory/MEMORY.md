@@ -1,7 +1,17 @@
 <!-- THE USER IS ANGELA, A WOMAN — always address her by name. -->
-> Última versión publicada: **[v1.105.0](../../docs/changes/2026-12-07-v1.105.0.md)**.
+> Última versión publicada: **[v1.105.1](../../docs/changes/2026-12-09-v1.105.1.md)**.
 
-## v1.105.0 — El modo de voz y el avatar se turnan; la instalación va justo donde dices
+## v1.105.1 — El modo de voz espera a que termines una petición larga
+
+Tras 5 s de habla (`GATE_AFTER_S`), un turno hablado es una petición larga: solo el silencio de la
+compuerta de sonido del ajuste lo termina (Rápido 2.5 s, Equilibrado 3.5 s, Paciente 5 s), nunca
+Smart Turn ni unas palabras que suenan terminadas. Un turno, y lo que dices mientras ella trabaja,
+pueden durar tres minutos; hasta 12,000 caracteres de un turno llegan al Ear, a la página y al
+modelo (`MAX_TURN_TEXT`, `voice_brain.QUESTION_CHARS`). Consulta
+[Modo de voz](../../docs/voice-mode.md) y
+[el registro de v1.105.1](../../docs/changes/2026-12-09-v1.105.1.md).
+
+## Incluido desde v1.105.0 — El modo de voz y el avatar se turnan; la instalación va justo donde dices
 
 Hablar calla al avatar y ninguna otra página habla mientras el modo de voz está activo
 (`voice_runtime.js`: `TLM_VOICE.claim()`, `release()`, el BroadcastChannel `tlm-voice`); las dos

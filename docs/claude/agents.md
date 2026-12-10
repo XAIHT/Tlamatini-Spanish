@@ -8,7 +8,7 @@
 -->
 # Tlamatini — Agents (Creation, Catalog, FlowCreator, FlowHypervisor)
 
-> Última versión publicada: **[v1.105.0](../changes/2026-12-07-v1.105.0.md)**.
+> Última versión publicada: **[v1.105.1](../changes/2026-12-09-v1.105.1.md)**.
 
 ## Executer en 1.93.5
 

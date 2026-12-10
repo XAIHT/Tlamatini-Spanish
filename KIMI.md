@@ -12,9 +12,27 @@
 
 # ⛔ PRIVATE DATA GUARD — ABSOLUTE, NON-NEGOTIABLE, READ FIRST ⛔
 
-> Última versión publicada: **[v1.105.0](docs/changes/2026-12-07-v1.105.0.md)**.
+> Última versión publicada: **[v1.105.1](docs/changes/2026-12-09-v1.105.1.md)**.
 
-## v1.105.0 — El modo de voz y el avatar se turnan; la instalación va justo donde dices
+## v1.105.1 — El modo de voz espera a que termines una petición larga (la compuerta de sonido)
+
+Un turno hablado terminaba tras una pausa corta en cuanto sus últimas palabras parecían
+terminadas: una petición de 34 segundos de Angela se envió tras una pausa de 0.9 s. Ahora,
+cuando el usuario ya habló 5 s (`GATE_AFTER_S` en `agent/voice_mode_settings.py`), el turno es
+una petición larga: ni Smart Turn ni unas palabras que parecen terminadas lo terminan; solo el
+silencio de la compuerta de sonido de su ajuste (el valor `gate` en `PRESETS`: Rápido 2.5 s,
+Equilibrado 3.5 s, Paciente 5 s). Una pregunta corta sigue terminando como antes. Un turno puede
+durar tres minutos (`MAX_TURN_S`; antes 60 s) y entonces se escribe lo dicho hasta ahí; lo que se
+dice mientras ella trabaja se conserva como palabras para guiarla hasta tres minutos
+(`HOLD_MAX_S`; antes 30 s) y llega como un solo mensaje. El Ear y la página conservan hasta
+12,000 caracteres de un turno (`MAX_TURN_TEXT`; antes se cortaban en 4,000, y en 400 mientras
+ella trabaja), y un turno de más de 30 s se transcribe con marcas de tiempo, para que no se
+pierda ninguna palabra donde Whisper lo corta. Código: `Endpointer.gated()` / `_end()` y
+`BargeWatch` en `agents/whisperer/voice_ear_worker.py`. Nunca acortes estos límites: una
+petición cortada se envía a medias. Consulta [Modo de voz](docs/voice-mode.md) y el
+[registro de la versión v1.105.1](docs/changes/2026-12-09-v1.105.1.md).
+
+## Incluido desde v1.105.0 — El modo de voz y el avatar se turnan; la instalación va justo donde dices
 
 El modo de voz es dueño de las bocinas desde Hablar hasta que termina: `voice_runtime.js`
 (`TLM_VOICE.claim('voice-mode')`) calla al avatar al instante y avisa a sus otras páginas de
@@ -31,23 +49,6 @@ deshace cada cambio), explican cada falla con palabras claras y aceptan `--insta
 propio usuario. Consulta [Modo de voz](docs/voice-mode.md),
 [Ventanas de instalación](docs/setup-wizards.md) y el
 [registro de la versión v1.105.0](docs/changes/2026-12-07-v1.105.0.md).
-
-## En main después de v1.105.0 — El modo de voz espera a que termines una petición larga (la compuerta de sonido)
-
-Un turno hablado terminaba tras una pausa corta en cuanto sus últimas palabras parecían
-terminadas: una petición de 34 segundos de Angela se envió tras una pausa de 0.9 s. Ahora,
-cuando el usuario ya habló 5 s (`GATE_AFTER_S` en `agent/voice_mode_settings.py`), el turno es
-una petición larga: ni Smart Turn ni unas palabras que parecen terminadas lo terminan; solo el
-silencio de la compuerta de sonido de su ajuste (el valor `gate` en `PRESETS`: Rápido 2.5 s,
-Equilibrado 3.5 s, Paciente 5 s). Una pregunta corta sigue terminando como antes. Un turno puede
-durar tres minutos (`MAX_TURN_S`; antes 60 s) y entonces se escribe lo dicho hasta ahí; lo que se
-dice mientras ella trabaja se conserva como palabras para guiarla hasta tres minutos
-(`HOLD_MAX_S`; antes 30 s) y llega como un solo mensaje. El Ear y la página conservan hasta
-12,000 caracteres de un turno (`MAX_TURN_TEXT`; antes se cortaban en 4,000, y en 400 mientras
-ella trabaja), y un turno de más de 30 s se transcribe con marcas de tiempo, para que no se
-pierda ninguna palabra donde Whisper lo corta. Código: `Endpointer.gated()` / `_end()` y
-`BargeWatch` en `agents/whisperer/voice_ear_worker.py`. Nunca acortes estos límites: una
-petición cortada se envía a medias. Consulta [Modo de voz](docs/voice-mode.md).
 
 ## Incluido desde v1.103.0 — El botón Guiar: guiarla desde el cuadro de mensaje
 
@@ -152,7 +153,7 @@ siguen pendientes. Consulta [uso, límites y evidencia](docs/changes/2026-11-23-
   de resultados tardíos y aislamiento de cuenta; no aplicar texto a otra pestaña.
 - Incluir gestor, estilos, adaptadores y `canvas_documents_context.py` en recursos
   estáticos, importaciones y copia del código. No añadir agentes ni migraciones
-  por este módulo. Versión actual publicada: **1.105.0**.
+  por este módulo. Versión actual publicada: **1.105.1**.
 
 Contrato y comprobaciones: [pestañas del Canvas](docs/changes/2026-11-21-canvas-document-tabs.md)
 y [guía de edición](docs/canvas-editing.md).

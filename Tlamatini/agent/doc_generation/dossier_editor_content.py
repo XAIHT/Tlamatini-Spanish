@@ -286,7 +286,7 @@ def wizard_section(section):
 
 def release_sections(section, facts):
     return [
-        section("release11050_soundgate", f"EN MAIN DESPUÉS DE v{facts['version']}", "El modo de voz espera a que termines",
+        section("release11050_soundgate", f"PUBLICADO · v{facts['version']}", "El modo de voz espera a que termines",
                 "Pasados 5 segundos de habla, solo el silencio de la compuerta de sonido termina el turno.",
                 body=[
                     "Un turno hablado terminaba tras una pausa corta en cuanto sus últimas palabras parecían "
@@ -297,7 +297,7 @@ def release_sections(section, facts):
                     "como antes.",
                     "Un turno puede durar tres minutos (antes 60 s); entonces se escribe lo dicho hasta ahí. Lo que "
                     "dices mientras ella trabaja se conserva hasta tres minutos (antes 30 s) y le llega como un solo "
-                    "mensaje. El Ear y la página conservan hasta 12,000 caracteres de un turno (antes se cortaban en "
+                    "mensaje. El Ear, la página y el modelo conservan hasta 12,000 caracteres de un turno (antes se cortaban en "
                     "4,000, y en 400 mientras ella trabaja), y un turno de más de 30 s se transcribe con marcas de "
                     "tiempo, para que no se pierda ninguna palabra donde Whisper lo corta.",
                 ], deck_points=[

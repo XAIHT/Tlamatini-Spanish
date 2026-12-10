@@ -1,6 +1,6 @@
 TLAMATINI - REFERENCIA RÁPIDA DEL CANVAS E INTERACTOR
 Creada por Angela López Mendoza - @angelahack1
-Última versión publicada: 1.105.0. Actualización documental: 2026-11-21.
+Última versión publicada: 1.105.1. Actualización documental: 2026-11-21.
 Base histórica de esta referencia: v1.90.0, 2026-10-22, d274f89c.
 
 ABRIR VARIOS DOCUMENTOS

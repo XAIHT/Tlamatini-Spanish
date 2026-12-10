@@ -2266,9 +2266,9 @@ def sheet_torrenter():
     return sh
 
 
-def sheet_current_release():
+def sheet_release_11050():
     sh = new_sheet('El modo de voz se turna y la instalación va exacta',
-                   f"Última versión publicada {TAG}", "presentation")
+                   "Incluido desde v1.105.0", "presentation")
     cards = [
         ['Hablar calla al avatar', 'Lpresentation', [
             'Haz clic en Hablar mientras el avatar habla y se calla al instante; escuchas que empieza el modo de voz.',
@@ -2301,9 +2301,9 @@ def sheet_current_release():
     return sh
 
 
-def sheet_sound_gate():
+def sheet_current_release():
     sh = new_sheet('El modo de voz espera a que termines',
-                   f"En main después de {TAG}", "presentation")
+                   f"Última versión publicada {TAG}", "presentation")
     cards = [
         ['Peticiones largas', 'Lpresentation', [
             'Tras 5 s de habla el turno es una petición larga: una pausa para pensar ya no lo termina.',
@@ -2618,7 +2618,7 @@ sheet_canvas_documents()
 sheet_interaction_settings()
 sheet_torrenter()
 sheet_current_release()
-sheet_sound_gate()
+sheet_release_11050()
 sheet_release_builds()
 autofit(sheet_intelligence, BOTTOM + 1.5)
 sheet_agents()

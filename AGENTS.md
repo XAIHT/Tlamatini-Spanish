@@ -32,9 +32,27 @@ traducción anteriores que introduzcan diferencias de comportamiento.
 
 # Tlamatini instructions for Codex and every coding agent
 
-> Última versión publicada: **[v1.105.0](docs/changes/2026-12-07-v1.105.0.md)**.
+> Última versión publicada: **[v1.105.1](docs/changes/2026-12-09-v1.105.1.md)**.
 
-## v1.105.0 — El modo de voz y el avatar se turnan; la instalación va justo donde dices
+## v1.105.1 — El modo de voz espera a que termines una petición larga (la compuerta de sonido)
+
+Un turno hablado terminaba tras una pausa corta en cuanto sus últimas palabras parecían
+terminadas: una petición de 34 segundos de Angela se envió tras una pausa de 0.9 s. Ahora,
+cuando el usuario ya habló 5 s (`GATE_AFTER_S` en `agent/voice_mode_settings.py`), el turno es
+una petición larga: ni Smart Turn ni unas palabras que parecen terminadas lo terminan; solo el
+silencio de la compuerta de sonido de su ajuste (el valor `gate` en `PRESETS`: Rápido 2.5 s,
+Equilibrado 3.5 s, Paciente 5 s). Una pregunta corta sigue terminando como antes. Un turno puede
+durar tres minutos (`MAX_TURN_S`; antes 60 s) y entonces se escribe lo dicho hasta ahí; lo que se
+dice mientras ella trabaja se conserva como palabras para guiarla hasta tres minutos
+(`HOLD_MAX_S`; antes 30 s) y llega como un solo mensaje. El Ear y la página conservan hasta
+12,000 caracteres de un turno (`MAX_TURN_TEXT`; antes se cortaban en 4,000, y en 400 mientras
+ella trabaja), y un turno de más de 30 s se transcribe con marcas de tiempo, para que no se
+pierda ninguna palabra donde Whisper lo corta. Código: `Endpointer.gated()` / `_end()` y
+`BargeWatch` en `agents/whisperer/voice_ear_worker.py`. Nunca acortes estos límites: una
+petición cortada se envía a medias. Consulta [Modo de voz](docs/voice-mode.md) y el
+[registro de la versión v1.105.1](docs/changes/2026-12-09-v1.105.1.md).
+
+## Incluido desde v1.105.0 — El modo de voz y el avatar se turnan; la instalación va justo donde dices
 
 El modo de voz es dueño de las bocinas desde Hablar hasta que termina: `voice_runtime.js`
 (`TLM_VOICE.claim('voice-mode')`) calla al avatar al instante y avisa a sus otras páginas de
@@ -51,23 +69,6 @@ deshace cada cambio), explican cada falla con palabras claras y aceptan `--insta
 propio usuario. Consulta [Modo de voz](docs/voice-mode.md),
 [Ventanas de instalación](docs/setup-wizards.md) y el
 [registro de la versión v1.105.0](docs/changes/2026-12-07-v1.105.0.md).
-
-## En main después de v1.105.0 — El modo de voz espera a que termines una petición larga (la compuerta de sonido)
-
-Un turno hablado terminaba tras una pausa corta en cuanto sus últimas palabras parecían
-terminadas: una petición de 34 segundos de Angela se envió tras una pausa de 0.9 s. Ahora,
-cuando el usuario ya habló 5 s (`GATE_AFTER_S` en `agent/voice_mode_settings.py`), el turno es
-una petición larga: ni Smart Turn ni unas palabras que parecen terminadas lo terminan; solo el
-silencio de la compuerta de sonido de su ajuste (el valor `gate` en `PRESETS`: Rápido 2.5 s,
-Equilibrado 3.5 s, Paciente 5 s). Una pregunta corta sigue terminando como antes. Un turno puede
-durar tres minutos (`MAX_TURN_S`; antes 60 s) y entonces se escribe lo dicho hasta ahí; lo que se
-dice mientras ella trabaja se conserva como palabras para guiarla hasta tres minutos
-(`HOLD_MAX_S`; antes 30 s) y llega como un solo mensaje. El Ear y la página conservan hasta
-12,000 caracteres de un turno (`MAX_TURN_TEXT`; antes se cortaban en 4,000, y en 400 mientras
-ella trabaja), y un turno de más de 30 s se transcribe con marcas de tiempo, para que no se
-pierda ninguna palabra donde Whisper lo corta. Código: `Endpointer.gated()` / `_end()` y
-`BargeWatch` en `agents/whisperer/voice_ear_worker.py`. Nunca acortes estos límites: una
-petición cortada se envía a medias. Consulta [Modo de voz](docs/voice-mode.md).
 
 ## Incluido desde v1.103.0 — El botón Guiar: guiarla desde el cuadro de mensaje
 
@@ -161,7 +162,7 @@ las cuotas lo evalúen. Consulta [Modo de voz](docs/voice-mode.md) y el
   de resultados tardíos y aislamiento de cuenta; no aplicar texto a otra pestaña.
 - Incluir gestor, estilos, adaptadores y `canvas_documents_context.py` en recursos
   estáticos, importaciones y copia del código. No añadir agentes ni migraciones
-  por este módulo. Versión actual publicada: **1.105.0**.
+  por este módulo. Versión actual publicada: **1.105.1**.
 
 Contrato y comprobaciones: [pestañas del Canvas](docs/changes/2026-11-21-canvas-document-tabs.md)
 y [guía de edición](docs/canvas-editing.md).
@@ -501,7 +502,7 @@ Contract: [CLAUDE.md](CLAUDE.md) → *Self-modify*,
 for every page: each dropped file is recognised by its bytes and sent to its own mechanism, so an MCP
 .json imports everywhere and never errors, opens as text or navigates away."* It was published on GitHub
 on 2026-10-14 ("Tlamatini Release v1.83.0 Win11x64", marked Latest), so self-update delivered `v1.83.0` then;
-that historical runtime version was `1.83.0`. La versión actual es `v1.105.0`. `v1.83.0` carried everything in `v1.82.0` plus the three
+that historical runtime version was `1.83.0`. La versión actual es `v1.105.1`. `v1.83.0` carried everything in `v1.82.0` plus the three
 changes below. `v1.83.0` added no migration after 0213 (0214 arrived in v1.87.0); the frontend has 60 JS modules and 26
 stylesheets, and the live `STATIC_VERSION` cache suffix is now `-agent-catalog-1-quality-cleanup-1-usage-status-2`.
 

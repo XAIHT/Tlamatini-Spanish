@@ -1,7 +1,7 @@
 <!-- Tlamatini Author Banner — Created by Angela López Mendoza · @angelahack1 -->
 # Consultar los directorios disponibles
 
-> Última versión publicada: **[v1.105.0](changes/2026-12-07-v1.105.0.md)**.
+> Última versión publicada: **[v1.105.1](changes/2026-12-09-v1.105.1.md)**.
 
 Pregunta **«Muéstrame los directorios disponibles»** o
 **«Show me the available directories»**. Tlamatini responde con las raíces

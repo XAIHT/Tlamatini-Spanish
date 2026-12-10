@@ -8,9 +8,9 @@
 -->
 # Tlamatini — Gotchas, Build/Lint, Roadmap, Work Style
 
-> Última versión publicada: **[v1.105.0](../changes/2026-12-07-v1.105.0.md)**.
+> Última versión publicada: **[v1.105.1](../changes/2026-12-09-v1.105.1.md)**.
 
-## Modo de voz: fallos que hay que evitar (la compuerta de sonido, en main después de v1.105.0)
+## Modo de voz: fallos que hay que evitar (la compuerta de sonido, v1.105.1)
 
 - Smart Turn y unas palabras que parecían terminadas cortaron una petición de 34 segundos tras
   una pausa de 0.9 s. Pasado `GATE_AFTER_S` (5 s de habla), solo el silencio `gate` del preset

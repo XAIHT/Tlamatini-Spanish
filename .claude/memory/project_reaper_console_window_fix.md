@@ -15,7 +15,7 @@ metadata:
 ═══════════════════════════════════════════════════════════════════
 -->
 
-> Última versión publicada: **[v1.105.0](../../docs/changes/2026-12-07-v1.105.0.md)**.
+> Última versión publicada: **[v1.105.1](../../docs/changes/2026-12-09-v1.105.1.md)**.
 
 
 2026-05-20: Fixed a serious bug where the main Tlamatini console window closed unexpectedly and the process stayed hung on a user's machine.
