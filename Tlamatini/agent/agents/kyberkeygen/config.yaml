@@ -1,0 +1,8 @@
+# KyberKeyGen Agent Configuration
+# Las rutas deben ser absolutas y explicitas. Nunca se sobrescriben archivos.
+# Las claves privadas se indican mediante referencias protegidas, nunca su contenido.
+key_type: "ML-KEM-1024"
+output_dir: ""
+key_label: "key"
+source_agents: []
+target_agents: []

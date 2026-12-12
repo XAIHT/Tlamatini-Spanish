@@ -7,9 +7,11 @@ metadata:
   originSessionId: 69614274-24d6-4daa-92af-01a874c256f6
   modified: 2026-07-26T22:07:01.779Z
 ---
-> Última versión publicada: **[v1.105.1](../../docs/changes/2026-12-09-v1.105.1.md)**.
+> Última versión publicada: **[v2.0.0](../../docs/changes/2026-12-12-v2.0.0.md)**.
 
 
+
+> **Nombres vigentes · 2026-12-12** — Usa `services.agent_paths.display_name_from_agent_type` para recuperar el nombre canónico al reconstruir la tabla de agentes. Las variantes antiguas `Kyber-KeyGen` y `kyber_keygen` de las notas históricas y los flujos guardados corresponden a `LegacyBufferKeys` (`legacybufferkeys`). Resuélvelas antes de quitar la puntuación. Reserva `KyberKeyGen` (`kyberkeygen`) para los flujos de archivos ML-KEM y ML-DSA.
 
 **`AgentConfig.ready()` runs `Agent.objects.all().delete()` on EVERY startup** and
 rebuilds the table from the `agents/` folder listing (`agent/apps.py`, ~line 236).

@@ -82,7 +82,10 @@ class ConfiguredMCPTests(unittest.TestCase):
                     with patch.object(rag_config, 'self_modify_available', return_value=False):
                         loaded, prompt, path = rag_config.load_config_and_prompt(str(root))
                     self.assertEqual(loaded, expected)
-                    self.assertEqual(prompt, 'Answer {question}.')
+                    identity = rag_config.runtime_instance_context(str(root), expected)
+                    escaped = identity.replace('{', '{{').replace('}', '}}')
+                    self.assertEqual(prompt, 'Answer {question}.\n\n' + escaped)
+                    self.assertEqual(prompt.count('<instancia_tlamatini_spanish>'), 1)
                     self.assertEqual(Path(path), root / 'config.json')
 
     def test_path_guard_reads_bom_config_without_weakening_boundaries(self):

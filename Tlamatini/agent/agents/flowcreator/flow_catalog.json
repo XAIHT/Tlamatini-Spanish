@@ -1425,7 +1425,7 @@
       "aliases": [
         "flowcreator"
       ],
-      "purpose": "Diseña un workflow a partir de tu objetivo. Primero selecciona de entre los 87 tipos de agent instalados, luego usa sus instrucciones detalladas y los contratos actuales de configuración/conexión para producir un archivo .flw. Revisa las referencias, las ramas, los campos y los mapeos de Parametrizer antes de publicar, con reparación acotada para planes inválidos. El flow generado sigue siendo revisable antes de que lo corras; la cobertura del catálogo no garantiza que cada aplicación o servicio externo esté listo.",
+      "purpose": "Diseña un workflow a partir de tu objetivo. Primero selecciona de entre los 93 tipos de agent instalados, luego usa sus instrucciones detalladas y los contratos actuales de configuración/conexión para producir un archivo .flw. Revisa las referencias, las ramas, los campos y los mapeos de Parametrizer antes de publicar, con reparación acotada para planes inválidos. El flow generado sigue siendo revisable antes de que lo corras; la cobertura del catálogo no garantiza que cada aplicación o servicio externo esté listo.",
       "config_schema": {
         "flow_filename": "str",
         "prompt": "str",
@@ -2209,7 +2209,7 @@
       "aliases": [
         "kyber_cipher"
       ],
-      "purpose": "Cifra un buffer de texto plano con una key pública CRYSTALS-Kyber. Internamente usa **encapsulación** Kyber para derivar un secreto compartido y AES-256-CTR para cifrar el buffer; el agent registra la encapsulación, el IV y el texto cifrado en base64, todo cableado para que puedan pasarse a Kyber-DeCipher con Parametrizer.",
+      "purpose": "Codifica datos en el formato heredado mediante un flujo XOR derivado de SHAKE-256. Usa KyberEncryptor para el cifrado autenticado de archivos CMS.",
       "config_schema": {
         "kyber_variant": "str",
         "public_key": "str",
@@ -2253,7 +2253,7 @@
       "aliases": [
         "kyber_decipher"
       ],
-      "purpose": "El inverso de Kyber-Cipher. Descifra un texto cifrado en base64 usando la **key privada** CRYSTALS-Kyber correspondiente más la encapsulación y el IV que emitió Kyber-Cipher. Emite el texto plano recuperado en su log, listo para File-Creator u otro consumidor.",
+      "purpose": "Decodifica datos del formato heredado de Kyber-Cipher y registra el contenido en claro. Usa KyberDecryptor para archivos CMS.",
       "config_schema": {
         "kyber_variant": "str",
         "private_key": "str",
@@ -2292,20 +2292,343 @@
       "never_starts_targets": false,
       "special": ""
     },
-    "kyber_keygen": {
-      "display_name": "Kyber-KeyGen",
+    "kybercertissuer": {
+      "display_name": "KyberCertIssuer",
       "aliases": [
-        "kyber_keygen"
+        "kybercertissuer"
       ],
-      "purpose": "Genera un par de keys pública/privada post-cuántico CRYSTALS-Kyber en base64. Se admiten tres variantes: `kyber-512`, `kyber-768` (default), y `kyber-1024`. El output se registra en un bloque estructurado para que un Parametrizer posterior pueda enrutar las keys directamente a Kyber-Cipher y Kyber-DeCipher.",
+      "purpose": "Crea una CA raíz autofirmada con ML-DSA-87 o emite un certificado X.509 de firma ML-DSA-87 o de encapsulación ML-KEM-1024. Conserva intacto el almacén de confianza de Windows.",
       "config_schema": {
-        "kyber_variant": "str",
+        "action": "str",
+        "subject_public_key_path": "str",
+        "issuer_private_key_ref": "str",
+        "issuer_certificate_path": "str",
+        "common_name": "str",
+        "organization": "str",
+        "country": "str",
+        "validity_days": "int",
+        "dns_names": "list",
+        "email_addresses": "list",
+        "output_path": "str",
         "source_agents": "list",
         "target_agents": "list"
       },
       "output_fields": [
-        "public_key",
-        "private_key"
+        "status",
+        "success",
+        "operation",
+        "algorithm",
+        "output_path",
+        "public_key_path",
+        "private_key_ref",
+        "certificate_path",
+        "key_id",
+        "signature_valid",
+        "trusted",
+        "trust_status",
+        "bytes_processed",
+        "sha256",
+        "message",
+        "recipient_key_id",
+        "certificate_serial"
+      ],
+      "output_slots": {
+        "0": "target_agents"
+      },
+      "input_slots": {
+        "0": "source_agents"
+      },
+      "connection_fields": [
+        "source_agents",
+        "target_agents",
+        "output_agents",
+        "source_agent",
+        "target_agent",
+        "source_agent_1",
+        "source_agent_2",
+        "target_agents_a",
+        "target_agents_b",
+        "target_agents_l",
+        "target_agents_g"
+      ],
+      "no_input": false,
+      "no_output": false,
+      "singleton": false,
+      "long_running": false,
+      "never_starts_targets": false,
+      "special": ""
+    },
+    "kyberdecryptor": {
+      "display_name": "KyberDecryptor",
+      "aliases": [
+        "kyberdecryptor"
+      ],
+      "purpose": "Abre un sobre CMS con la clave privada ML-KEM-1024 protegida correspondiente. Solo escribe los datos recuperados en un archivo nuevo si la autenticación tiene éxito.",
+      "config_schema": {
+        "input_path": "str",
+        "private_key_ref": "str",
+        "output_path": "str",
+        "max_input_bytes": "int",
+        "source_agents": "list",
+        "target_agents": "list"
+      },
+      "output_fields": [
+        "status",
+        "success",
+        "operation",
+        "algorithm",
+        "output_path",
+        "public_key_path",
+        "private_key_ref",
+        "certificate_path",
+        "key_id",
+        "signature_valid",
+        "trusted",
+        "trust_status",
+        "bytes_processed",
+        "sha256",
+        "message",
+        "recipient_key_id",
+        "certificate_serial"
+      ],
+      "output_slots": {
+        "0": "target_agents"
+      },
+      "input_slots": {
+        "0": "source_agents"
+      },
+      "connection_fields": [
+        "source_agents",
+        "target_agents",
+        "output_agents",
+        "source_agent",
+        "target_agent",
+        "source_agent_1",
+        "source_agent_2",
+        "target_agents_a",
+        "target_agents_b",
+        "target_agents_l",
+        "target_agents_g"
+      ],
+      "no_input": false,
+      "no_output": false,
+      "singleton": false,
+      "long_running": false,
+      "never_starts_targets": false,
+      "special": ""
+    },
+    "kyberencryptor": {
+      "display_name": "KyberEncryptor",
+      "aliases": [
+        "kyberencryptor"
+      ],
+      "purpose": "Cifra un archivo para un destinatario ML-KEM-1024 mediante CMS AuthEnvelopedData, HKDF-SHA256, AES-256-KW y AES-256-GCM. Requiere una ruta de salida nueva.",
+      "config_schema": {
+        "input_path": "str",
+        "recipient_public_key_path": "str",
+        "recipient_certificate_path": "str",
+        "trusted_ca_path": "str",
+        "output_path": "str",
+        "max_input_bytes": "int",
+        "source_agents": "list",
+        "target_agents": "list"
+      },
+      "output_fields": [
+        "status",
+        "success",
+        "operation",
+        "algorithm",
+        "output_path",
+        "public_key_path",
+        "private_key_ref",
+        "certificate_path",
+        "key_id",
+        "signature_valid",
+        "trusted",
+        "trust_status",
+        "bytes_processed",
+        "sha256",
+        "message",
+        "recipient_key_id",
+        "certificate_serial"
+      ],
+      "output_slots": {
+        "0": "target_agents"
+      },
+      "input_slots": {
+        "0": "source_agents"
+      },
+      "connection_fields": [
+        "source_agents",
+        "target_agents",
+        "output_agents",
+        "source_agent",
+        "target_agent",
+        "source_agent_1",
+        "source_agent_2",
+        "target_agents_a",
+        "target_agents_b",
+        "target_agents_l",
+        "target_agents_g"
+      ],
+      "no_input": false,
+      "no_output": false,
+      "singleton": false,
+      "long_running": false,
+      "never_starts_targets": false,
+      "special": ""
+    },
+    "kyberkeygen": {
+      "display_name": "KyberKeyGen",
+      "aliases": [
+        "kyberkeygen"
+      ],
+      "purpose": "Genera un par de claves ML-KEM-1024 o ML-DSA-87. Devuelve las rutas de la clave pública PEM y de la privada PKCS#8 protegida con DPAPI para la cuenta actual de Windows.",
+      "config_schema": {
+        "key_type": "str",
+        "output_dir": "str",
+        "key_label": "str",
+        "source_agents": "list",
+        "target_agents": "list"
+      },
+      "output_fields": [
+        "status",
+        "success",
+        "operation",
+        "algorithm",
+        "output_path",
+        "public_key_path",
+        "private_key_ref",
+        "certificate_path",
+        "key_id",
+        "signature_valid",
+        "trusted",
+        "trust_status",
+        "bytes_processed",
+        "sha256",
+        "message",
+        "recipient_key_id",
+        "certificate_serial"
+      ],
+      "output_slots": {
+        "0": "target_agents"
+      },
+      "input_slots": {
+        "0": "source_agents"
+      },
+      "connection_fields": [
+        "source_agents",
+        "target_agents",
+        "output_agents",
+        "source_agent",
+        "target_agent",
+        "source_agent_1",
+        "source_agent_2",
+        "target_agents_a",
+        "target_agents_b",
+        "target_agents_l",
+        "target_agents_g"
+      ],
+      "no_input": false,
+      "no_output": false,
+      "singleton": false,
+      "long_running": false,
+      "never_starts_targets": false,
+      "special": ""
+    },
+    "kybersigner": {
+      "display_name": "KyberSigner",
+      "aliases": [
+        "kybersigner"
+      ],
+      "purpose": "Crea una firma CMS separada. ML-DSA-87 firma los atributos que contienen el resumen SHA-512 del archivo. Se puede incluir el certificado correspondiente del firmante.",
+      "config_schema": {
+        "input_path": "str",
+        "private_key_ref": "str",
+        "signer_certificate_path": "str",
+        "output_path": "str",
+        "max_input_bytes": "int",
+        "source_agents": "list",
+        "target_agents": "list"
+      },
+      "output_fields": [
+        "status",
+        "success",
+        "operation",
+        "algorithm",
+        "output_path",
+        "public_key_path",
+        "private_key_ref",
+        "certificate_path",
+        "key_id",
+        "signature_valid",
+        "trusted",
+        "trust_status",
+        "bytes_processed",
+        "sha256",
+        "message",
+        "recipient_key_id",
+        "certificate_serial"
+      ],
+      "output_slots": {
+        "0": "target_agents"
+      },
+      "input_slots": {
+        "0": "source_agents"
+      },
+      "connection_fields": [
+        "source_agents",
+        "target_agents",
+        "output_agents",
+        "source_agent",
+        "target_agent",
+        "source_agent_1",
+        "source_agent_2",
+        "target_agents_a",
+        "target_agents_b",
+        "target_agents_l",
+        "target_agents_g"
+      ],
+      "no_input": false,
+      "no_output": false,
+      "singleton": false,
+      "long_running": false,
+      "never_starts_targets": false,
+      "special": ""
+    },
+    "kyberverifsign": {
+      "display_name": "KyberVerifSign",
+      "aliases": [
+        "kyberverifsign"
+      ],
+      "purpose": "Verifica el archivo original y la firma CMS separada ML-DSA-87. Informa por separado sobre la validez de la firma y la confianza en una CA raíz explícita. No modifica archivos.",
+      "config_schema": {
+        "input_path": "str",
+        "signature_path": "str",
+        "public_key_path": "str",
+        "trusted_ca_path": "str",
+        "max_input_bytes": "int",
+        "source_agents": "list",
+        "target_agents": "list"
+      },
+      "output_fields": [
+        "status",
+        "success",
+        "operation",
+        "algorithm",
+        "output_path",
+        "public_key_path",
+        "private_key_ref",
+        "certificate_path",
+        "key_id",
+        "signature_valid",
+        "trusted",
+        "trust_status",
+        "bytes_processed",
+        "sha256",
+        "message",
+        "recipient_key_id",
+        "certificate_serial"
       ],
       "output_slots": {
         "0": "target_agents"
@@ -2428,6 +2751,47 @@
         "style_mode",
         "style_count",
         "response_body"
+      ],
+      "output_slots": {
+        "0": "target_agents"
+      },
+      "input_slots": {
+        "0": "source_agents"
+      },
+      "connection_fields": [
+        "source_agents",
+        "target_agents",
+        "output_agents",
+        "source_agent",
+        "target_agent",
+        "source_agent_1",
+        "source_agent_2",
+        "target_agents_a",
+        "target_agents_b",
+        "target_agents_l",
+        "target_agents_g"
+      ],
+      "no_input": false,
+      "no_output": false,
+      "singleton": false,
+      "long_running": false,
+      "never_starts_targets": false,
+      "special": ""
+    },
+    "legacybufferkeys": {
+      "display_name": "LegacyBufferKeys",
+      "aliases": [
+        "legacybufferkeys"
+      ],
+      "purpose": "Genera un par de claves en el formato Base64 heredado. Mantén el registro en privado porque contiene la clave privada. Usa KyberKeyGen para ML-KEM-1024 y ML-DSA-87.",
+      "config_schema": {
+        "kyber_variant": "str",
+        "source_agents": "list",
+        "target_agents": "list"
+      },
+      "output_fields": [
+        "public_key",
+        "private_key"
       ],
       "output_slots": {
         "0": "target_agents"
@@ -4524,7 +4888,7 @@
       "aliases": [
         "unrealer"
       ],
-      "purpose": "Maneja una instancia del editor de Unreal Engine 5 a través del protocolo TCP del plugin Unreal MCP (default 127.0.0.1:55557 — el plugin ya debe estar corriendo dentro de UE5; el agent no inicia el motor). Envía un comando JSON por ejecución (`{\"type\": <command>, \"params\": {...}}`) y captura la respuesta completa de Unreal en un bloque `INI_SECTION_UNREALER` para que Parametrizer pueda enrutar campos específicos a los agents posteriores. Reenvía cualquier comando que exponga el build del plugin conectado; la superficie extendida de Unreal MCP son 53 comandos en nueve categorías: manipulación de actores incl. `focus_viewport` y `take_screenshot` (observa-tu-cambio), creación/edición de Blueprints incl. `set_pawn_properties`, cableado del node-graph de Blueprints incl. `find_blueprint_nodes`, mapeos de input, construcción de widgets UMG, **system** (`execute_python` — la escotilla de escape universal dentro del editor — más `execute_console_command`, `get_class_info`, `list_assets`), **level/world** (`open_level` / `save_current_level` / `save_all` / `new_level` / `get_current_level`), **asset** (`import_asset` / `duplicate_asset` / `rename_asset` / `delete_asset` / `save_asset` / `create_folder`), y **material** (`create_material` / `create_material_instance` / `set_material_parameter` / `assign_material`). El build/cook/test headless queda fuera de alcance (eso necesita UnrealEditor-Cmd, no este socket del editor). La contraparte en el canvas visual del tool envuelto de Multi-Turn `chat_agent_unrealer` — misma superficie de comandos, misma forma de respuesta, totalmente desatendido y encadenable a través de Parametrizer. El plugin recomendado para instalar es el propio fork extendido de Unreal MCP de Tlamatini — el Unreal Engine MCP modificado específicamente para este sistema — en https://github.com/XAIHT/XaihtUnrealEngineMCP.git (construido sobre el upstream https://github.com/chongdashu/unreal-mcp; trae la superficie completa de 53 comandos). Ese mismo repo TAMBIÉN trae `scaffold_unreal_project.py`, que genera un proyecto C++ de **UE 5.8** listo para abrir y para compilar (UnrealMCP precableado, solución de **Visual Studio 2026** generada) a partir de sólo un nombre de proyecto + directorio — guiado por la entrada `prompt-106` del Catálogo de prompts.",
+      "purpose": "Maneja una instancia del editor de Unreal Engine 5 a través del protocolo TCP del plugin Unreal MCP (default 127.0.0.1:55557 — el plugin ya debe estar corriendo dentro de UE5; el agent no inicia el motor). Envía un comando JSON por ejecución (`{\"type\": <command>, \"params\": {...}}`) y captura la respuesta completa de Unreal en un bloque `INI_SECTION_UNREALER` para que Parametrizer pueda enrutar campos específicos a los agents posteriores. Reenvía cualquier comando que exponga el build del plugin conectado; la superficie extendida de Unreal MCP son 53 comandos en nueve categorías: manipulación de actores incl. `focus_viewport` y `take_screenshot` (observa-tu-cambio), creación/edición de Blueprints incl. `set_pawn_properties`, cableado del node-graph de Blueprints incl. `find_blueprint_nodes`, mapeos de input, construcción de widgets UMG, **system** (`execute_python` — la escotilla de escape universal dentro del editor — más `execute_console_command`, `get_class_info`, `list_assets`), **level/world** (`open_level` / `save_current_level` / `save_all` / `new_level` / `get_current_level`), **asset** (`import_asset` / `duplicate_asset` / `rename_asset` / `delete_asset` / `save_asset` / `create_folder`), y **material** (`create_material` / `create_material_instance` / `set_material_parameter` / `assign_material`). El build/cook/test headless queda fuera de alcance (eso necesita UnrealEditor-Cmd, no este socket del editor). La contraparte en el canvas visual del tool envuelto de Multi-Turn `chat_agent_unrealer` — misma superficie de comandos, misma forma de respuesta, totalmente desatendido y encadenable a través de Parametrizer. El plugin recomendado para instalar es el propio fork extendido de Unreal MCP de Tlamatini — el Unreal Engine MCP modificado específicamente para este sistema — en https://github.com/XAIHT/XaihtUnrealEngineMCP.git (construido sobre el upstream https://github.com/chongdashu/unreal-mcp; trae la superficie completa de 53 comandos). Ese mismo repo TAMBIÉN trae `scaffold_unreal_project.py`, que genera un proyecto C++ de **UE 5.8** listo para abrir y para compilar (UnrealMCP precableado, solución de **Visual Studio 2026** generada) a partir de sólo un nombre de proyecto + directorio — guiado por la entrada `prompt-56` del Catálogo de prompts.",
       "config_schema": {
         "host": "str",
         "port": "int",

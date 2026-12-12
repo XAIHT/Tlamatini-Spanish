@@ -8,7 +8,7 @@
 -->
 # Tlamatini — Gotchas, Build/Lint, Roadmap, Work Style
 
-> Última versión publicada: **[v1.105.1](../changes/2026-12-09-v1.105.1.md)**.
+> Última versión publicada: **[v2.0.0](../changes/2026-12-12-v2.0.0.md)**.
 
 ## Modo de voz: fallos que hay que evitar (la compuerta de sonido, v1.105.1)
 
@@ -270,6 +270,10 @@ restore editing without calling the form or avatar processing acknowledgment.
 Use whole shared border tokens and explicit secondary backgrounds for all Mic
 buttons; unset backgrounds produced white buttons with white text. Outside
 clicks must not discard settings. Source/static collection must stay in sync.
+
+## Operaciones criptográficas locales
+
+ML-KEM-1024 establece un secreto compartido. ML-DSA-87 firma archivos y certificados. Una firma puede ser válida aunque falle la comprobación de confianza. Consulta la [tabla de decisiones](../post-quantum-agents.md) antes de usar el resultado en un flujo. Si cambias `kyberkeygen/pqc_backend.py`, compara las seis copias con `scripts/sync_pqc_backend.py --check` y ejecuta `scripts/run_pqc_regressions.py` desde una consola verificada en primer plano.
 
 ## Models and frozen runtime preparation (2026-09-20)
 

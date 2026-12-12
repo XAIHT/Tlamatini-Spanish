@@ -1,0 +1,9 @@
+# KyberDecryptor Agent Configuration
+# Las rutas deben ser absolutas y explicitas. Nunca se sobrescriben archivos.
+# Las claves privadas se indican mediante referencias protegidas, nunca su contenido.
+input_path: ""
+private_key_ref: ""
+output_path: ""
+max_input_bytes: 68157440
+source_agents: []
+target_agents: []

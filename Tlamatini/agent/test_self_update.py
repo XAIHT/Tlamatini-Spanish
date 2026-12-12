@@ -72,7 +72,7 @@ class CheckForUpdateTests(unittest.TestCase):
     _RELEASE = {
         "tag_name": "v1.19.5",
         "name": "Tlamatini v1.19.5 Win11x64",
-        "html_url": "https://github.com/XAIHT/Tlamatini/releases/tag/v1.19.5",
+        "html_url": "https://github.com/XAIHT/Tlamatini-Spanish/releases/tag/v1.19.5",
         "body": "Release notes here.",
         "assets": [{
             "name": "Tlamatini_Release_v1.19.5_win11x64.zip",
@@ -80,6 +80,15 @@ class CheckForUpdateTests(unittest.TestCase):
             "size": 1347004856,
         }],
     }
+
+    def test_release_feed_and_help_link_use_this_edition(self):
+        self.assertEqual(self_update.GITHUB_API_LATEST,
+                         "https://api.github.com/repos/XAIHT/Tlamatini-Spanish/releases/latest")
+        self.assertEqual(self_update.RELEASES_PAGE, "https://github.com/XAIHT/Tlamatini-Spanish/releases")
+        self.assertIn("XAIHT/Tlamatini-Spanish``", self_update.__doc__)
+        knowledge = os.path.join(os.path.dirname(__file__), "Tlamatini.md")
+        with open(knowledge, encoding="utf-8") as stream:
+            self.assertIn("`XAIHT/Tlamatini-Spanish`", stream.read())
 
     def test_update_available_when_remote_is_newer(self):
         with mock.patch.object(self_update, "_github_latest", return_value=self._RELEASE), \

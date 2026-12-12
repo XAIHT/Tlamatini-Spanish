@@ -286,6 +286,21 @@ def wizard_section(section):
 
 def release_sections(section, facts):
     return [
+        section("release200", f"PUBLICADO · v{facts['version']}", "Protege archivos y borradores",
+                "Elige una de las tarjetas 132 a 137 para trabajar con archivos y firmas.",
+                body=[
+                    "KyberKeyGen genera pares distintos para cifrado y firma. KyberEncryptor y KyberDecryptor "
+                    "trabajan con archivos. KyberSigner y KyberVerifSign permiten firmar y verificar. "
+                    "KyberCertIssuer emite certificados privados.",
+                    "Los flujos anteriores se abren con LegacyBufferKeys. Para búferes antiguos cambia las llamadas "
+                    "directas a legacybufferkeys en MCP y a chat_agent_legacybufferkeys en el chat. "
+                    "En Canvas, usa Guardar como para conservar un borrador si otra aplicación modificó el archivo.",
+                ], deck_points=[
+                    ("Cifrado", "Genera un par ML-KEM-1024 para proteger archivos."),
+                    ("Firmas", "Usa otro par ML-DSA-87 para firmar y verificar."),
+                    ("Migración", "Usa LegacyBufferKeys con búferes anteriores."),
+                    ("Canvas", "Guarda una copia si el archivo cambió en disco."),
+                ]),
         section("release11050_soundgate", f"PUBLICADO · v{facts['version']}", "El modo de voz espera a que termines",
                 "Pasados 5 segundos de habla, solo el silencio de la compuerta de sonido termina el turno.",
                 body=[

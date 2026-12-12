@@ -8,7 +8,7 @@
 -->
 # Tlamatini — Architecture & Core Systems
 
-> Última versión publicada: **[v1.105.1](../changes/2026-12-09-v1.105.1.md)**.
+> Última versión publicada: **[v2.0.0](../changes/2026-12-12-v2.0.0.md)**.
 
 ## Modo de voz — la compuerta de sonido para peticiones largas (v1.105.1)
 
@@ -698,6 +698,10 @@ Key rules:
 
 ---
 
+## Catálogo de prompts
+
+El [Catálogo de prompts](../prompt-catalog.md) parte de 133 registros `Prompt`. La vista excluye los dos ocultos y ordena los 131 restantes por categoría, rango e identificador. `tools_dialog.js` deduce los modos del texto seleccionado. La migración `0231_compact_prompt_catalog` usa `agent/prompt_catalog_v1.py` y exige una coincidencia exacta del texto anterior para conservar las ediciones locales. Mantén ambos archivos intactos para que la migración se pueda reproducir. La migración `0232_catalog_guard_corrections` aplica las correcciones de herramientas y modos solo cuando coincide el texto distribuido. Conserva `agent/prompt_catalog_v2.py` junto con la primera versión y las dos migraciones. Comprueba las rutas desde una consola en primer plano con `python/python.exe -u scripts/prompt_catalog_routes.py`.
+
 ## Self-Knowledge & Self-Modification (2026-05-25)
 
 Two related capabilities let Tlamatini describe — and potentially rewrite — herself.
@@ -764,7 +768,7 @@ So XAIHT **companion apps** (e.g. **Tlamatini-FlowPills**) can find Tlamatini's 
 - **Agents manifest** `<agents_root>\_tlamatini_agents_manifest.json` — complete templates only (`<type>.py` + `config.yaml`; `pools`/`__pycache__` excluded), each with `sha256`. Generated at build (`build.py`) and refreshed on launch: **every complete agent file body is hashed on each background check** and the manifest is **rewritten only when meaningful content differs** (the volatile `generated_at` alone never rewrites; an edit to any agent file refreshes its `sha256`). `read_manifest` reads `utf-8-sig` (BOM-tolerant). Gitignored in source mode.
 - **Preserved marker** `<install>\agents\.tlamatini-preserved-agents.json` — left by `uninstall.py` when it preserves `agents/`; the discovery key is intentionally **kept** so companion apps still find the preserved agents.
 
-Contract (do NOT weaken): HKCU only, never admin, every writer fail-open, read-only w.r.t. Tlamatini **except our own manifest file + our own registry key**. Implements `Tlamatini-FlowPills-Lookup.md` §15 (PROP-001…004). Full contract + companion lookup sequence: `docs/companion-app-discovery.md`.
+Contract (do NOT weaken): HKCU only, never admin, every writer fail-open, read-only w.r.t. Tlamatini **except our own manifest file + our own registry key**. Implements `Tlamatini-FlowPills-Lookup.md` `15 (PROP-001…004). Full contract + companion lookup sequence: `docs/companion-app-discovery.md`.
 
 ---
 
@@ -807,7 +811,7 @@ startup must not pass its return value to `asyncio.run`.
 - Defined in `tools.py` as synchronous `@tool` functions
 - Returned by `get_mcp_tools()` (misnamed - returns LangChain tools, NOT MCP services)
 - Only active when unified-agent chain is selected
-- Includes 21 direct/module tools, 68 wrapped chat-agent launchers (see `chat_agent_registry.WRAPPED_CHAT_AGENT_SPECS`), 12 ACPX/Skill tools, and 10 External-MCP supervisors for **111 built-ins** before dynamic `ext__*` remotes. The wrapped set includes `chat_agent_flowcreator`, PDFer, LaTeXer, and the media playback pair.
+- El catálogo local del chat contiene **117 herramientas integradas** antes de añadir las `ext__*`. Incluye 21 herramientas directas o de módulos, 74 que ejecutan agentes, 12 de ACPX y habilidades y 10 de supervisión de MCP externos. Los seis [agentes de archivos poscuánticos](../post-quantum-agents.md) usan `chat_agent_registry.WRAPPED_CHAT_AGENT_SPECS` y el motor criptográfico local. El [conector stdio](../../TLAMATINI_MCP.md) descubre las plantillas por separado.
 - Googler tool must run Playwright inside a `ThreadPoolExecutor` — `sync_playwright()` is incompatible with Django Channels' running event loop
 
 ---
@@ -864,7 +868,7 @@ Defence 1 is what the user *sees* (the window keeps scrolling). Defence 2 is wha
 "console_quick_edit": false     // SHIPPED value. Frozen-only. Copy with right-click ▸ Mark.
 ```
 
-⚠️ **Shipped value `false`; code fallback `true`** — two different defaults, both deliberate. The shipped config clears QuickEdit; a **missing or malformed** key makes **no Windows API call at all**, so a broken config can never stop startup. It shipped `true` for one day and produced the exact hang-looking symptom the change exists to remove (§ `recent-fixes.md` 2026-09-10).
+⚠️ **Shipped value `false`; code fallback `true`** — two different defaults, both deliberate. The shipped config clears QuickEdit; a **missing or malformed** key makes **no Windows API call at all**, so a broken config can never stop startup. It shipped `true` for one day and produced the exact hang-looking symptom the change exists to remove (` `recent-fixes.md` 2026-09-10).
 
 **Contracts that must NOT be weakened:**
 
@@ -976,7 +980,7 @@ Every chat card has a **Drop** button beside Copy (`agent_page_chat.js`). After 
 
 Mouser now resolves explicit physical, window and screenshot coordinates; Keyboarder binds Unicode/key delivery to a verified window; Shoter publishes capture geometry. `input_sent` is delivery evidence, not application success, and a failed or interrupted input segment must be observed before replay.
 
-Parametrizer derives its parser registry from current contracts and validates complete typed mappings. FlowCreator selects from all 87 installed agents and validates the generated graph before publishing; FlowHypervisor separates execution, kill and observation relationships and uses current desktop receipts/timing. GUI-Manager remains design only.
+Parametrizer derives its parser registry from current contracts and validates complete typed mappings. FlowCreator selects from all 93 installed agents and validates the generated graph before publishing; FlowHypervisor separates execution, kill and observation relationships and uses current desktop receipts/timing. GUI-Manager remains design only.
 
 See [configuration, examples and limitations](../desktop-input-and-flow-contracts.md), the [complete generated coverage inventory](../agent-coverage.md), and the [GUI-Manager design](../GUI-Manager-design.md).
 

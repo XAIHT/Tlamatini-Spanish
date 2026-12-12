@@ -629,12 +629,13 @@ const _DISPLAY_TO_CANONICAL = {
     'Summarize Text':   'Summarizer',
     'Move File':        'Mover',
     'Kyber Deciph':     'Kyber-DeCipher',
-    'Kyber Keygen':     'Kyber-KeyGen',
     'Kyber Cipher':     'Kyber-Cipher',
 };
 
 /** Resolve a display name to the canonical DB agent name. */
 function _canonicalAgentName(displayName) {
+    // Earlier tool reports used a separator. The standard launcher never has one.
+    if (/^kyber[-_ ]keygen$/i.test(String(displayName || '').trim())) return 'LegacyBufferKeys';
     return _DISPLAY_TO_CANONICAL[displayName] || displayName;
 }
 
@@ -675,7 +676,11 @@ function _agentNameKey(name) {
 /** Build a normalized-key -> exact-registry-name Map from a registry Set. */
 function _buildRegistryKeyMap(registrySet) {
     const map = new Map();
-    registrySet.forEach(name => { map.set(_agentNameKey(name), name); });
+    registrySet.forEach(name => {
+        const key = _agentNameKey(name);
+        // An ambiguous compatibility spelling must not pick another agent.
+        map.set(key, map.has(key) ? null : name);
+    });
     return map;
 }
 
@@ -688,6 +693,12 @@ function _buildRegistryKeyMap(registrySet) {
 function _resolveCanonicalAgentName(displayName, registrySet, registryKeyMap) {
     const aliased = _canonicalAgentName(displayName);   // explicit alias first
     if (registrySet.has(aliased)) return aliased;
+    const exactKey = String(aliased || '').trim().toLowerCase();
+    for (const name of registrySet) {
+        if (name.toLowerCase() === exactKey) return name;
+    }
+    // Never use approximate punctuation to cross a cryptographic format boundary.
+    if (aliased === 'LegacyBufferKeys' || _agentNameKey(aliased) === 'kyberkeygen') return null;
     const aliasKey = _agentNameKey(aliased);
     if (registryKeyMap.has(aliasKey)) return registryKeyMap.get(aliasKey);
     const rawKey = _agentNameKey(displayName);
@@ -2150,10 +2161,79 @@ function _mapToolArgsToAgentConfig(canonicalName, rawArgs, _toolName) {
             config.files_to_delete = [delTarget];
         }
 
-    // ── Kyber-KeyGen ─────────────────────────────────────────────────
-    } else if (lower === 'kyber-keygen') {
+    // ── Standardized PQC agents ───────────────────────────────────────
+    } else if (lower === 'kyberkeygen') {
+        set('key_type', pairs.key_type);
+        set('output_dir', pairs.output_dir);
+        set('key_label', pairs.key_label);
+    } else if (lower === 'kyberencryptor') {
+        set('input_path', pairs.input_path);
+        set('recipient_public_key_path', pairs.recipient_public_key_path);
+        set('recipient_certificate_path', pairs.recipient_certificate_path);
+        set('trusted_ca_path', pairs.trusted_ca_path);
+        set('output_path', pairs.output_path);
+        if (pairs.max_input_bytes !== undefined && pairs.max_input_bytes !== '') {
+            const number = Number(pairs.max_input_bytes);
+            set('max_input_bytes', Number.isSafeInteger(number) ? number : pairs.max_input_bytes);
+        }
+    } else if (lower === 'kyberdecryptor') {
+        set('input_path', pairs.input_path);
+        set('private_key_ref', pairs.private_key_ref);
+        set('output_path', pairs.output_path);
+        if (pairs.max_input_bytes !== undefined && pairs.max_input_bytes !== '') {
+            const number = Number(pairs.max_input_bytes);
+            set('max_input_bytes', Number.isSafeInteger(number) ? number : pairs.max_input_bytes);
+        }
+    } else if (lower === 'kybersigner') {
+        set('input_path', pairs.input_path);
+        set('private_key_ref', pairs.private_key_ref);
+        set('signer_certificate_path', pairs.signer_certificate_path);
+        set('output_path', pairs.output_path);
+        if (pairs.max_input_bytes !== undefined && pairs.max_input_bytes !== '') {
+            const number = Number(pairs.max_input_bytes);
+            set('max_input_bytes', Number.isSafeInteger(number) ? number : pairs.max_input_bytes);
+        }
+    } else if (lower === 'kyberverifsign') {
+        set('input_path', pairs.input_path);
+        set('signature_path', pairs.signature_path);
+        set('public_key_path', pairs.public_key_path);
+        set('trusted_ca_path', pairs.trusted_ca_path);
+        if (pairs.max_input_bytes !== undefined && pairs.max_input_bytes !== '') {
+            const number = Number(pairs.max_input_bytes);
+            set('max_input_bytes', Number.isSafeInteger(number) ? number : pairs.max_input_bytes);
+        }
+    } else if (lower === 'kybercertissuer') {
+        set('action', pairs.action);
+        set('subject_public_key_path', pairs.subject_public_key_path);
+        set('issuer_private_key_ref', pairs.issuer_private_key_ref);
+        set('issuer_certificate_path', pairs.issuer_certificate_path);
+        set('common_name', pairs.common_name);
+        set('organization', pairs.organization);
+        set('country', pairs.country);
+        if (pairs.validity_days !== undefined && pairs.validity_days !== '') {
+            const number = Number(pairs.validity_days);
+            set('validity_days', Number.isSafeInteger(number) ? number : pairs.validity_days);
+        }
+        if (pairs.dns_names !== undefined && pairs.dns_names !== '') {
+            try {
+                config.dns_names = Array.isArray(pairs.dns_names)
+                    ? pairs.dns_names : JSON.parse(pairs.dns_names);
+            } catch (_e) {
+                set('dns_names', pairs.dns_names);
+            }
+        }
+        if (pairs.email_addresses !== undefined && pairs.email_addresses !== '') {
+            try {
+                config.email_addresses = Array.isArray(pairs.email_addresses)
+                    ? pairs.email_addresses : JSON.parse(pairs.email_addresses);
+            } catch (_e) {
+                set('email_addresses', pairs.email_addresses);
+            }
+        }
+        set('output_path', pairs.output_path);
+
+    } else if (lower === 'legacybufferkeys') {
         set('kyber_variant', pairs.kyber_variant);
-        set('output_directory', pairs.output_directory);
 
     // ── Kyber-Cipher ─────────────────────────────────────────────────
     } else if (lower === 'kyber-cipher') {
@@ -2353,7 +2433,7 @@ function _parseKeyValuePairs(str) {
 /**
  * Convert an agent display name to its pool-folder base name (no cardinal).
  * e.g. "File Creator" → "file_creator", "Executer" → "executer",
- *      "Kyber-KeyGen" → "kyber_keygen"
+ *      "LegacyBufferKeys" → "legacybufferkeys"
  *
  * Pool folders on disk always carry a trailing ``_<N>`` cardinal assigned
  * by the .flw loader's counter, so callers that need an actual target
@@ -2375,6 +2455,12 @@ function _toPoolName(displayName) {
  */
 function _agentPurpose(canonicalName) {
     const purposes = {
+        "KyberKeyGen": "Generacion de claves ML-KEM-1024 / ML-DSA-87 con referencias privadas protegidas",
+        "KyberEncryptor": "Cifrado de archivos CMS con ML-KEM-1024 y AES-256-GCM",
+        "KyberDecryptor": "Descifrado autenticado de archivos CMS con ML-KEM-1024",
+        "KyberSigner": "Firmas CMS separadas de archivos con ML-DSA-87",
+        "KyberVerifSign": "Verificacion ML-DSA-87 y confianza informada por separado",
+        "KyberCertIssuer": "Emision de certificados X.509 raiz y hoja con ML-DSA-87",
         'Starter': 'Punto de entrada; lanza los primeros agents',
         'Ender': 'Termina todos los agents; lanza los Cleaners',
         'Executer': 'Comandos de shell',
@@ -2411,7 +2497,7 @@ function _agentPurpose(canonicalName) {
         'Monitor Netstat': 'Monitor de puertos de red con LLM',
         'Parametrizer': 'Mapea el output estructurado entre agents',
         'J-Decompiler': 'Descompilación de JAR/WAR',
-        'Kyber-KeyGen': 'Generación de pares de llaves poscuánticas',
+        'LegacyBufferKeys': 'Pares de claves antiguos para Kyber-Cipher y Kyber-DeCipher',
         'Kyber-Cipher': 'Cifrado poscuántico',
         'Kyber-DeCipher': 'Descifrado poscuántico',
         'Deleter': 'Eliminación de archivos',

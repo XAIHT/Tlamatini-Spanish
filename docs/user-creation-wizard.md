@@ -1,7 +1,7 @@
 <!-- Tlamatini Author Banner — Created by Angela López Mendoza · @angelahack1 -->
 # Crear una cuenta administrativa en Tlamatini-Spanish
 
-> Última versión publicada: **[v1.105.1](changes/2026-12-09-v1.105.1.md)**.
+> Última versión publicada: **[v2.0.0](changes/2026-12-12-v2.0.0.md)**.
 
 El asistente integrado abre la consola real de cuentas de Django de esta
 instancia. Devuelve el control al chat mientras introduces los datos. La
@@ -10,8 +10,7 @@ no demuestra que la cuenta ya exista.
 
 ## Uso desde el catálogo
 
-1. Abre **Catálogo de prompts**, elige la primera tarjeta de creación de cuentas
-   y escribe el nombre deseado. Mantén Multi-Turn, Exec report y Paso a paso.
+1. En el [Catálogo de prompts](prompt-catalog.md), elige la tarjeta **1**. Escribe solo el nombre de usuario en el borrador. Comprueba **Multi-Turn**, **Exec report** y **Paso a paso** antes de enviarlo.
 2. Envía la tarjeta. Con el nombre disponible, el asistente abre la consola en
    el mismo turno. Si falta el nombre o es inválido, lo solicita y admite tu
    corrección sin enviar ese intercambio a un modelo.

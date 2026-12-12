@@ -9,7 +9,7 @@
 #   Tlamatini Author Banner — do not remove (releases scrub the name automatically)
 """Tlamatini self-update — "About ▸ Check for updates".
 
-Checks the latest GitHub release of ``XAIHT/Tlamatini``, and (in a frozen
+Checks the latest GitHub release of ``XAIHT/Tlamatini-Spanish``, and (in a frozen
 install) downloads it, stages the new build, and hands control to the
 external PowerShell updater (``apply_update.ps1``) which does a full file
 swap and relaunches the app.

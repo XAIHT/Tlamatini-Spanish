@@ -1,6 +1,6 @@
 # Atlas de arquitectura: regenerar `Tlamatini-Architecture.pdf`
 
-> Última versión publicada: **[v1.105.1](../../docs/changes/2026-12-09-v1.105.1.md)**.
+> Última versión publicada: **[v2.0.0](../../docs/changes/2026-12-12-v2.0.0.md)**.
 
 `Tlamatini-Architecture.pdf`, en la raíz del repositorio, es un atlas de
 arquitectura en hojas A3. **Cada archivo de aplicación de su inventario declarado**
@@ -19,12 +19,13 @@ python scripts/architecture_atlas/build_architecture_pdf.py
 ```
 
 El inventario incluye todas las rutas devueltas por `git ls-files`, incluido el
-historial de migraciones. Durante el trabajo de documentación también incluye
-estas rutas exactas del Canvas cuando existen como archivos nuevos no ignorados:
+historial de migraciones. El generador y el verificador también incluyen los archivos nuevos
+declarados en [source_inventory.py](source_inventory.py). La lista cubre el Canvas,
+las seis plantillas poscuánticas, sus migraciones, documentación y pruebas.
+El catálogo distingue `LegacyBufferKeys` de `KyberKeyGen`. El atlas sigue las rutas nuevas en el
+árbol de trabajo y el apéndice del dosier conserva el índice exacto de Git.
 
-- `Tlamatini/agent/canvas_documents_context.py`
-- `Tlamatini/agent/static/agent/css/canvas_tabs.css`
-- `Tlamatini/agent/static/agent/js/agent_page_canvas_tabs.js`
+Las entradas del [Catálogo de prompts](../../docs/prompt-catalog.md) cubren las dos versiones del texto, las migraciones 0231 y 0232, las pruebas de enrutamiento y componentes, y los lanzadores de Python para Django y Chrome. Regenera el atlas después de cambiar el catálogo.
 
 La portada y el informe indican cuántos archivos se agregaron. Una vez
 versionados, aparecen una sola vez. Otros archivos sin seguimiento, cachés y
@@ -78,7 +79,7 @@ Reescribe `tlamatini_app_summary.pdf` y
 `Tlamatini_eXtended_Artificial_Intelligence_Humanly_Tempered.pptx`. Sus capítulos
 compartidos mantienen alineado el comportamiento del Canvas de la versión
 1.97.0. El dossier inventaría archivos versionados y todas las incorporaciones
-no ignoradas; su alcance es más amplio que las tres incorporaciones explícitas
+no ignoradas; su alcance es más amplio que las incorporaciones explícitas
 del atlas. Informes, inventarios e imágenes quedan en
 `build/documentation_refresh`; los intermedios del atlas, en `Temp/architecture`.
 

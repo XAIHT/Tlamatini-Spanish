@@ -27,7 +27,11 @@ class CatalogExecutionParityTests(TestCase):
                     expected = expected.replace(retired, replacement)
                 if number == 1:
                     expected = wizard_upgrade.WIZARD_PROMPT
-                self.assertEqual(Prompt.objects.get(pk=number).promptContent, expected)
+                from agent.prompt_catalog_v2 import REVISIONS, revised
+                card = Prompt.objects.get(pk=number)
+                if not card.hidden:
+                    expected = revised(expected, REVISIONS[card.category, card.sort_rank])
+                self.assertEqual(card.promptContent, expected)
                 self.assertIn('aunque una lista agrupe varias llamadas', old)
                 self.assertNotIn('aunque una lista agrupe varias llamadas', new)
                 self.assertIn('No añadas confirmaciones entre llamadas', new)

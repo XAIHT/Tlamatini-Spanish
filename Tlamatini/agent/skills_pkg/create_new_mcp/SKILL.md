@@ -1,6 +1,6 @@
 ---
 name: create-new-mcp
-description: The authoritative reference for adding a NEW tool, MCP context provider, or BOTH to Tlamatini. READ THIS BEFORE registering a `@tool` in `tools.py`, before creating an `mcp_*_server.py` + `chain_*_lcel.py` pair, before seeding a `Tool` or `Mcp` row in a migration, before extending `factory.py`, or before touching the MCP/Tool checkboxes. Covers the three classes (tool-only / MCP-backed context provider / both), the tool-vs-MCP terminology distinction (`get_mcp_tools()` returns LangChain tools, NOT MCP services), and the known hardcoded assumptions in `factory.py` and the frontend.
+description: Elige la integración de Tlamatini para herramientas directas, agentes de flujo desde el chat, proveedores de contexto MCP, servidores externos o habilidades. Verifica los controles Tool y Agent, modo Compacto, Exec Report y descubrimiento stdio.
 metadata:
   openclaw:
     emoji: "🧩"
@@ -39,15 +39,23 @@ metadata:
         - "tools.py"
         - "factory.py"
         - "mcp checkbox"
+        - "crear herramienta"
+        - "nuevo mcp"
+        - "herramienta de chat"
+        - "wrapped chat agent"
+        - "chat_agent_"
       file_globs:
         - "Tlamatini/agent/tools.py"
+        - "Tlamatini/agent/chat_agent_registry.py"
+        - "tlamatini_mcp_server.py"
         - "Tlamatini/agent/mcp_*_server.py"
         - "Tlamatini/agent/mcp_*_client.py"
         - "Tlamatini/agent/rag/chains/*.py"
         - "Tlamatini/agent/rag/chain_*_lcel.py"
         - "Tlamatini/agent/rag/factory.py"
-        - "Tlamatini/agent/migrations/00*_*tool*.py"
-        - "Tlamatini/agent/migrations/00*_*mcp*.py"
+        - "Tlamatini/agent/migrations/[0-9]*_*tool*.py"
+        - "Tlamatini/agent/migrations/[0-9]*_*mcp*.py"
+        - "Tlamatini/agent/migrations/[0-9]*_post_quantum_agents.py"
 ---
 <!--
 ═══════════════════════════════════════════════════════════════════
@@ -58,90 +66,51 @@ metadata:
 ═══════════════════════════════════════════════════════════════════
 -->
 
-# Create New MCP / Tool — canonical reference
+# Crear una herramienta o un proveedor MCP
 
-> Última versión publicada: **[v1.105.1](../../../../docs/changes/2026-12-09-v1.105.1.md)**.
+> Última versión publicada: **[v2.0.0](../../../../docs/changes/2026-12-12-v2.0.0.md)**.
 
 
 > **HEADLESS IS FORBIDDEN. VISIBLE FOREGROUND EXECUTION ONLY.** Every command, automated test, diagnostic, script, build, agent and browser must run in a visible foreground window on Angela's real desktop. Use forked CMD/PowerShell windows, `execute_forked_window: true`, and `headless: false`. Monitor live; if visibility cannot be confirmed, do not run. Read the [mandatory execution policy](../../../../TestsVisiblesAndVisibleExecutionFromClaude2Codex.md).
 
-The full, ground-truth procedure for adding a tool, an MCP context provider, or both lives at:
+Empieza por la [guía canónica](../../../.mcps/create_new_mcp.md). `get_mcp_tools()` devuelve herramientas LangChain para el agente unificado. Elige la integración que corresponde al trabajo.
 
-```
-Tlamatini/.mcps/create_new_mcp.md
-```
+## Agente de flujo invocado desde el chat
 
-## First decision — classify the request before writing anything
+Usa una copia aislada de la plantilla si la operación pertenece a un agente de flujo. Para una plantilla nueva, sigue `create-new-agent`. En `agent/chat_agent_registry.py` agrega un `ChatWrappedAgentSpec` con directorio, nombre exacto, `chat_agent_<key>`, `Chat-Agent-<Display>`, propósito, ejemplo, alias, indicios de seguridad y campos cuyas rutas deban conservarse literalmente.
 
-| Type | The request looks like... | Path to follow |
+- Crea las filas Agent y Tool correspondientes, conserva las preferencias y agrega un Prompt seguro. Ambos controles deben permitir la herramienta. En modo Compacto una fila ausente equivale a desactivada. Fuera de ese modo equivale a activada. El registro la incorpora a `tools.tool_gate_table()`. Usa un título breve, conserva los nombres de las herramientas y las medidas de seguridad y asigna un orden sin cambiar los identificadores existentes. Ejecuta `python/python.exe -u scripts/prompt_catalog_visible.py` y mantén Chrome en primer plano.
+- Comprueba que el analizador de asignaciones de Parametrizer respete el YAML. Clasifica cada plantilla en un solo grupo de vista previa. Revisa la lista de Ask Execs por separado. Incluye la verificación de solo lectura en Exec Report. Convierte argumentos en campos tipados con `_mapToolArgsToAgentConfig`.
+- Prueba la ejecución, el resultado estructurado, la tabla de Exec Report y la reapertura del flujo generado. Conserva las rutas originales. Esta integración por sí sola no necesita una fila Mcp, una cadena de contexto ni registrar una herramienta de programación ACPX.
+
+### Los seis agentes poscuánticos
+
+| Canvas | Multi-Turn | MCP stdio |
 |---|---|---|
-| **Tool only** | "let the LLM do X on demand" — run a command, start an agent, unzip, decompile, summarize. | Tool-only workflow (below). |
-| **MCP-backed context provider only** | "every chat turn, prefetch X and inject it as context" — system metrics, files search, repo inventory. | MCP context-provider workflow (below). |
-| **Both** | Pre-fetched context **and** a separate action tool. Rare; most are one or the other. | Do both halves. |
+| `KyberKeyGen` | `chat_agent_kyberkeygen` | `kyberkeygen` |
+| `KyberEncryptor` | `chat_agent_kyberencryptor` | `kyberencryptor` |
+| `KyberDecryptor` | `chat_agent_kyberdecryptor` | `kyberdecryptor` |
+| `KyberSigner` | `chat_agent_kybersigner` | `kybersigner` |
+| `KyberVerifSign` | `chat_agent_kyberverifsign` | `kyberverifsign` |
+| `KyberCertIssuer` | `chat_agent_kybercertissuer` | `kybercertissuer` |
 
-## Tool-only workflow (most common)
+En la raíz, `tlamatini_mcp_server.py` descubre los directorios de plantillas de forma independiente. Comprueba la columna derecha con `--list` en esta edición. Distingue el agente heredado `legacybufferkeys`. ML-KEM-1024 establece el secreto de cifrado. ML-DSA-87 firma y verifica. Pasa únicamente referencias DPAPI. Consulta los [parámetros y límites](../../../../docs/post-quantum-agents.md).
 
-1. Implement an `@tool` function in `agent/tools.py` (sync, returns strings).
-2. Resolve any bundled paths for **both** source and frozen modes (`os.path.dirname(sys.executable)` vs `os.path.dirname(os.path.abspath(__file__))`). Assign dependencies to their executing interpreter: web-process clients need frozen collection; pool agents and their Python MCP servers need carried `python/`. Never duplicate pool-only native libraries into `_internal` merely for parity. Preserve all transports and both runtime verification gates; see `docs/self-management-carriage.md`.
-3. Register the tool in `get_mcp_tools()` under a `global_state` gate.
-4. Seed a `Tool` row via a new migration so the UI toggle row exists.
-5. Frontend usually needs **NO** changes — the tool checkbox UI is dynamic.
-6. The tool is only usable when the unified-agent / Multi-Turn chain is selected.
+## Otras integraciones
 
-## MCP context-provider workflow
+- **Acción directa en Django**. Define la función síncrona `@tool` en `agent/tools.py`, regístrala en `tools.tool_gate_table()` y crea la fila Tool. Comprueba la clave y la casilla dinámica en Multi-Turn y modo Compacto. Asigna las dependencias web al ejecutable y las del agente a su intérprete Python.
+- **Contexto previo a la respuesta**. Agrega servidor, cliente, cadena auxiliar, inicio del servicio, estado en `rag/factory.py` y las cadenas que consumen el contenido. Crea la fila Mcp y agrega su casilla explícita. Los proveedores existentes son System-Metrics y Files-Search. Prueba persistencia y reconexión. Si también se ofrece una acción, implementa ambos mecanismos.
+- **MCP externo**. Para servidores de terceros consulta `adding-external-mcp` y usa el catálogo. Conserva los cuatro transportes, diez supervisores, valores predeterminados inactivos, marcas de borrado y aprovisionamiento. Define los valores iniciales en `external_mcp_defaults.py`. Las compilaciones públicas excluyen `TLAMATINI_BUNDLE_EXTERNAL_MCPS`.
+- **Habilidad procedimental**. Usa el descubrimiento de `SKILL.md`. Comprueba el plan de `invoke_skill` por separado de la ejecución.
 
-1. Create `mcp_<name>_server.py` + `mcp_<name>_client.py`.
-2. Create a sidecar chain `chain_<name>_lcel.py`.
-3. Wire startup in `apps.py` + `management/commands/startserver.py`.
-4. Extend `rag/factory.py`: import the chain, add the sync wrapper, map the status key, patch `invoke()` to inject the new payload field.
-5. Choose a payload field and update **all** main chains (basic / history-aware / unified).
-6. Seed an `Mcp` row **and** update the frontend MCP checkboxes (they are hardcoded, NOT dynamic — unlike Tool checkboxes).
-7. Verify persistence and reconnect behavior end-to-end.
+Resuelve rutas temporales de la aplicación con `agent/path_guard.py`. Respeta los destinos explícitos, protecciones de Mover/Deleter y directorios de plantillas. Usa la política común de diálogos y actualiza `STATIC_VERSION` cuando cambie la interfaz.
 
-## Key warnings (from the gotchas log — re-read the full guide for the rest)
+## Resultado
 
-- `factory.py` recognizes ONLY `System-Metrics` and `Files-Search` by `Mcp.description`. Adding an `Mcp` row without extending `factory.py` **does nothing**.
-- The MCP UI is hardcoded for two checkboxes; tool UI is dynamic. Don't expect symmetry.
-- `get_mcp_tools()` returns **LangChain tools, NOT MCP services** — the name is historical.
-- Tool status keys in `factory.py` are handwritten and can drift from seeded `Tool` descriptions — watch for typos.
-- `mcpContent` is stored as **string**, not boolean.
-- Files-Search main path uses `FileSearchRAGChain`; `mcp_files_search_client_uri` from config is unused by the main chain.
-- **Temp files → `<app>/Temp` only (2026-06-02 policy)**: a new `@tool` (or wrapped chat-agent) that writes scratch/intermediate files MUST resolve them through `agent/path_guard.py` (`get_app_temp_root()` / `resolve_temp_path(...)`) — never `tempfile.gettempdir()` / `C:\Temp` / `%TEMP%`. The Django process already pins `tempfile.tempdir` + `TEMP`/`TMP`/`TMPDIR`/`TLAMATINI_TEMP` to `<app>/Temp` (`manage.py` / `settings.py`), so a bare `tempfile.*` already lands correctly — but resolve explicitly for clarity and standalone correctness. (Template/firmware **project** dirs default to `<app>/Templates` instead — `get_app_templates_root`.) Contract: `prompt.pmt` Rule 15/16; `docs/claude/recent-fixes.md` (2026-06-02).
-- **v1.48.13 placement guard:** Mover/Deleter-backed scratch operations must test empty, relative, and legacy `C:/Temp/...` paths under `TLAMATINI_TEMP`, preserve explicit absolute user destinations, and never broaden deletion scope.
-- **Uniform frontend rule:** custom tool/MCP dialogs reuse `dialog_theme.css` and `dialog_policy.js`; every JavaScript/CSS/template edit requires a `STATIC_VERSION` bump.
-- **Universal External MCP rule (v1.48.14 foundation, carried by v1.48.17):** before implementing a native tool for an existing MCP server, prefer importing its standard JSON catalog entry. The current subsystem has four transports, ten supervisors, `runtime_provisioner.py` for no-admin npx/uvx readiness, and code-seeded inactive `memory` / `sequential-thinking` defaults. Never add a shipped default only to `external_mcps.json`: upgraded users preserve that file, so defaults must be declared in `external_mcp_defaults.py`, seeded by `load_catalog()`, tombstone-aware, public-build safe, and covered by `test_runtime_provisioner.py`. Public entry points must clear `TLAMATINI_BUNDLE_EXTERNAL_MCPS`; only the explicit private builder may supply a maintainer catalog, as pinned by `test_preserved_user_state.py`.
+Devuelve en `guide_path` la ruta resuelta de `Tlamatini/.mcps/create_new_mcp.md` después de leerla.
 
-## The other "MCP" — what is NOT this skill
+## Configuración de modelos
 
-"MCP" inside the `Mcp` DB model checkboxes (System-Metrics / Files-Search) is unrelated to the **universal External-MCP client** and to the self-contained MCP clients some pool agents drive (STM32er → STM32 Template Project MCP; Kalier → MCP-Kali-Server; Unrealer → Unreal MCP plugin). For an ordinary third-party stdio/HTTP/SSE/WebSocket MCP, use the universal catalog path first. Use the inline pool-agent pattern only when the server is inseparable from that agent's own hardware/application lifecycle and must remain self-contained in source and frozen builds.
+El registro `agent/agents/model_settings.py` centraliza modelos, motores y voces. Cada opción nueva necesita un consumidor real. El chat aplica valores globales antes de los argumentos explícitos. El servidor independiente `tlamatini_mcp_server.py` resuelve los parámetros ausentes o heredados mediante `"@config"` y después aplica los argumentos de la llamada. Entrega `model_settings.py` y `CONFIG_PATH` a los procesos aislados. Los valores literales del YAML se conservan como preferencias locales. Las credenciales, las direcciones y los modelos externos de MCP y ACPX se gestionan aparte.
 
-## Output
-
-Return:
-
-```json
-{
-  "guide_path": "Tlamatini/.mcps/create_new_mcp.md"
-}
-```
-
-(That is the absolute pointer the caller should `Read` next.)
-
-## Model configuration for tools and MCPs (2026-09-20)
-
-The central `agent/agents/model_settings.py` registry owns the built-in model,
-engine and voice fields (38 settings, 21 model-backed agents). Add a metadata
-entry and a real consumer when introducing another configurable built-in model;
-do not add a disconnected selector or hardcoded tag. Wrapped chat seeds globals
-before explicit tool arguments. Standalone `tlamatini_mcp_server.py` resolves
-missing/`"@config"` template fields before applying invocation overrides and
-carries `model_settings.py` plus `CONFIG_PATH` into isolated child runtimes.
-Literal YAML choices remain standalone overrides. Credentials and provider URLs
-remain separate; external MCP/ACPX providers keep their own model configuration.
-
-Use compiled imports in frozen web services and `get_agents_root()` for portable
-assets. Never read loose source relative to a frozen service's `__file__`, and
-never require a self-modify source tree just to execute a tool. Preserve inheritance
-in Parametrizer/flow mappings. Run the source/frozen `check_agent_runtimes` gate
-and targeted wrapper tests, then both inclusion sweeps. The full field map,
-validation API, optional values and lifecycle rules are in `docs/model_configuration.md`.
+Usa módulos compilados para servicios web y `get_agents_root()` para recursos portátiles. Evita depender de la copia de automodificación al ejecutar herramientas. Conserva la herencia en Parametrizer y en los flujos. Comprueba `check_agent_runtimes` en fuente y en la compilación autorizada, los controles del chat y ambas verificaciones de inclusión. Consulta la [configuración de modelos](../../../../docs/model_configuration.md).

@@ -63,7 +63,7 @@ _AGENTS = [
     ("Parametrizer", ["map", "config"]),
     ("Reviewer", ["review", "diff"]),
     ("Summarizer", ["resumen", "LLM"]),
-    ("Kyber-KeyGen", ["Kyber", "llave"]),
+    ("LegacyBufferKeys", ["clave", "Base64", "heredado"]),
 ]
 
 # Preguntas de conocimiento general de programación / IT (se responden en prosa).

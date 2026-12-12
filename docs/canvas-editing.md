@@ -1,7 +1,7 @@
 <!-- Tlamatini Author Banner — Angela López Mendoza -->
 # Editar y guardar documentos del Canvas
 
-> Última versión publicada: **[v1.105.1](changes/2026-12-09-v1.105.1.md)**.
+> Última versión publicada: **[v2.0.0](changes/2026-12-12-v2.0.0.md)**.
 
 Introduced in v1.89.0 (2026-10-21), carried by v1.91.0 with configurable editor behavior. The tests below retain their actual dates; source verification does not certify a newly rebuilt installed executable.
 
@@ -285,13 +285,57 @@ Python Ruff checks and `git diff --check` passed. Collected static assets were
 refreshed before the regression run. Evidence is retained in
 `Temp/canvas-editing-visible/final-validation-transcript.txt`.
 
+## Prueba visible del espacio de trabajo de Canvas
+
+Desde la raíz del repositorio, ejecuta `.\python\python.exe -u scripts\canvas_workspace_visible.py`
+en una consola de Windows visible y en primer plano. Prueba una edición a la
+vez. El servidor aislado necesita libres los puertos 8001, 8766 y 50052.
+Crea una cuenta local, una base de datos y un perfil de Chrome nuevos.
+
+Revisa `console-waiting.png` en `Temp/canvas-workspace-visible` y crea
+`console.confirmed` ahí con la consola al frente. Cuando se abra Chrome,
+revisa la nueva captura `browser-waiting.png` y crea `browser.confirmed`
+en esa carpeta con la página de inicio de sesión visible. Mantén Chrome y
+sus diálogos de archivos en primer plano.
+
+La prueba abre archivos de texto y Markdown desde Windows, edita dos
+pestañas, comprueba la selección y los historiales de edición independientes,
+cancela un cierre, guarda una copia y el original y vuelve a abrir los archivos.
+Compara los bytes en disco para UTF-8 con y sin BOM y las dos variantes
+de UTF-16. Consulta `latest-run.json`, el `summary.json` de cada ejecución
+y las capturas de esa carpeta.
+
+### Cambios externos y conflictos de guardado
+
+Ejecuta `.\python\python.exe -u scripts\canvas_workspace_visible.py --external`.
+Sigue las mismas comprobaciones de primer plano indicadas arriba. Usa
+`Temp/canvas-external-visible` para las confirmaciones y los informes.
+Cada ejecución crea sus propios archivos de prueba.
+
+Python modifica los archivos fuera de Canvas mientras están abiertos en Chrome.
+La prueba usa Actualizar tras una edición que conserva el tamaño y la fecha,
+un reemplazo atómico, la desaparición del archivo y un cambio de codificación.
+Comprueba el guardado directo de Chrome y la respuesta del servidor al guardar
+(HTTP 409, `conflict`). Cancela y confirma el descarte, verifica el borrador
+de la otra pestaña, recupera la edición con Guardar como y vuelve a abrir
+ambas versiones. El informe `summary.json` incluye referencias a las capturas,
+tamaños en bytes y huellas SHA-256.
+
 ## Regresión de Markdown y caracteres de control (2026-11-07)
 
 Desde una consola visible y en primer plano, ejecuta
 `node --test Tests/test_canvas_text_decoding.cjs`. Comprueba UTF-8, UTF-8 con
 BOM, UTF-16 LE/BE, conservación exacta al guardar y rechazo de archivos binarios
-o mal codificados. `npm test` incluye esta regresión. Las comprobaciones del
-router de archivos ahora verifican los mensajes reales en español.
+o mal codificados. También verifica los guardados sucesivos, la transferencia
+de revisiones sin guardar entre pestañas y la protección contra sobrescritura
+si otro programa modificó el archivo. `npm test` incluye estos casos y comprueba
+los mensajes en español del enrutador de archivos.
+
+En Windows, ejecuta `.\python\python.exe scripts\check_canvas_quality.py` desde la
+raíz del repositorio para comprobar Python y JavaScript juntos. El lanzador
+ejecuta `npm run test:quality` con una ruta de búsqueda corta solo para los
+procesos de prueba. Así funciona aunque el PATH de Windows sea demasiado
+largo para los comandos anidados de npm.
 
 Para revisar el canvas visualmente, ejecuta
 `python -u scripts/canvas_text_decoding_visible.py --file C:\proyecto\README.md`

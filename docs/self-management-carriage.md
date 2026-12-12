@@ -1,6 +1,10 @@
 # Self-modify and self-update carriage review
 
-> Última versión publicada: **[v1.105.1](changes/2026-12-09-v1.105.1.md)**.
+> Última versión publicada: **[v2.0.0](changes/2026-12-12-v2.0.0.md)**.
+
+## Catálogo de prompts
+
+Incluye `agent/migrations/0231_compact_prompt_catalog.py` junto con la copia fija `agent/prompt_catalog_v1.py` en el código fuente y en la actualización. La migración comprueba el texto anterior antes de sustituir una tarjeta distribuida. Verifica la instalación limpia y la actualización con una fila editada, las filas ocultas y el orden. La [guía del catálogo](prompt-catalog.md) describe las pruebas de Django y Playwright. La prueba de Playwright comprueba el borrador y los controles en Chrome sin enviar el mensaje. Comprueba por separado la herramienta. La migración `0232_catalog_guard_corrections` aplica las correcciones de herramientas y modos solo cuando coincide el texto distribuido. Conserva `agent/prompt_catalog_v2.py` junto con la primera versión y las dos migraciones. Comprueba las rutas desde una consola en primer plano con `python/python.exe -u scripts/prompt_catalog_routes.py`.
 
 ## Distribución actual del Canvas con varios documentos
 

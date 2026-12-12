@@ -1,0 +1,16 @@
+# KyberCertIssuer Agent Configuration
+# Las rutas deben ser absolutas y explicitas. Nunca se sobrescriben archivos.
+# Las claves privadas se indican mediante referencias protegidas, nunca su contenido.
+action: "issue"
+subject_public_key_path: ""
+issuer_private_key_ref: ""
+issuer_certificate_path: ""
+common_name: ""
+organization: ""
+country: ""
+validity_days: 365
+dns_names: []
+email_addresses: []
+output_path: ""
+source_agents: []
+target_agents: []

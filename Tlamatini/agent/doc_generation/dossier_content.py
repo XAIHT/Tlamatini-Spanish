@@ -125,9 +125,17 @@ AGENT_FAMILIES: list[tuple[str, str, str, list[tuple[str, str]]]] = [
         ("kalier", "Herramientas autorizadas de Kali Linux a través de MCP-Kali-Server."),
         ("discoverer", "La suite de reconocimiento de ProjectDiscovery sobre un toolchain de Go privado y autoinstalable."),
         ("nmapper", "Un puente de nmap local y de sólo uso; escaneo connect sin privilegios de forma predeterminada."),
-        ("kyber_keygen", "Genera pares de claves poscuánticas CRYSTALS-Kyber."),
-        ("kyber_cipher", "Cifra con criptografía poscuántica Kyber."),
-        ("kyber_decipher", "Descifra datos protegidos con Kyber."),
+    ]),
+    ("Archivos y búferes", "jade", "6 para archivos PQC y 3 para búferes antiguos.", [
+        ("kyberkeygen", "Genera un par ML-KEM-1024 o ML-DSA-87. Windows protege la clave privada mediante DPAPI."),
+        ("kyberencryptor", "Cifra un archivo para un destinatario ML-KEM-1024 y crea un sobre CMS."),
+        ("kyberdecryptor", "Autentica el sobre antes de escribir el contenido recuperado en otro archivo."),
+        ("kybersigner", "Firma un archivo con ML-DSA-87 y guarda la firma CMS por separado."),
+        ("kyberverifsign", "Comprueba la firma del original y evalúa por separado la confianza en el certificado."),
+        ("kybercertissuer", "Crea una raíz privada ML-DSA-87 o emite certificados X.509 de firma o cifrado."),
+        ("legacybufferkeys", "Genera claves Base64 para el formato anterior. El registro contiene material privado."),
+        ("kyber_cipher", "Codifica un búfer con una clave anterior. Usa KyberEncryptor para archivos nuevos."),
+        ("kyber_decipher", "Lee el formato anterior de búfer. El registro contiene el texto recuperado."),
     ]),
     ("Firmware y engines", "gold", "Placas reales y editores en vivo.", [
         ("stm32er", "Firmware de STM32 desde la Blue Pill hasta la H7: compilar, flashear, observar, fail-safe."),
@@ -1050,26 +1058,25 @@ def build_chapters(f: dict) -> list[Chapter]:
                 ("Teclado", "Arriba/Abajo: 1 punto; Shift: 5. Inicio: 5%; Fin: 95%. Escape termina el arrastre."),
                 ("Distribución recordada", "Colapsar/reabrir y cambiar el tamaño de la ventana conservan la proporción. Se guarda por usuario, fuera de los archivos de flow y de Deshacer/Rehacer."),
             ]),
-        Section("catalog", "CATÁLOGO DE PROMPTS", "Prompts listos para usar, agrupados por propósito",
-            f"El Catálogo de prompts se abre con {sections_count} secciones; cada una empieza con un asistente guiado "
-            f"Paso a paso y crece de lo simple a lo avanzado.",
+        Section("catalog", "CATÁLOGO DE PROMPTS", "Elige una tarea y revisa el borrador",
+            f"Explora 131 tarjetas en {sections_count} secciones. Cada título indica una tarea. "
+            "La primera tarjeta de cada sección te guía paso a paso.",
             body=[
-                f"Secciones: {catalog_names}. Para hablar un prompt, usa el botón de micrófono junto a Enviar: "
-                "Whisperer transcribe lo que dices y la transcripción se vuelve el prompt.",
-                "Las insignias de modo de cada tarjeta se derivan del texto mismo del prompt, y hacer clic en una tarjeta pone "
-                "los interruptores de la barra de herramientas exactamente en esos modos. Todos los prompts usan una sola gramática, así que siempre "
-                "queda claro de quién es cada espacio en blanco.",
+                f"Las secciones incluyen {catalog_names}. Guarda tu borrador antes de elegir una tarjeta. "
+                "Su texto sustituye el borrador y se activan los modos indicados en las insignias.",
+                "Una tarea sencilla requiere una petición breve. Para una tarea larga, revisa los datos, "
+                "la acción y el resultado esperado. Comprueba las herramientas y las rutas antes de pulsar Enviar.",
             ],
-            table={"columns": ["Marca", "Lo llena", "Significado"], "widths": [0.18, 0.22, 0.60], "rows": [
-                ["[[ … ]]", "Tú", "Un valor que tú das, reunido arriba con un valor predeterminado seguro."],
-                ["{{ … }}", "Tlamatini", "Un valor que ella llena al momento de ejecutar."],
-                ["< … >", "Espacio del reporte", "Donde se imprime una respuesta; nunca es un input."],
+            table={"columns": ["Marca", "Quién", "Significado"], "widths": [0.18, 0.22, 0.60], "rows": [
+                ["[[ … ]]", "Tú", "Completa los campos obligatorios y revisa los valores opcionales."],
+                ["{{ … }}", "Tlamatini", "Deja que Tlamatini lo complete al ejecutar la tarea."],
+                ["< … >", "Respuesta", "Espacio para un resultado en el informe."],
             ]}, deck="split",
             deck_points=[
-                ("Secciones", f"{sections_count}, empezando con Primeros pasos."),
-                ("Aperturas", "Cada sección empieza con un asistente guiado Paso a paso."),
-                ("Insignias", "Derivadas del texto del prompt; un clic pone los modos."),
-                ("Gramática", "[[ tú ]], {{ runtime }}, < espacio del reporte >."),
+                ("Buscar", f"131 tarjetas en {sections_count} secciones. Empieza por Primeros pasos."),
+                ("Elegir", "La tarjeta sustituye tu borrador y ajusta los modos."),
+                ("Completar", "Llena los campos [[ … ]] obligatorios y revisa los opcionales."),
+                ("Revisar", "Comprueba la acción y el resultado esperado antes de enviar."),
             ]),
         Section("pdfcanvas", "CANVAS DE PDF", "Lee un PDF y luego dale el documento completo",
             "Abre un PDF en su propia pestaña del Canvas con Mozilla PDF.js incluido; el contexto se elige explícitamente.",
@@ -1209,9 +1216,9 @@ def build_chapters(f: dict) -> list[Chapter]:
             points=[(f["display_names"][key], text) for key, text in members],
             visual_data={"accent": accent, "count": len(members)}, deck="family"))
     bestiary = Chapter("bestiary", "IV", "El Bestiario",
-        f"{agents} tipos de agent en doce familias. Cada uno es un programa en Python simple que puedes leer, auditar y cambiar.",
+        f"{agents} tipos de agentes en {len(AGENT_FAMILIES)} familias. Cada uno es un programa en Python simple que puedes leer, auditar y cambiar.",
         accent="magenta", sections=[
-            Section("bestiary_intro", "LOS AGENTS", f"{agents} agents, doce familias",
+            Section("bestiary_intro", "LOS AGENTS", f"{agents} agentes, {len(AGENT_FAMILIES)} familias",
                 "Cada agent sigue un mismo esqueleto: un directorio de plantilla, un `config.yaml`, una copia en el pool "
                 "con alcance de sesión, archivos PID y de log, y conexiones explícitas de origen y de destino.",
                 body=[
@@ -1382,6 +1389,23 @@ def build_chapters(f: dict) -> list[Chapter]:
                 ("Encadenables", "Ambos devuelven bloques estructurados, así que Parametrizer puede llevar un resultado al "
                  "siguiente paso y un Forker puede ramificarse según él."),
             ], deck="cards"),
+        Section("pqc_files", "ARCHIVOS POSCUÁNTICOS", "Usa claves distintas para cifrar y firmar",
+            "KyberKeyGen genera un par a la vez. El destinatario usa ML-KEM-1024 y el firmante usa ML-DSA-87.",
+            body=[
+                "Conserva la clave privada con la cuenta de Windows que la creó. Indica su ruta en "
+                "`private_key_ref`. Comparte solo la clave pública o el certificado. Elige un archivo nuevo para cada salida.",
+                "Los seis agentes funcionan en el panel de control de agentes y en el chat. Parametrizer puede pasar "
+                "la ruta de la clave pública o la referencia protegida al siguiente nodo. Consulta los ejemplos en "
+                "`docs/post-quantum-agents.md`.",
+            ],
+            points=[
+                ("Enviar un archivo", "KyberEncryptor usa ML-KEM-1024 para proteger la clave del contenido. AES-256-GCM protege el archivo en CMS."),
+                ("Recuperarlo", "KyberDecryptor usa la clave privada del destinatario y autentica el contenido antes de escribir otro archivo."),
+                ("Firmar el original", "KyberSigner guarda la firma ML-DSA-87 por separado. Conserva el archivo original sin modificar."),
+                ("Verificar dos resultados", "KyberVerifSign distingue signature_valid de trusted. Indica la autoridad esperada para evaluar la confianza."),
+                ("Emitir certificados", "KyberCertIssuer crea una raíz privada o un certificado de firma o encapsulación. La raíz usa ML-DSA-87."),
+                ("Leer búferes anteriores", "LegacyBufferKeys solo sirve con Kyber-Cipher y Kyber-DeCipher. Mantén esas claves separadas de las de CMS."),
+            ], deck="cards"),
         Section("security", "SEGURIDAD", "Evaluación para objetivos autorizados",
             "Las herramientas ofensivas y defensivas son parte del catálogo, siempre limitadas a sistemas que son tuyos o que tienes "
             "autorización explícita para probar.",
@@ -1391,7 +1415,6 @@ def build_chapters(f: dict) -> list[Chapter]:
                 ("Nmapper", "Usa el nmap que tú instalaste; nunca lo incluye; el connect scan no necesita admin."),
                 ("Analyzer", "bandit, semgrep, ruff, eslint, gitleaks y pip-audit, de forma determinista."),
                 ("Reviewer", "Una revisión de un diff a nivel senior, con un veredicto según el cual un flow puede ramificarse."),
-                ("Kyber", "Generación de llaves, cifrado y descifrado poscuánticos."),
             ], deck="cards"),
         Section("bluehat", "KIT BLUE-HAT", "Defensa de Windows, operada por una persona",
             "El kit `security/` es un conjunto de monitoreo y respuesta que corre un administrador, no un tool del chat: una "
@@ -1803,7 +1826,7 @@ def build_chapters(f: dict) -> list[Chapter]:
     ])
 
     release = Chapter("release", "VIII", "Release actual",
-        f"Última versión publicada: {f['version']} — el modo de voz espera a que termines una petición larga.",
+        f"Última versión publicada: {f['version']} — archivos postcuánticos y protección de borradores.",
         accent="gold", sections=[
         Section("release188", "HEREDADO DE v1.88.0", "Terminales a la vista y un release privado con tus datos",
             "Tlamatini v1.88.0 introdujo Terminater; su tag se creó el 20 de octubre.",

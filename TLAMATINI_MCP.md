@@ -8,7 +8,9 @@
 -->
 # Tlamatini Agents — MCP connector
 
-> Última versión publicada: **[v1.105.1](docs/changes/2026-12-09-v1.105.1.md)**.
+[Migración de las llamadas directas en 2.0.0](docs/changes/2026-12-12-v2.0.0.md).
+
+> Última versión publicada: **[v2.0.0](docs/changes/2026-12-12-v2.0.0.md)**.
 
 ## Conservado de v1.92.3 — Descargas, actualizaciones y aislamiento de compilaciones
 
@@ -78,14 +80,38 @@ The v1.90.0 source line had **86 workflow agents, 67 wrapped chat agents, 110 bu
 
 Contracts and evidence: [v1.90.0](docs/changes/2026-10-22-v1.90.0.md), [Canvas editing](docs/canvas-editing.md), [Interactor](docs/interactor.md), [Account wizard](docs/user-creation-wizard.md). Source/frozen rendering tests do not certify a rebuilt installed executable.
 
+## Inventario del conector local
 
+El servidor por entrada y salida estándar (`stdio`) descubre **93 agentes de flujo** en esta edición. Junto con las **7 herramientas de gestión y habilidades** y las **10 de ACPX**, ofrece **110 herramientas**. Cada directorio con `<nombre>.py` y `config.yaml` aporta una herramienta. Reinicia el conector después de añadir una plantilla.
 
-Exposes **every complete live Tlamatini agent directory (87 in v1.105.1, including Torrenter)** as MCP tools so an MCP client (Claude Code, etc.) can drive
-them directly — Executer, Pythonxer, Croner, ACPXer, STM32er, ESP32er,
-Arduiner, Shoter, Playwrighter, Kalier, MCP Doctor, NetSpeed-Calculator, and
-the rest of the live catalog. It also exposes 7 management/skill tools and 10
-ACPX tools: **104 root stdio MCP tools total in v1.105.1**. The server discovers agents
-dynamically; these counts are a verified snapshot, not a hardcoded limit.
+El chat de Tlamatini tiene su propio inventario de **117 herramientas integradas**, incluidas **74 que ejecutan agentes**. Las seis operaciones criptográficas aparecen en ambos inventarios. El chat requiere Multi-Turn para invocarlas. El conector local las ejecuta directamente.
+
+## Archivos y firmas poscuánticas
+
+| Agente | Nombre en stdio | Herramienta de chat | Resultado principal |
+|---|---|---|---|
+| **KyberKeyGen** | `kyberkeygen` | `chat_agent_kyberkeygen` | `public_key_path`, `private_key_ref` |
+| **KyberEncryptor** | `kyberencryptor` | `chat_agent_kyberencryptor` | `output_path` (CMS) |
+| **KyberDecryptor** | `kyberdecryptor` | `chat_agent_kyberdecryptor` | `output_path` (archivo recuperado) |
+| **KyberSigner** | `kybersigner` | `chat_agent_kybersigner` | `output_path` (firma CMS separada) |
+| **KyberVerifSign** | `kyberverifsign` | `chat_agent_kyberverifsign` | `signature_valid`, `trusted`, `trust_status` |
+| **KyberCertIssuer** | `kybercertissuer` | `chat_agent_kybercertissuer` | `certificate_path`, `certificate_serial` |
+
+Para verificar una firma separada sin certificado incluido, llama a `kyberverifsign` (`mcp__tlamatini__kyberverifsign` en un cliente que use ese prefijo) con los archivos locales originales y la clave pública ML-DSA-87 del firmante.
+
+```json
+{
+  "input_path": "C:/PQC/message.bin",
+  "signature_path": "C:/PQC/message.p7s",
+  "public_key_path": "C:/PQC/signer.public.pem"
+}
+```
+
+En el resultado de stdio, `finished` solo indica que terminó el proceso. Comprueba el código de salida y el bloque `INI_SECTION_KYBERVERIFSIGN` de `log`. Exige `success: true` y `signature_valid: true`. Si necesitas validar la identidad mediante una CA, la firma debe incluir el certificado del firmante. Indica la raíz en `trusted_ca_path` y exige también `trusted: true`.
+
+Para datos en el formato heredado, usa **LegacyBufferKeys** (`legacybufferkeys` en stdio, `chat_agent_legacybufferkeys` en el chat) junto con Kyber-Cipher o Kyber-DeCipher. Su salida puede contener la clave privada. Mantén en privado los registros y las respuestas de esos agentes.
+
+Usa `kyberkeygen` para los pares ML-KEM-1024 y ML-DSA-87. El conector devuelve la configuración en `config_used`. Pasa las rutas de las claves protegidas y conserva sus bytes privados fuera de las solicitudes. Consulta la [guía de parámetros, certificados y flujos](docs/post-quantum-agents.md).
 
 ## Files
 
@@ -97,14 +123,11 @@ dynamically; these counts are a verified snapshot, not a hardcoded limit.
 It resolves `Tlamatini/agent/agents/` relative to its own location, so the
 client's working directory doesn't matter.
 
-## Activate it
+## Activación
 
-1. Reload Claude Code in this folder (`C:\Development\XAIHT\Tlamatini`). A project
-   `.mcp.json` server must be **approved on first use** — run `/mcp`, pick
-   `tlamatini`, approve it (or restart the session).
-2. Verify offline anytime: `python tlamatini_mcp_server.py --list`
-3. The tools then appear to Claude as `mcp__tlamatini__<agent>` (e.g.
-   `mcp__tlamatini__executer`).
+1. Abre la raíz de la edición elegida. Si la carpeta cambió de ubicación, ajusta las dos rutas de `.mcp.json` para que `python/python.exe` y `tlamatini_mcp_server.py` pertenezcan a esa misma edición. Mantén `PYTHONNOUSERSITE=1`. En Claude Code, selecciona `tlamatini` en `/mcp` y autoriza el servidor local.
+2. Desde una consola visible, comprueba el inventario con `.\python\python.exe tlamatini_mcp_server.py --list`.
+3. Busca el prefijo `mcp__tlamatini__` en Claude Code, por ejemplo `mcp__tlamatini__kybersigner`.
 
 ## How it runs an agent (per call)
 
@@ -221,9 +244,7 @@ Typical long-running pattern: call the agent (gets `run_id`) →
 
 ## Notes
 
-- **Python**: `.mcp.json` points at `C:\Program Files\Python312\python.exe`
-  (the interpreter that already has `mcp` + `pyyaml`). Change it if you move
-  to a venv.
+- **Python**. El servidor y sus agentes usan el mismo intérprete. Comprueba que tenga `mcp` y `PyYAML`, además de las dependencias de los agentes elegidos. Para las operaciones poscuánticas se necesitan `cryptography` con ML-KEM y ML-DSA, `asn1crypto` y `pywin32`. Las operaciones con claves privadas requieren la cuenta de Windows que las protegió.
 - **Visible/desktop agents** (Shoter, Mouser, Keyboarder, headed Playwrighter,
   Executer with `execute_forked_window: true`) render on your real desktop —
   the MCP server runs as a normal user process, not sandboxed.
@@ -241,7 +262,7 @@ Typical long-running pattern: call the agent (gets `run_id`) →
 
 Mouser now resolves explicit physical, window and screenshot coordinates; Keyboarder binds Unicode/key delivery to a verified window; Shoter publishes capture geometry. `input_sent` is delivery evidence, not application success, and a failed or interrupted input segment must be observed before replay.
 
-Parametrizer derives its parser registry from current contracts and validates complete typed mappings. FlowCreator selects from all 87 installed agents and validates the generated graph before publishing; FlowHypervisor separates execution, kill and observation relationships and uses current desktop receipts/timing. GUI-Manager remains design only.
+Parametrizer derives its parser registry from current contracts and validates complete typed mappings. FlowCreator selects from all 93 installed agents and validates the generated graph before publishing; FlowHypervisor separates execution, kill and observation relationships and uses current desktop receipts/timing. GUI-Manager remains design only.
 
 See [configuration, examples and limitations](docs/desktop-input-and-flow-contracts.md), the [complete generated coverage inventory](docs/agent-coverage.md), and the [GUI-Manager design](docs/GUI-Manager-design.md).
 

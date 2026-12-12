@@ -8,7 +8,7 @@
 -->
 # Glosario de Tlamatini-Spanish
 
-> Última versión publicada: **[v1.105.1](../docs/changes/2026-12-09-v1.105.1.md)**.
+> Última versión publicada: **[v2.0.0](../docs/changes/2026-12-12-v2.0.0.md)**.
 
 Terminología de la interfaz en español de México. La regla de fondo está en la
 [guía de porteo](GUIA_DE_PORTEO.md), sección 3: **el español pone la gramática y los
@@ -17,7 +17,7 @@ en inglés. Lo que la máquina hace cumplir está en [`verificacion.json`](verif
 
 ## 1. Nombres que nunca cambian
 
-**Los 86 agents**, byte por byte (guion y mayúsculas son funcionales):
+**Los 93 agentes de flujo** conservan sus nombres exactos, incluidos guiones y mayúsculas.
 Starter · Ender · Stopper · Cleaner · Sleeper · Croner · Raiser · Forker · Asker · Counter ·
 AND · OR · Barrier · Executer · Pythonxer · SQLer · Mongoxer · Crawler · Googler ·
 Playwrighter · Apirer · Kalier · Discoverer · Nmapper · Unrealer · Blenderer · STM32er ·
@@ -27,9 +27,13 @@ Summarizer · File-Interpreter · File-Extractor · Image-Interpreter · Video-A
 NetSpeed-Calculator · J-Decompiler · De-Compresser · Mover · Deleter · File-Creator · Shoter ·
 Globber · Grepper · PDFer · PPTXer · LaTeXer · Editor · Camcorder · Recorder · Whisperer ·
 AudioPlayer · VideoPlayer · Talker · Mouser · Terminater · Windower · Keyboarder · Notifier ·
-Emailer · RecMailer · Whatsapper · Telegrammer · Monitor-Log · Monitor Netstat ·
-FlowHypervisor · Parametrizer · FlowBacker · FlowCreator · Kyber-KeyGen · Kyber-Cipher ·
-Kyber-DeCipher · TeleTlamatini · ACPXer.
+Emailer · RecMailer · Torrenter · Whatsapper · Telegrammer · Monitor-Log · Monitor Netstat ·
+FlowHypervisor · Parametrizer · FlowBacker · FlowCreator · LegacyBufferKeys · Kyber-Cipher ·
+Kyber-DeCipher · KyberKeyGen · KyberEncryptor · KyberDecryptor · KyberSigner ·
+KyberVerifSign · KyberCertIssuer · TeleTlamatini · ACPXer.
+
+Usa `KyberKeyGen` (`kyberkeygen`) para las claves de los seis agentes estándar.
+Usa `LegacyBufferKeys` (`legacybufferkeys`) para los formatos anteriores de Kyber-Cipher y Kyber-DeCipher.
 
 **El producto y sus funciones:** Tlamatini · XAIHT · ACPX · ACPX-Skills · MCP · MCPs ·
 External MCPs · Agents · Tools · Skills · Multi-Turn · Exec report · Ask Execs ·

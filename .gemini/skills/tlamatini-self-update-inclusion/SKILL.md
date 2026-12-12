@@ -13,7 +13,7 @@ description: Sweep the whole codebase and keep the SELF-UPDATE pipeline complete
 
 # Tlamatini — Self-Update Inclusion Sweep
 
-> Última versión publicada: **[v1.105.1](../../../docs/changes/2026-12-09-v1.105.1.md)**.
+> Última versión publicada: **[v2.0.0](../../../docs/changes/2026-12-12-v2.0.0.md)**.
 
 
 > **HEADLESS IS FORBIDDEN. VISIBLE FOREGROUND EXECUTION ONLY.** Every command, automated test, diagnostic, script, build, agent and browser must run in a visible foreground window on Angela's real desktop. Use forked CMD/PowerShell windows, `execute_forked_window: true`, and `headless: false`. Monitor live; if visibility cannot be confirmed, do not run. Read the [mandatory execution policy](../../../TestsVisiblesAndVisibleExecutionFromClaude2Codex.md).
@@ -29,6 +29,34 @@ because the asset was never bundled, or because the swap deleted/kept the wrong 
 sweep makes that class of bug impossible to ship silently.
 
 ---
+
+## Actualización de los agentes postcuánticos
+
+Los [seis agentes locales](../../../docs/post-quantum-agents.md) son
+**KyberKeyGen, KyberEncryptor, KyberDecryptor, KyberSigner, KyberVerifSign
+y KyberCertIssuer**. Verifica su distribución aunque se omita la copia opcional
+de fuentes para automodificación.
+
+Distribuye `LegacyBufferKeys` por separado en `agents/legacybufferkeys/` con
+su script y `config.yaml`. Rechaza la plantilla obsoleta `agents/kyber_keygen/`.
+Incluye `0230_legacy_buffer_keys` en `_FROZEN_PQC_MODULES` y comprueba que
+aplicar o revertir la migración conserva la selección de agentes y herramientas.
+
+1. Comprueba que `build_runtime_assets.ROOT_SOURCES` incluya la guía, el informe
+   de verificación y, por agente, su script, `config.yaml` y `pqc_backend.py`.
+   El manifiesto debe rechazar omisiones y claves privadas (`.p8`, `.dpapi`).
+   La actualización sustituye las plantillas de agentes y `docs/`. No añadas
+   esas carpetas a `preserved_user_state.json`. Guarda las salidas del usuario
+   fuera de la instalación.
+2. Comprueba que `build.py` incluya el registro, los contratos de conexión,
+   la migración `0229_post_quantum_agents` y su predecesora en
+   `_FROZEN_PQC_MODULES` para las importaciones y la verificación del ejecutable.
+   Revisa en `_AGENT_RUNTIME_IMPORTS` el soporte de ML-KEM, ML-DSA, X.509,
+   CMS y DPAPI de Windows.
+3. Comprueba que `agent/self_update.py` consulte `XAIHT/Tlamatini-Spanish`
+   para `Tlamatini-Spanish.exe`. Ejecuta `python scripts/run_pqc_regressions.py`
+   en una consola visible y en primer plano. Las pruebas con paquetes sintéticos
+   dejan pendiente comprobar una instalación y una actualización reales.
 
 ## Shared loose-file inventory and no-Git audits (2026-09-27)
 
@@ -191,7 +219,7 @@ exists, list it; otherwise note that a build is required to verify physically:
 [ -f pkg.zip ] && python - <<'PY'
 import zipfile
 names = zipfile.ZipFile("pkg.zip").namelist()
-for probe in ("apply_update.ps1","db.sqlite3","agents/blenderer/blenderer.py","Tlamatini.exe"):
+for probe in ("apply_update.ps1","db.sqlite3","agents/blenderer/blenderer.py","Tlamatini-Spanish.exe"):
     print(("OK  " if any(probe in n for n in names) else "MISS"), probe)
 PY
 ```
@@ -251,7 +279,7 @@ The sweep script flags exactly this.
 The PDF backend and Image-Interpreter engine run inside the frozen web process.
 Keep their explicit hidden imports / archive requirements and
 `pyinstaller_hooks/hook-pymupdf.py`; the separate carried Python cannot satisfy
-imports inside `Tlamatini.exe`. PDF.js assets are carried by the static trees,
+imports inside `Tlamatini-Spanish.exe`. PDF.js assets are carried by the static trees,
 and `context_files/pdf_canvas/` survives through the existing preserved
 `context_files` directory.
 
@@ -384,7 +412,7 @@ Run checks only in a verified visible foreground console and explicitly headed C
 
 - Migration `0212_compact_state_self_modify.py` adds `CompactState.self_modify` (ON by default). It reaches EXISTING users exactly like every migration: the updater stages their database through `DB/ToLoad`, and the first launch after the swap runs `migrate` (Invariant 4). Nothing extra to wire — ship the migration.
 - `REQUIRED_STATIC` (`build_runtime_assets.py`) names `agent/js/self_modify_switch.js` (verified 2026-10-03). The chat template renders the box and this script only where `rag/config.self_modify_available()` is True — always from source, and in a FROZEN build only when `build.py --self-modify` bundled `TlamatiniSourceCode/`. A release built WITHOUT `--self-modify` (the default of both `build_complete_*` wrappers) still carries the file but never renders it; that is correct, not a missing asset.
-- `0211` shipped in the `v1.75.0` tag (annotated, `f7eb53ff`, 2026-10-03, pushed); `0212` landed on `main` right after that tag (commit `70aeeb87`) and ships in the `v1.76.0` tag (annotated, `953ad2d8`, 2026-10-08, pushed), which adds no migration after it. `v1.75.0` was published on GitHub on 2026-10-03 and `v1.76.0` on 2026-10-09; `v1.77.0` (annotated, `052bfe0f`, 2026-10-09, pushed) adds no migration and was published on 2026-10-09; `0213` (`UsageDaily`, About ▸ Usage) landed on `main` in `7460a147`, one commit after the `v1.78.0` tag (annotated, `0e6fc72d`, 2026-10-10, pushed), and `v1.78.0` — published on 2026-10-10 from `main` (its zip matches `113eddc4`) — carries it; `v1.82.0` (annotated, `880a335e`, 2026-10-12, pushed; published 2026-10-12) and `v1.83.0` (annotated, `a2914019`, 2026-10-14, pushed; published 2026-10-14, then marked Latest; the current release is v1.93.5) add no migration, and `v1.79.0` / `v1.80.0` are tags without a published release; Angela's own v1.75.0 install, built from `main` that morning just before the release went up, already carries BOTH migrations. Count migrations against the last published release (`gh release list`), not the nearest tag.
+- `0211` shipped in the `v1.75.0` tag (annotated, `f7eb53ff`, 2026-10-03, pushed); `0212` landed on `main` right after that tag (commit `70aeeb87`) and ships in the `v1.76.0` tag (annotated, `953ad2d8`, 2026-10-08, pushed), which adds no migration after it. `v1.75.0` was published on GitHub on 2026-10-03 and `v1.76.0` on 2026-10-09; `v1.77.0` (annotated, `052bfe0f`, 2026-10-09, pushed) adds no migration and was published on 2026-10-09; `0213` (`UsageDaily`, About ▸ Usage) landed on `main` in `7460a147`, one commit after the `v1.78.0` tag (annotated, `0e6fc72d`, 2026-10-10, pushed), and `v1.78.0` — published on 2026-10-10 from `main` (its zip matches `113eddc4`) — carries it; `v1.82.0` (annotated, `880a335e`, 2026-10-12, pushed; published 2026-10-12) and `v1.83.0` (annotated, `a2914019`, 2026-10-14, pushed; published 2026-10-14, then marked Latest) add no migration, and `v1.79.0` / `v1.80.0` are tags without a published release; Angela's own v1.75.0 install, built from `main` that morning just before the release went up, already carries BOTH migrations. Count migrations against the last published release (`gh release list`), not the nearest tag.
 - ⚠️ `build.py` ERASES `Tlamatini/db.sqlite3` and wipes `dist/` before it builds — never run it just to check carriage.
 
 ### Model Brain carrier gate (2026-10-08, `v1.76.0`)
@@ -429,8 +457,8 @@ values and explicit agent overrides during updates. Absent new keys use registry
 fallbacks/defaults; existing choices must not be silently replaced. Document model
 key changes, empty-value semantics, next-load/reconnect behavior and helper carriage
 in README, BookOfTlamatini, self-knowledge, prompts and agent/MCP creation guides.
-UTF-8/BOM loader checks must include Windows default-codepage execution. The current
-gate checks 89 templates and 21 model loaders; derive future counts from source.
+Run UTF-8 and BOM loader checks under the default Windows code page.
+Derive the template and model-loader totals from the current checkout.
 
 ### Prompt Flow Run output carriage (2026-10-04, shipped in `v1.76.0`)
 

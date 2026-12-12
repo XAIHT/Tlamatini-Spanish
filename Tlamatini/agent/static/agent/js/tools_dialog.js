@@ -39,7 +39,12 @@ function extractPromptTitle(raw) {
 }
 
 function buildPromptPreview(raw, maxChars = 240) {
-    const cleaned = condenseWhitespace(raw)
+    // Keep presentation markup out of the excerpt without changing the draft.
+    const plain = String(raw || '')
+        .replace(/<\/?(?:b|br|code|div|h2|strong|em)\b[^>]*>/gi, ' ')
+        .replace(/\*\*/g, '')
+        .replace(/&mdash;/g, '—');
+    const cleaned = condenseWhitespace(plain)
         .replace(/Tlamatini,\s*run the[^.]+demo,?\s*please\.?\s*/i, '')
         .replace(/Tlamatini,\s*ejecuta la demo[^.]+?,\s*por favor\.?\s*/i, '')
         .replace(/Tlamatini,\s*/, '')
@@ -349,7 +354,7 @@ $(function () {
     const searchClear = document.getElementById('prompt-search-clear');
     const searchCount = document.getElementById('prompt-search-count');
 
-    function renderPromptCard(promptName, index, content) {
+    function renderPromptCard(promptName, index, content, catalogTitle = '') {
         const modes = classifyPromptModes(content);
 
         const card = document.createElement('div');
@@ -367,7 +372,7 @@ $(function () {
 
         const title = document.createElement('span');
         title.className = 'prompt-card-title';
-        title.textContent = extractPromptTitle(content);
+        title.textContent = catalogTitle || extractPromptTitle(content);
 
         header.appendChild(badge);
         header.appendChild(title);
@@ -426,7 +431,8 @@ $(function () {
             const card = renderPromptCard(
                 p.name || ('prompt-' + String(idx + 1)),
                 Number(p.index) || idx + 1,
-                p.content || ''
+                p.content || '',
+                p.title || ''
             );
             const key = p.category || 'other';
             card._category = key;

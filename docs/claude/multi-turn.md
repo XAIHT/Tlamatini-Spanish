@@ -8,7 +8,11 @@
 -->
 # Tlamatini — Multi-Turn Mode, Create Flow, Parametrizer Sections
 
-> Última versión publicada: **[v1.105.1](../changes/2026-12-09-v1.105.1.md)**.
+> Última versión publicada: **[v2.0.0](../changes/2026-12-12-v2.0.0.md)**.
+
+## v2.0.0 — Archivos postcuánticos, 131 prompts y protección de borradores en Canvas
+
+Seis agentes Kyber permiten cifrar, descifrar, firmar y verificar archivos, generar claves y emitir certificados. Canvas protege tus borradores si cambia el archivo en disco. El catálogo conserva los modos de ejecución de sus 131 tarjetas. Los flujos antiguos conservan LegacyBufferKeys. Actualiza las llamadas directas al generador anterior según la guía de migración.
 
 ## v1.105.1 — El modo de voz espera a que termines una petición larga (la compuerta de sonido)
 
@@ -246,6 +250,8 @@ remains visible. See [direct dictation](../chat-microphone-design.md).
 
 ## Multi-Turn Mode
 
+Elegir una tarjeta en el [Catálogo de prompts](../prompt-catalog.md) ajusta los modos y sustituye el borrador. El usuario puede revisar la petición antes de enviarla. `tools_dialog.js::classifyPromptModes` lee el texto. `chat_agent_*` o Multi-Turn activa Multi-Turn y Exec report. Una herramienta o habilidad ACPX reconocida también activa ACPX. Separa las prohibiciones con «no uses …» o «sin usar …» para que el análisis de ACPX las descarte. Menciona explícitamente la casilla Paso a paso para guiar la ejecución. Comprueba las insignias y los controles resultantes.
+
 When **Multi-Turn is checked** in the toolbar:
 1. Prompt-shape validation is skipped
 2. Request-scoped global execution plan/DAG is built
@@ -455,13 +461,17 @@ one below.
 
 The generic parser (`_parse_section_content` + `_section_regex`) in `parametrizer.py` handles all agents with ~90 lines. No per-agent parser code needed.
 
-Registered source agents (generated catalog, 50): acpxer, analyzer, apirer, arduiner, audioplayer, blenderer, camcorder, crawler, de_compresser, discoverer, editor, esp32er, esphomer, file_extractor, file_interpreter, flowcreator, gitter, globber, googler, grepper, image_interpreter, instant_messaging_doctor, kalier, keyboarder, kuberneter, kyber_cipher, kyber_decipher, kyber_keygen, latexer, mcp_doctor, mouser, netspeed_calculator, nmapper, pdfer, playwrighter, pptxer, prompter, recorder, reviewer, shoter, stm32er, summarizer, talker, telegrammer, unrealer, video_analyzer, videoplayer, whatsapper, whisperer, windower.
+El catálogo generado contiene **58 fuentes de Parametrizer**. Cada agente de la lista declara campos de salida estructurados en el [inventario de cobertura](../agent-coverage.md).
+
+`acpxer`, `analyzer`, `apirer`, `arduiner`, `audioplayer`, `blenderer`, `camcorder`, `crawler`, `de_compresser`, `discoverer`, `editor`, `esp32er`, `esphomer`, `file_extractor`, `file_interpreter`, `flowcreator`, `gitter`, `globber`, `googler`, `grepper`, `image_interpreter`, `instant_messaging_doctor`, `kalier`, `keyboarder`, `kuberneter`, `kyber_cipher`, `kyber_decipher`, `kybercertissuer`, `kyberdecryptor`, `kyberencryptor`, `kyberkeygen`, `kybersigner`, `kyberverifsign`, `latexer`, `legacybufferkeys`, `mcp_doctor`, `mouser`, `netspeed_calculator`, `nmapper`, `pdfer`, `playwrighter`, `pptxer`, `prompter`, `recorder`, `reviewer`, `shoter`, `stm32er`, `summarizer`, `talker`, `telegrammer`, `terminater`, `torrenter`, `unrealer`, `video_analyzer`, `videoplayer`, `whatsapper`, `whisperer`, `windower`.
+
+Cada resultado de los [seis agentes de archivos poscuánticos](../post-quantum-agents.md) consta de 17 campos de cabecera sin cuerpo. Asigna `public_key_path` de `kyberkeygen` a `recipient_public_key_path` de `kyberencryptor`. Conserva `private_key_ref` como ruta de archivo vinculada a la cuenta. Comprueba `success` antes de usar el resultado, ya que los pasos siguientes también se activan tras un rechazo.
 
 ## Desktop control and flow contracts — 2026-09-15
 
 Mouser now resolves explicit physical, window and screenshot coordinates; Keyboarder binds Unicode/key delivery to a verified window; Shoter publishes capture geometry. `input_sent` is delivery evidence, not application success, and a failed or interrupted input segment must be observed before replay.
 
-Parametrizer derives its parser registry from current contracts and validates complete typed mappings. FlowCreator selects from all 86 installed agents and validates the generated graph before publishing; FlowHypervisor separates execution, kill and observation relationships and uses current desktop receipts/timing. GUI-Manager remains design only.
+Parametrizer derives its parser registry from current contracts and validates complete typed mappings. FlowCreator selects from all 93 installed agents and validates the generated graph before publishing; FlowHypervisor separates execution, kill and observation relationships and uses current desktop receipts/timing. GUI-Manager remains design only.
 
 See [configuration, examples and limitations](../desktop-input-and-flow-contracts.md), the [complete generated coverage inventory](../agent-coverage.md), and the [GUI-Manager design](../GUI-Manager-design.md).
 
@@ -510,8 +520,7 @@ Guidance the tool description gives the model, and the loop must respect:
 * The result words feed the verdict engine: `command_failed` and `hung` are red even though the terminal worked,
   so a Forker can branch on `{status}`; the Exec Report row uses the generic capture with the native
   **Phosphor Console** caption.
-* The Catalog of Prompts has three SAFE cards (127 FIRST LOOK, 128 HAND-OVER, 129 GUIDED TOUR, the last a
-  Step-by-Step card) in *Run & Execute*.
+* En **Correr y ejecutar**, las tarjetas **127 a 129** de Terminater cubren un primer vistazo, una cesión de control y una sesión guiada. Mantén **Paso a paso** activo para la **129**.
 
 ## Multi-Turn and ACPX inside the Prompt Flow Panel (2026-09-25)
 

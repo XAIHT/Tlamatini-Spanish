@@ -130,11 +130,20 @@ class SpanishCatalogMigrationTests(TestCase):
     def test_every_shipped_card_has_a_scoped_contract_and_spanish_checkpoints(self):
         from agent.models import Prompt
         rows = list(Prompt.objects.order_by('pk'))
-        self.assertEqual(len(rows), 127)
+        from agent.rag.config import runtime_instance_context
+        from agent.prompt_catalog_v1 import REVISIONS
+        self.assertEqual(len(rows), 133)
+        self.assertEqual(sum(not row.hidden for row in rows), 131)
+        context = runtime_instance_context()
+        self.assertIn('Tlamatini-Spanish', context)
+        self.assertIn('no selecciones otra instalación', context)
+        self.assertIn('Nunca ejecutes un marcador sin resolver', context)
         for row in rows:
             with self.subTest(card=row.pk):
-                if row.pk != 8:  # Scope inventory is handled by the active guard, not an LLM.
-                    self.assertIn('ÁMBITO DE ESTA TARJETA: Tlamatini-Spanish', row.promptContent)
+                if not row.hidden:
+                    rev = REVISIONS[row.category, row.sort_rank]
+                    if rev.suffix:
+                        self.assertNotIn('ÁMBITO DE ESTA TARJETA:', row.promptContent)
                 self.assertNotRegex(row.promptContent, r'\b(?:READY|DONE|NOWINDOW|TESTNOW|SKIP)\b')
                 self.assertNotIn('http://localhost:8000', row.promptContent)
                 self.assertNotIn('C:/Development/Tlamatini', row.promptContent)

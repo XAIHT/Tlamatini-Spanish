@@ -8,7 +8,7 @@
 -->
 # Tlamatini — Exec Report (Per-Agent Execution Tables on the Final Answer)
 
-> Última versión publicada: **[v1.105.1](../changes/2026-12-09-v1.105.1.md)**.
+> Última versión publicada: **[v2.0.0](../changes/2026-12-12-v2.0.0.md)**.
 
 ## Conservado de v1.92.3 — Descargas, actualizaciones y aislamiento de compilaciones
 
@@ -107,7 +107,9 @@ two entry points when interpreting a report. [Voice contract](../chat-microphone
 
 ## Scope — what gets captured
 
-Captured tools live in a single module-level map in `agent/mcp_agent.py`:
+`_resolve_exec_report_spec()` en `agent/mcp_agent.py` consulta primero las entradas explícitas y después el registro de agentes de chat. El fragmento siguiente muestra algunas entradas explícitas.
+
+Los seis [agentes poscuánticos](../post-quantum-agents.md), incluido KyberVerifSign de solo lectura, se resuelven mediante el registro. La clave `kyberkeygen` corresponde a `chat_agent_kyberkeygen`. La herramienta heredada `chat_agent_legacybufferkeys` usa `legacybufferkeys` para separar las dos tablas. Comprueba `success`, `signature_valid` y `trusted` en el resultado. Completar el diagnóstico por sí solo no acredita una firma válida ni un certificado confiable.
 
 ```python
 _EXEC_REPORT_TOOLS: Dict[str, Tuple[str, str]] = {
@@ -140,7 +142,7 @@ _EXEC_REPORT_TOOLS: Dict[str, Tuple[str, str]] = {
     "chat_agent_telegrammer":  ("telegrammer",    "Telegrammer"),
     "chat_agent_whatsapper":   ("whatsapper",     "Whatsapper"),
     "chat_agent_notifier":     ("notifier",       "Notifier"),
-    "chat_agent_kyber_keygen": ("kyberkeygen",    "Kyber Keygen"),
+    "chat_agent_legacybufferkeys": ("legacybufferkeys", "LegacyBufferKeys"),
     "chat_agent_kyber_cipher": ("kybercipher",    "Kyber Cipher"),
     "chat_agent_kyber_deciph": ("kyberdecipher",  "Kyber Deciph"),
     # Keyboarder is state-changing — keystrokes target the foreground
@@ -321,7 +323,7 @@ Then run `python manage.py test agent.tests.ExecReportCaptureTests` — the set 
 
 Mouser now resolves explicit physical, window and screenshot coordinates; Keyboarder binds Unicode/key delivery to a verified window; Shoter publishes capture geometry. `input_sent` is delivery evidence, not application success, and a failed or interrupted input segment must be observed before replay.
 
-Parametrizer derives its parser registry from current contracts and validates complete typed mappings. FlowCreator selects from all 86 installed agents and validates the generated graph before publishing; FlowHypervisor separates execution, kill and observation relationships and uses current desktop receipts/timing. GUI-Manager remains design only.
+Parametrizer derives its parser registry from current contracts and validates complete typed mappings. FlowCreator selects from all 93 installed agents and validates the generated graph before publishing; FlowHypervisor separates execution, kill and observation relationships and uses current desktop receipts/timing. GUI-Manager remains design only.
 
 See [configuration, examples and limitations](../desktop-input-and-flow-contracts.md), the [complete generated coverage inventory](../agent-coverage.md), and the [GUI-Manager design](../GUI-Manager-design.md).
 

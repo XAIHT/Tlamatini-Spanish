@@ -55,7 +55,7 @@ metadata:
 
 # Set Up a New ACPX Agent Key
 
-> Última versión publicada: **[v1.105.1](../../../../docs/changes/2026-12-09-v1.105.1.md)**.
+> Última versión publicada: **[v2.0.0](../../../../docs/changes/2026-12-12-v2.0.0.md)**.
 
 
 > **HEADLESS IS FORBIDDEN. VISIBLE FOREGROUND EXECUTION ONLY.** Every command, automated test, diagnostic, script, build, agent and browser must run in a visible foreground window on Angela's real desktop. Use forked CMD/PowerShell windows, `execute_forked_window: true`, and `headless: false`. Monitor live; if visibility cannot be confirmed, do not run. Read the [mandatory execution policy](../../../../TestsVisiblesAndVisibleExecutionFromClaude2Codex.md).
@@ -229,9 +229,8 @@ In the Tlamatini chat with **Multi-Turn enabled**, ask the LLM to:
    reaching the child.
 4. Call `acp_kill(session_id)`.
 
-Or run the seeded **GEMINI LIVE REASONING SHOWCASE** prompt (idPrompt 31
-from migration `0073_acpx_demo_gemini_uplift.py`) for an end-to-end
-reasoning round-trip when `agent_id=gemini`.
+Para `agent_id=gemini`, abre **ACPX, Skills y MCPs** y elige **#40 · Seguir una sesión de Gemini en vivo**.
+La demostración original de la migración `0073_acpx_demo_gemini_uplift.py` usaba el identificador 48.
 
 ## Common pitfalls
 

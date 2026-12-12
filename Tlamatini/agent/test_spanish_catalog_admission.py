@@ -1,5 +1,5 @@
 # Tlamatini Author Banner — Created by Angela López Mendoza · @angelahack1
-"""Every seeded Spanish catalog card must reach the chain in its browser modes.
+"""Verify the route for each seeded Spanish catalog card in its browser modes.
 
 Run from a verified visible PowerShell console. No catalog action is executed:
 the chain is a recording mock, while catalog migrations, browser classification
@@ -25,7 +25,11 @@ from agent.rag import interface
 
 
 class SpanishCatalogAdmissionTests(TestCase):
-    def test_every_catalog_card_reaches_the_chain_with_its_actual_browser_modes(self):
+    def test_catalog_dispatch(self):
+        from agent.catalog_dispatch_check import verify_dispatch
+        verify_dispatch(self)
+
+    def catalog_requests(self):
         rows = list(Prompt.objects.filter(hidden=False).order_by('idPrompt').values(
             'idPrompt', 'promptContent'))
         self.assertTrue(rows)
@@ -63,9 +67,23 @@ process.stdout.write(JSON.stringify(rows.map(row => {
         )
         requests = json.loads(result.stdout)
         self.assertEqual(len(requests), len(rows))
+        return rows, requests
+
+    def test_every_catalog_card_reaches_its_handler_with_actual_browser_modes(self):
+        rows, requests = self.catalog_requests()
         accepted = 0
         for row, request in zip(rows, requests):
             with self.subTest(prompt=row['idPrompt']):
+                if row['idPrompt'] == 1:
+                    # The exact account wizard bypasses the model. With no signed-in
+                    # session the real handler must refuse before launching a console.
+                    chain = Mock()
+                    self.assertTrue(request['step_by_step_enabled'])
+                    answer = interface.ask_rag(chain, request)
+                    self.assertIn('sin una sesión de usuario activa', answer)
+                    chain.invoke.assert_not_called()
+                    accepted += 1
+                    continue
                 if row['idPrompt'] == 8:
                     # A directory-scope inventory is deliberately answered from
                     # the active guard without consulting a probabilistic chain.
@@ -96,7 +114,7 @@ process.stdout.write(JSON.stringify(rows.map(row => {
                     self.assertFalse(request['multi_turn_enabled'])
                     self.assertFalse(request['exec_report_enabled'])
                 accepted += 1
-        print(f'Catalog admission: {accepted}/{len(rows)} samples reached the chain.')
+        print(f'Catalog admission: {accepted}/{len(rows)} cards followed the expected route.')
 
     def test_every_catalog_card_can_be_loaded_by_its_stable_number(self):
         from django.test import RequestFactory

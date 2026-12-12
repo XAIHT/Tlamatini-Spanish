@@ -8,7 +8,11 @@
 -->
 # Tlamatini — Change Pivot / Rollback Log
 
-> Última versión publicada: **[v1.105.1](docs/changes/2026-12-09-v1.105.1.md)**.
+> Última versión publicada: **[v2.0.0](docs/changes/2026-12-12-v2.0.0.md)**.
+
+## v2.0.0 — Archivos postcuánticos, 131 prompts y protección de borradores en Canvas
+
+Seis agentes Kyber permiten cifrar, descifrar, firmar y verificar archivos, generar claves y emitir certificados. Canvas protege tus borradores si cambia el archivo en disco. El catálogo conserva los modos de ejecución de sus 131 tarjetas. Los flujos antiguos conservan LegacyBufferKeys. Actualiza las llamadas directas al generador anterior según la guía de migración.
 
 ## v1.105.1 — El modo de voz espera a que termines una petición larga (la compuerta de sonido)
 

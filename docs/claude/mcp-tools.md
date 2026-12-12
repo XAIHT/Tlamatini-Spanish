@@ -8,7 +8,7 @@
 -->
 # Tlamatini — Creating a New MCP or Tool
 
-> Última versión publicada: **[v1.105.1](../changes/2026-12-09-v1.105.1.md)**.
+> Última versión publicada: **[v2.0.0](../changes/2026-12-12-v2.0.0.md)**.
 
 ## Interactor y los documentos del Canvas
 
@@ -115,7 +115,11 @@ tool/flow arguments; do not volunteer hardcoded model names. External MCP server
 and ACPX CLI provider models retain their own settings. See
 [model configuration](../model_configuration.md) for all 38 fields and checks.
 
-**Full guide**: `Tlamatini/.mcps/create_new_mcp.md`
+## Herramientas poscuánticas en el chat y en stdio
+
+KyberKeyGen, KyberEncryptor, KyberDecryptor, KyberSigner, KyberVerifSign y KyberCertIssuer son plantillas nativas de flujo. El chat usa una entrada de `chat_agent_registry.py` por plantilla. El servidor stdio de la raíz genera cada herramienta a partir del nombre del directorio y de `config.yaml`. Los seis agentes usan el motor local y funcionan sin añadir proveedores de contexto, servidores MCP externos ni registros ACPX.
+
+Consulta la [tabla de herramientas](../../TLAMATINI_MCP.md), la [guía de archivos y certificados](../post-quantum-agents.md), la [habilidad instalada para crear MCP](../../Tlamatini/agent/skills_pkg/create_new_mcp/SKILL.md) y la [guía de integración MCP](../../Tlamatini/.mcps/create_new_mcp.md). Mantén separado `chat_agent_kyberkeygen` de la herramienta heredada `chat_agent_legacybufferkeys`.
 
 ## First Decision: Classify the request
 
@@ -229,7 +233,7 @@ The `GET` payload also carries a **`runtime`** block (availability + path + `sou
 
 ### Static triage from chat: the MCP Doctor agent (#78)
 
-The **MCP Doctor** workflow agent (canvas + wrapped `chat_agent_mcp_doctor`) does **STATIC catalog triage with no live connect**: transport, runtime (docker / npx / uvx / python / node / …), command-on-PATH, placeholder-secret detection, blockers, and a next-step. It emits `INI_SECTION_MCP_DOCTOR` (a Parametrizer source) and is captured automatically in the Exec Report. Seeded by migrations 0141/0142/0143 (Agent row / `Chat-Agent-MCP-Doctor` Tool row / demo prompt 81). See `docs/claude/agents.md` (MCP Doctor entry).
+The **MCP Doctor** workflow agent (canvas + wrapped `chat_agent_mcp_doctor`) does **STATIC catalog triage with no live connect**: transport, runtime (docker / npx / uvx / python / node / …), command-on-PATH, placeholder-secret detection, blockers, and a next-step. It emits `INI_SECTION_MCP_DOCTOR` (a Parametrizer source) and is captured automatically in the Exec Report. Las migraciones 0141 a 0143 crearon los registros Agent y Tool (`Chat-Agent-MCP-Doctor`) y el ejemplo original con el identificador 81. En el catálogo actual, elige **#41 · Comprobar conexiones MCP externas**. See `docs/claude/agents.md` (MCP Doctor entry).
 
 ### Contrast: External MCPs vs the other MCP-ish surfaces
 
@@ -292,7 +296,7 @@ Implemented via `_disabled_skill_names()` in `agent/acpx/tools.py` — fails ope
 
 Mouser now resolves explicit physical, window and screenshot coordinates; Keyboarder binds Unicode/key delivery to a verified window; Shoter publishes capture geometry. `input_sent` is delivery evidence, not application success, and a failed or interrupted input segment must be observed before replay.
 
-Parametrizer derives its parser registry from current contracts and validates complete typed mappings. FlowCreator selects from all 87 installed agents and validates the generated graph before publishing; FlowHypervisor separates execution, kill and observation relationships and uses current desktop receipts/timing. GUI-Manager remains design only.
+Parametrizer derives its parser registry from current contracts and validates complete typed mappings. FlowCreator selects from all 93 installed agents and validates the generated graph before publishing; FlowHypervisor separates execution, kill and observation relationships and uses current desktop receipts/timing. GUI-Manager remains design only.
 
 See [configuration, examples and limitations](../desktop-input-and-flow-contracts.md), the [complete generated coverage inventory](../agent-coverage.md), and the [GUI-Manager design](../GUI-Manager-design.md).
 

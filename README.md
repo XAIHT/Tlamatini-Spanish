@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/XAIHT/Tlamatini-Spanish/releases/tag/v1.105.1"><img src="https://img.shields.io/badge/RELEASE-v1.105.1-38BDF8?style=for-the-badge&labelColor=101827" alt="Tlamatini versión de lanzamiento v1.105.1" /></a>
+  <a href="https://github.com/XAIHT/Tlamatini-Spanish/releases/tag/v2.0.0"><img src="https://img.shields.io/badge/RELEASE-v2.0.0-38BDF8?style=for-the-badge&labelColor=101827" alt="Tlamatini versión de lanzamiento v2.0.0" /></a>
   <a href="#installation"><img src="https://img.shields.io/badge/WINDOWS-10%20%7C%2011-14B8A6?style=for-the-badge&labelColor=101827" alt="Windows 10 and 11" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/OPEN%20SOURCE-MIT-E9C46A?style=for-the-badge&labelColor=101827" alt="MIT open source" /></a>
   <a href="https://discord.gg/WFQsrskgc"><img src="https://img.shields.io/badge/DISCORD-JOIN%20US-818CF8?style=for-the-badge&labelColor=101827&logo=discord&logoColor=white" alt="Join the community on Discord" /></a>
@@ -31,15 +31,15 @@
   <a href="https://xaiht.org">Sitio web</a> ·
   <a href="BookOfTlamatini.md">Guía completa</a> ·
   <a href="Tlamatini-Architecture.pdf">Atlas de arquitectura</a> ·
-  <a href="docs/changes/2026-12-09-v1.105.1.md">Novedades</a>
+  <a href="docs/changes/2026-12-12-v2.0.0.md">Novedades</a>
 </p>
 
 > > [!IMPORTANT]
 > **EL PODER COMPLETO EMPIEZA CON OLLAMA PRO.** Una **suscripción Ollama Pro o superior** activa es un prerrequisito para la experiencia completa que Tlamatini busca ofrecer. Tlamatini en sí es **gratis y de código abierto**; la suscripción de Ollama es una compra aparte que se hace directamente con [Ollama](https://ollama.com/pricing). Las ejecuciones largas de agents, los contextos grandes de proyecto, las llamadas repetidas a tools y el trabajo de visión en paralelo necesitan una capacidad de nube considerable. Pro es el nivel mínimo previsto; las cargas de trabajo más pesadas pueden necesitar más capacidad. [Entiende los requisitos →](#requirements)
 
 <p align="center">
-  <b>87 workflow agents</b> &nbsp;·&nbsp; <b>68 agents que se invocan desde el chat</b> &nbsp;·&nbsp; <b>111 tools integrados</b><br />
-  <sub>Inventario de la versión publicada con Torrenter. Los 111 tools incluyen los 68 wrappers de chat. Los servidores MCP externos activos agregan sus propios tools.</sub>
+  <b>93 workflow agents</b> &nbsp;·&nbsp; <b>74 agents que se invocan desde el chat</b> &nbsp;·&nbsp; <b>117 tools integrados</b><br />
+  <sub>Catálogo actual de fuentes con los seis agentes PQC: 117 tools, incluidos 74 wrappers de chat. Los servidores MCP externos activos agregan sus propios tools.</sub>
 </p>
 
 <p align="center">
@@ -52,7 +52,11 @@
 </p>
 
 
-> Última versión publicada: **[v1.105.1](docs/changes/2026-12-09-v1.105.1.md)**.
+> Última versión publicada: **[v2.0.0](docs/changes/2026-12-12-v2.0.0.md)**.
+
+## v2.0.0 — Archivos postcuánticos, 131 prompts y protección de borradores en Canvas
+
+Seis agentes Kyber permiten cifrar, descifrar, firmar y verificar archivos, generar claves y emitir certificados. Canvas protege tus borradores si cambia el archivo en disco. El catálogo conserva los modos de ejecución de sus 131 tarjetas. Los flujos antiguos conservan LegacyBufferKeys. Actualiza las llamadas directas al generador anterior según la guía de migración.
 
 ## v1.105.1 — El modo de voz espera a que termines una petición larga
 
@@ -196,7 +200,7 @@ El compilador combinado anticipa el número que informará cada edición antes d
 
 ## Edita, aprende, ejecuta
 
-La versión 1.105.1 mantiene a Tlamatini cerca del trabajo mismo: **un canvas editable, una tutora que lee tu texto en vivo y terminales reales que puedes ver.**
+La versión 2.0.0 mantiene a Tlamatini cerca del trabajo mismo: **un canvas editable, una tutora que lee tu texto en vivo y terminales reales que puedes ver.**
 
 ### ✍️ Edita el archivo junto a la conversación
 
@@ -236,7 +240,7 @@ Activa **Multi-Turn**, habilita **Interactor** en **Config ▸ Configurar MCPs/T
 
 Abre **Views ▸ Terminals** para trabajar con sesiones reales de **CMD y PowerShell**. Tlamatini escribe los comandos tecla por tecla, espera el resultado y lo lee de vuelta. Puedes usar pestañas, vistas divididas o una cuadrícula, y presionar **Esc** para tomar el teclado.
 
-Terminater funciona desde el **chat Multi-Turn**, el **Agentic Control Panel** y el **Prompt Flow Panel**. Empieza con **Catálogo de prompts ▸ Run & Execute** para un primer vistazo, una entrega y un recorrido guiado. [Explora Terminater →](docs/terminater.md)
+Terminater funciona desde el **chat Multi-Turn**, el **Agentic Control Panel** y el **Prompt Flow Panel**. Empieza con **Catálogo de prompts ▸ Correr y ejecutar**. Las tarjetas **127 a 129** te permiten abrir una terminal, compartir el control y seguir un recorrido guiado. [Explora Terminater →](docs/terminater.md)
 
 ### Elige cómo escribe, enseña y habla
 
@@ -247,13 +251,13 @@ segmento de enseñanza, elige qué dice y cuándo, y deja que la voz termine ant
 teclear. Los presets **Estándar** y **Aprendizaje guiado** te dan un punto de partida;
 la Vista previa te deja probar el borrador antes de guardar. [Explora la configuración →](docs/interaction-settings.md)
 
-**Versión de lanzamiento [1.105.1](docs/changes/2026-12-09-v1.105.1.md).** Torrenter permite gestionar las descargas de cada cuenta desde el chat y el panel de control agéntico. El Editor en vivo y Terminater admiten hasta 250 WPM. El actualizador distribuye el desinstalador y conserva la bóveda. Cada compilación mantiene un bloqueo sobre el entorno de Python correspondiente a sus dependencias.
+**Versión de lanzamiento [2.0.0](docs/changes/2026-12-12-v2.0.0.md).** Torrenter permite gestionar las descargas de cada cuenta desde el chat y el panel de control agéntico. El Editor en vivo y Terminater admiten hasta 250 WPM. El actualizador distribuye el desinstalador y conserva la bóveda. Cada compilación mantiene un bloqueo sobre el entorno de Python correspondiente a sus dependencias.
 
 **Desde [v1.91.0](docs/changes/2026-10-23-v1.91.0.md):** el diálogo de configuración
 compartido controla el comportamiento real del editor y de la terminal en el chat y en ambos
-paneles de control. Esta configuración está incluida en la versión de lanzamiento **1.105.1**.
+paneles de control. Esta configuración está incluida en la versión de lanzamiento **2.0.0**.
 
-**Historial de releases:** la edición en el canvas llegó con la v1.89.0; la tutoría del editor en vivo encabeza la [v1.90.0](docs/changes/2026-10-22-v1.90.0.md), junto con las terminales visibles que se presentaron en la [v1.88.0](docs/changes/2026-10-20-v1.88.0.md). El [registro de 1.97.0](docs/changes/2026-11-21-v1.97.0.md) agregó el Canvas con varios documentos, el [registro de 1.99.0](docs/changes/2026-11-30-v1.99.0.md) agregó el modo de voz, el [registro de 1.100.0](docs/changes/2026-12-01-v1.100.0.md) agregó el steering y las respuestas habladas, el [registro de 1.101.0](docs/changes/2026-12-03-v1.101.0.md) agregó hablarle encima, el [registro de 1.102.0-beta.1](docs/changes/2026-12-05-v1.102.0-beta.1.md) agregó los comandos de voz y la escucha en la tarjeta gráfica, el [registro de 1.103.0](docs/changes/2026-12-06-v1.103.0.md) agregó el botón Guiar, el [registro de 1.105.0](docs/changes/2026-12-07-v1.105.0.md) agregó el modo de voz y su avatar que se turnan y la instalación justo donde dices, y el [registro de 1.105.1](docs/changes/2026-12-09-v1.105.1.md) describe la última versión publicada.
+**Historial de releases:** la edición en el canvas llegó con la v1.89.0; la tutoría del editor en vivo encabeza la [v1.90.0](docs/changes/2026-10-22-v1.90.0.md), junto con las terminales visibles que se presentaron en la [v1.88.0](docs/changes/2026-10-20-v1.88.0.md). El [registro de 1.97.0](docs/changes/2026-11-21-v1.97.0.md) agregó el Canvas con varios documentos, el [registro de 1.99.0](docs/changes/2026-11-30-v1.99.0.md) agregó el modo de voz, el [registro de 1.100.0](docs/changes/2026-12-01-v1.100.0.md) agregó el steering y las respuestas habladas, el [registro de 1.101.0](docs/changes/2026-12-03-v1.101.0.md) agregó hablarle encima, el [registro de 1.102.0-beta.1](docs/changes/2026-12-05-v1.102.0-beta.1.md) agregó los comandos de voz y la escucha en la tarjeta gráfica, el [registro de 1.103.0](docs/changes/2026-12-06-v1.103.0.md) agregó el botón Guiar, el [registro de 1.105.0](docs/changes/2026-12-07-v1.105.0.md) agregó el modo de voz y su avatar que se turnan y la instalación justo donde dices, y el [registro de 1.105.1](docs/changes/2026-12-09-v1.105.1.md) documenta las peticiones largas de voz. La [guía de la versión 2.0.0](docs/changes/2026-12-12-v2.0.0.md) explica la migración de herramientas.
 
 ## Habla y escucha
 
@@ -269,13 +273,28 @@ El dictado directo usa el micrófono de la **computadora donde corre Tlamatini**
 
 **Habla con ella sin usar las manos.** Haz clic en **Hablar** —entre **Mic** y **Enviar**— o presiona **Ctrl+Alt+V**. Ella escucha hasta que terminas, envía tus palabras como un mensaje del chat, lee su respuesta en voz alta y vuelve a escuchar; **Esc** termina, **M** silencia y la **barra espaciadora** salta. Hablar usa el micrófono del dispositivo que muestra la página, en `localhost` o con HTTPS. [Modo de voz →](docs/voice-mode.md)
 
+## Criptografía poscuántica de archivos
+
+| Agente | Función |
+|---|---|
+| **KyberKeyGen** | Genera un par de claves ML-KEM-1024 o ML-DSA-87. Devuelve las rutas de la clave pública PEM y de la privada PKCS#8 protegida con DPAPI para la cuenta actual de Windows. |
+| **KyberEncryptor** | Cifra un archivo para un destinatario ML-KEM-1024 mediante CMS AuthEnvelopedData, HKDF-SHA256, AES-256-KW y AES-256-GCM. Requiere una ruta de salida nueva. |
+| **KyberDecryptor** | Abre un sobre CMS con la clave privada ML-KEM-1024 protegida correspondiente. Solo escribe los datos recuperados en un archivo nuevo si la autenticación tiene éxito. |
+| **KyberSigner** | Crea una firma CMS separada. ML-DSA-87 firma los atributos que contienen el resumen SHA-512 del archivo. Se puede incluir el certificado correspondiente del firmante. |
+| **KyberVerifSign** | Verifica el archivo original y la firma CMS separada ML-DSA-87. Informa por separado sobre la validez de la firma y la confianza en una CA raíz explícita. No modifica archivos. |
+| **KyberCertIssuer** | Crea una CA raíz autofirmada con ML-DSA-87 o emite un certificado X.509 de firma ML-DSA-87 o de encapsulación ML-KEM-1024. Conserva intacto el almacén de confianza de Windows. |
+
+Para **cifrar** elige un par ML-KEM-1024. Para **firmar** genera otro par con ML-DSA-87. Reserva LegacyBufferKeys para los flujos anteriores con Kyber-Cipher o Kyber-DeCipher.
+
+Los seis agentes se pueden configurar en el panel, enlazar con Parametrizer e invocar desde el chat o el conector MCP local. Consulta la [guía de parámetros y ejemplos](docs/post-quantum-agents.md) y los [nombres exactos de las herramientas](TLAMATINI_MCP.md#archivos-y-firmas-poscuánticas).
+
 ## Workflows visuales
 
 **Dibuja el proceso. Conecta a los especialistas. Ejecútalo otra vez.** Abre **Paneles** para elegir el espacio de trabajo que le queda a tu tarea.
 
 | Agentic Control Panel · `.flw` | Prompt Flow Panel · `.fpmt` |
 | :--- | :--- |
-| Acomoda **87 tipos de agent**, configura su trabajo y conéctalos en flows ejecutables. | Compón prompts, decisiones, embeddings, preguntas al usuario y operaciones ejecutables. |
+| Acomoda **93 tipos de agent**, configura su trabajo y conéctalos en flows ejecutables. | Compón prompts, decisiones, embeddings, preguntas al usuario y operaciones ejecutables. |
 | Usa **Parametrizer** para pasar el output de un agent a la configuración del siguiente. | **User Input** se detiene a esperar una respuesta real; **User Commentary** agrega notas con formato para explicar el diseño. |
 | Pídele a **FlowCreator** que convierta un objetivo en un flow que se pueda cargar en el canvas, y luego inspecciónalo y refínalo. | Guarda secuencias de prompts reutilizables, sigue su output de ejecución y cambia el tamaño de los paneles de canvas y de output por separado. |
 | Busca agents, duplica nodos ya configurados, deshaz, rehaz, haz zoom y ajusta. | Mantén notas explicativas en el canvas mientras el flow ejecutable hace el trabajo. |
@@ -404,7 +423,7 @@ Usa **Config ▸ URLs** para los endpoints de servicios y **Config ▸ Access Ke
 
 ### 5 · Dale algo que construir
 
-Activa **Multi-Turn**, habilita los tools que necesita tu tarea y abre el **Catálogo de prompts**. Sus ejemplos guiados son la forma más fácil de descubrir una capacidad con sus modos y configuración requeridos.
+Abre el **[Catálogo de prompts](docs/prompt-catalog.md)** en el chat. Hay 131 tarjetas y la primera sección es **Primeros pasos**. Una tarjeta sustituye tu borrador y activa los modos que indican sus insignias. Revisa la acción, completa los campos obligatorios `[[ … ]]` y habilita las herramientas necesarias antes de pulsar **Enviar**.
 
 Prueba una primera tarea con un alcance claro:
 
@@ -434,7 +453,7 @@ Elige una puerta de entrada y profundiza tanto como lo necesite tu proyecto.
 | :--- | :--- |
 | [Book of Tlamatini](BookOfTlamatini.md) | La guía completa, la arquitectura, los workflows y la historia del desarrollo. |
 | [Todos los agents](agents_descriptions.md) | El catálogo de especialistas y el rol de cada agent. |
-| [Registro de la versión v1.105.1](docs/changes/2026-12-09-v1.105.1.md) | La última versión publicada: el modo de voz espera a que termines una petición larga, hasta tres minutos y 12,000 caracteres. |
+| [Versión 2.0.0](docs/changes/2026-12-12-v2.0.0.md) | Seis agentes Kyber, migración de herramientas, 131 prompts y protección de borradores en Canvas. |
 | [Registro de la versión v1.105.0](docs/changes/2026-12-07-v1.105.0.md) | El modo de voz y su avatar se turnan, las dos voces dicen cada casilla con las mismas palabras, y la instalación va justo donde dices, con un Abortar que deshace todo. |
 | [Registro de la versión v1.103.0](docs/changes/2026-12-06-v1.103.0.md) | Un botón Guiar junto a Cancelar para guiarla desde el cuadro de mensaje mientras trabaja. |
 | [Registro de la versión v1.102.0-beta.1](docs/changes/2026-12-05-v1.102.0-beta.1.md) | Comandos hablados, Multi-Turn y Ask Execs por voz, los archivos de su voz y la escucha en la tarjeta gráfica. |

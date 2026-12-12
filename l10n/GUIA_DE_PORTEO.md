@@ -8,7 +8,7 @@
 -->
 # Guía de porteo: Tlamatini al español de México
 
-> Última versión publicada: **[v1.105.1](../docs/changes/2026-12-09-v1.105.1.md)**.
+> Última versión publicada: **[v2.0.0](../docs/changes/2026-12-12-v2.0.0.md)**.
 
 Esta guía explica cómo se construye y cómo se mantiene **Tlamatini-Spanish** a partir de
 **Tlamatini** (inglés). Reúne el estilo, la terminología, el alcance, el método y el control
@@ -147,10 +147,7 @@ el catálogo `es_MX` del admin de Django tiene 48 entradas vacías y su última 
 
 ### 3.2 Lo que nunca se traduce
 
-1. **Los nombres de los agents**, byte por byte: `Executer`, `File-Creator`, `STM32er`,
-   `Kyber-KeyGen`, `Image-Interpreter`… El guion y las mayúsculas son funcionales: el
-   nombre es la llave de la base de datos, de la clase CSS del canvas y del tool
-   `chat_agent_<nombre>`. Sólo cambia la oración que lo rodea.
+1. Conserva **los nombres de los agentes** tal como aparecen en el catálogo, incluidos guiones y mayúsculas. Algunos ejemplos son `Executer`, `File-Creator`, `STM32er`, `KyberKeyGen`, `LegacyBufferKeys` e `Image-Interpreter`. Traduce la oración que los rodea y conserva los identificadores de las herramientas como `chat_agent_kyberkeygen` y `chat_agent_legacybufferkeys`.
 2. **El vocabulario del producto:** Tlamatini, XAIHT, ACPX, MCP/MCPs, Agents, Tools,
    Skills, Multi-Turn, Exec report, Ask Execs, Compact mode, Self-modify, canvas, flow,
    Flows, prompt, log, skill, Wizard, Access Keys Wizard, Agentic Control Panel, Prompt

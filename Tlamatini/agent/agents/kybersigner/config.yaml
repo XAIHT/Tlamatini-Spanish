@@ -1,0 +1,10 @@
+# KyberSigner Agent Configuration
+# Las rutas deben ser absolutas y explicitas. Nunca se sobrescriben archivos.
+# Las claves privadas se indican mediante referencias protegidas, nunca su contenido.
+input_path: ""
+private_key_ref: ""
+signer_certificate_path: ""
+output_path: ""
+max_input_bytes: 67108864
+source_agents: []
+target_agents: []

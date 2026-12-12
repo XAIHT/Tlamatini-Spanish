@@ -375,7 +375,9 @@ def catalog_sections() -> list[tuple[str, str]]:
     block = re.search(r"PROMPT_CATEGORY_ORDER\s*=\s*\[(.*?)\n\]", text, re.S)
     if not block:
         raise RuntimeError("PROMPT_CATEGORY_ORDER not found")
-    return re.findall(r"\('([a-z0-9_]+)',\s*'([^']+)'\)", block.group(1))
+    # The fallback category is empty on a fresh installation.
+    categories = re.findall(r"\('([a-z0-9_]+)',\s*'([^']+)'\)", block.group(1))
+    return [(key, label) for key, label in categories if key != "other"]
 
 
 def acpx_peers() -> list[str]:
@@ -440,18 +442,11 @@ def release_facts(published: dict, head_short: str) -> dict:
 
 def release_statements(rel: dict, version: str) -> tuple[list[str], list[list[str]], list[tuple[str, str]]]:
     statements = [
-        f"**La última versión publicada es {version}.** La aplicación, las guías, "
-        "el dossier PDF y la presentación utilizan esta única versión.",
-        f"Esta guía documenta el árbol de trabajo revisado a partir del commit `{rel['head_short']}` y las funciones "
-        "de la versión completa: el modo de voz que espera a que termines una petición larga, "
-        "el modo de voz y el avatar que se turnan, la instalación justo donde dices, "
-        "el botón Guiar junto a Cancelar, comandos hablados, Multi-Turn y Ask "
-        "Execs por voz, los archivos de su "
-        "voz y la escucha en la tarjeta gráfica, hablarle encima en el modo de voz, el modelo de voz cargado "
-        "desde el disco, steering, respuestas del modo de voz oración por oración, "
-        "modo de voz, configuración guiada de xaiht.org, nombres canónicos para Ask Execs, "
-        "las correcciones de PDFer, PPTXer, LaTeXer y Torrenter, el Canvas multidocumento, el control "
-        "remoto de Tlamatini-RC y los cambios incluidos de canvas, voz y ejecución.",
+        f"**La última versión publicada es {version}.** Las dos ediciones tienen 93 agentes de flujo y 131 tarjetas.",
+        f"Esta guía parte del commit `{rel['head_short']}`. Los seis agentes Kyber separan el cifrado de las firmas. "
+        "Los flujos antiguos conservan LegacyBufferKeys. Revisa las llamadas directas al generador anterior.",
+        "Canvas protege tus cambios si otra aplicación modifica el archivo. "
+        "Puedes consultar las carpetas permitidas mientras se carga el modelo.",
     ]
     points = [("Última versión publicada", version),
               ("Commit base inspeccionado", rel["head_short"]),
@@ -639,7 +634,7 @@ def main() -> None:
     from dossier_content import build_chapters, validate_families
     from dossier_pdf import build_pdf
     from dossier_pptx import build_pptx
-    from dossier_verify import verify_all
+    from dossier_verify import close_previous_render, verify_all
 
     BUILD_DIR.mkdir(parents=True, exist_ok=True)
     print("Collecting source, Git, release and line-count facts...", flush=True)
@@ -653,6 +648,7 @@ def main() -> None:
     pdf_pages = build_pdf(facts, chapters, PDF_OUTPUT)
     print(f"PDF written: {PDF_OUTPUT} ({pdf_pages} pages)")
     print("Rendering the complete PowerPoint dossier...", flush=True)
+    close_previous_render(PPT_OUTPUT)
     slides = build_pptx(facts, chapters, PPT_OUTPUT)
     print(f"PPTX written: {PPT_OUTPUT} ({slides} slides)")
     report = verify_all(facts, PDF_OUTPUT, PPT_OUTPUT)
