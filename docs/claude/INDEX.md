@@ -8,7 +8,11 @@
 -->
 # docs/claude/ — Tlamatini AI-Assistant Docs Index
 
-> Última versión publicada: **[v2.1.0](../changes/2026-12-12-v2.1.0.md)**.
+> Última versión publicada: **[v2.1.1](../changes/2026-12-13-v2.1.1.md)**.
+
+## v2.1.1 — Guía actualizada de la asistente
+
+La guía que consulta Tlamatini distingue los **93 agentes de flujo** de las **131 tarjetas** del catálogo. Corrige las rutas de los menús y archivos, los tiempos de espera y la explicación de los permisos de Ask Execs. [Notas de la versión](../changes/2026-12-13-v2.1.1.md)
 
 ## v2.1.0 — Cómo distingue Tlamatini la voz del texto
 

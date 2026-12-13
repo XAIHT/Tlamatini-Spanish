@@ -1,6 +1,6 @@
 # Compilación conjunta de las ediciones inglesa y española
 
-> Última versión publicada: **[v2.1.0](changes/2026-12-12-v2.1.0.md)**.
+> Última versión publicada: **[v2.1.1](changes/2026-12-13-v2.1.1.md)**.
 
 ## Incluido desde v1.92.4 — Versiones coincidentes, identidad explícita y Markdown legible
 

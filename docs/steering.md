@@ -1,6 +1,6 @@
 # Guiar a Tlamatini mientras trabaja (steering)
 
-> Última versión publicada: **[v2.1.0](changes/2026-12-12-v2.1.0.md)**.
+> Última versión publicada: **[v2.1.1](changes/2026-12-13-v2.1.1.md)**.
 
 > **Agregado el 1 de diciembre de 2026 y publicado en la v1.100.0.** Las pruebas unitarias
 > pasan y la prueba visible pasó 22 de 22 en las dos ediciones. Consulta el

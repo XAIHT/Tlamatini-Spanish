@@ -1,7 +1,7 @@
 <!-- Tlamatini Author Banner — Angela López Mendoza -->
 # Markdown en las pestañas del Canvas
 
-> Última versión publicada: **[v2.1.0](changes/2026-12-12-v2.1.0.md)**.
+> Última versión publicada: **[v2.1.1](changes/2026-12-13-v2.1.1.md)**.
 
 ## Archivos legibles con controles aislados — 1.92.4
 

@@ -1,7 +1,7 @@
 <!-- Tlamatini Author Banner — Angela López Mendoza -->
 # Prompt Flow Run output resizing — 2026-10-04
 
-> Última versión publicada: **[v2.1.0](2026-12-12-v2.1.0.md)**.
+> Última versión publicada: **[v2.1.1](2026-12-13-v2.1.1.md)**.
 
 
 ## Request

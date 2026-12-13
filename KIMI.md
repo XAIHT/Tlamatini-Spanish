@@ -12,7 +12,11 @@
 
 # ⛔ PRIVATE DATA GUARD — ABSOLUTE, NON-NEGOTIABLE, READ FIRST ⛔
 
-> Última versión publicada: **[v2.1.0](docs/changes/2026-12-12-v2.1.0.md)**.
+> Última versión publicada: **[v2.1.1](docs/changes/2026-12-13-v2.1.1.md)**.
+
+## v2.1.1 — Guía actualizada de la asistente
+
+La guía que consulta Tlamatini distingue los **93 agentes de flujo** de las **131 tarjetas** del catálogo. Corrige las rutas de los menús y archivos, los tiempos de espera y la explicación de los permisos de Ask Execs. [Notas de la versión](docs/changes/2026-12-13-v2.1.1.md)
 
 ## v2.1.0 — Cómo distingue Tlamatini la voz del texto
 
@@ -161,7 +165,7 @@ siguen pendientes. Consulta [uso, límites y evidencia](docs/changes/2026-11-23-
   de resultados tardíos y aislamiento de cuenta; no aplicar texto a otra pestaña.
 - Incluir gestor, estilos, adaptadores y `canvas_documents_context.py` en recursos
   estáticos, importaciones y copia del código. No añadir agentes ni migraciones
-  por este módulo. Versión actual publicada: **2.1.0**.
+  por este módulo. Versión actual publicada: **2.1.1**.
 
 Contrato y comprobaciones: [pestañas del Canvas](docs/changes/2026-11-21-canvas-document-tabs.md)
 y [guía de edición](docs/canvas-editing.md).
