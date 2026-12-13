@@ -2338,6 +2338,33 @@ def sheet_release_11051():
     return sh
 
 
+def sheet_input_source():
+    sh = new_sheet('Cómo llega el mensaje al modelo',
+                   f"Última versión publicada {TAG}", "integration")
+    cards = [
+        ['1. Identificar el origen', 'Lpresentation', [
+            'Mic y Hablar envían voice_input con la transcripción.',
+            'Un borrador nuevo y el dictado de Win+H llegan como texto.',
+        ]],
+        ['2. Elegir la respuesta', 'Ltransport', [
+            'voice_mode solicita una respuesta hablada.',
+            'Se puede leer en voz alta la respuesta a un texto.',
+        ]],
+        ['3. Buscar y guardar', 'Lplatform', [
+            'Las búsquedas usan las palabras originales.',
+            'El historial guarda el mensaje sin la etiqueta de origen.',
+        ]],
+        ['4. Responder', 'Lintelligence', [
+            'input_origin.py indica al modelo el origen del mensaje.',
+            'Cada corrección conserva su propio origen.',
+        ]],
+    ]
+    for i, (title, color, lines) in enumerate(cards):
+        box(sh.body, 12 if i % 2 == 0 else 215, TOP - 82 * (i // 2),
+            193, color, title, lines, h=72, size=14, tsize=14)
+    return sh
+
+
 def sheet_current_release():
     sh = new_sheet('Archivos postcuánticos y borradores protegidos',
                    f"Última versión publicada {TAG}", "integration")
@@ -2655,6 +2682,7 @@ sheet_canvas_documents()
 sheet_interaction_settings()
 sheet_torrenter()
 sheet_release_11051()
+sheet_input_source()
 sheet_current_release()
 sheet_release_11050()
 sheet_release_builds()

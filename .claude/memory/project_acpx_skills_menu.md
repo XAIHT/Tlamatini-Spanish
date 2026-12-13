@@ -15,7 +15,7 @@ metadata:
 ═══════════════════════════════════════════════════════════════════
 -->
 
-> Última versión publicada: **[v2.0.0](../../docs/changes/2026-12-12-v2.0.0.md)**.
+> Última versión publicada: **[v2.1.0](../../docs/changes/2026-12-12-v2.1.0.md)**.
 
 
 Shipped v1 of the ACPX-Skills admin UI on 2026-05-17. The chat navbar now has a fourth dropdown between **Agents** and **Config** with four entries:

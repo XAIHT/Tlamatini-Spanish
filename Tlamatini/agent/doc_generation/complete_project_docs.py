@@ -443,10 +443,8 @@ def release_facts(published: dict, head_short: str) -> dict:
 def release_statements(rel: dict, version: str) -> tuple[list[str], list[list[str]], list[tuple[str, str]]]:
     statements = [
         f"**La última versión publicada es {version}.** Las dos ediciones tienen 93 agentes de flujo y 131 tarjetas.",
-        f"Esta guía parte del commit `{rel['head_short']}`. Los seis agentes Kyber separan el cifrado de las firmas. "
-        "Los flujos antiguos conservan LegacyBufferKeys. Revisa las llamadas directas al generador anterior.",
-        "Canvas protege tus cambios si otra aplicación modifica el archivo. "
-        "Puedes consultar las carpetas permitidas mientras se carga el modelo.",
+        f"Esta guía parte del commit `{rel['head_short']}`. Cada mensaje indica al modelo si se dictó o se escribió.",
+        "Las correcciones conservan su origen. El historial y las búsquedas usan las palabras originales.",
     ]
     points = [("Última versión publicada", version),
               ("Commit base inspeccionado", rel["head_short"]),

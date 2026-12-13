@@ -12,7 +12,11 @@
 
 # ⛔ PRIVATE DATA GUARD — ABSOLUTE, NON-NEGOTIABLE, READ FIRST ⛔
 
-> Última versión publicada: **[v2.0.0](docs/changes/2026-12-12-v2.0.0.md)**.
+> Última versión publicada: **[v2.1.0](docs/changes/2026-12-12-v2.1.0.md)**.
+
+## v2.1.0 — Cómo distingue Tlamatini la voz del texto
+
+Al usar **Mic** o **Hablar**, Tlamatini recibe el mensaje como voz. Si escribes la misma pregunta, la recibe como texto. Cada corrección conserva su propio origen. La reproducción de la respuesta es independiente y la etiqueta de origen se excluye del historial y de las búsquedas. Consulta la [guía de voz](docs/voice-mode.md) y las [notas de la versión](docs/changes/2026-12-12-v2.1.0.md).
 
 ## v2.0.0 — Archivos postcuánticos, 131 prompts y protección de borradores en Canvas
 
@@ -157,7 +161,7 @@ siguen pendientes. Consulta [uso, límites y evidencia](docs/changes/2026-11-23-
   de resultados tardíos y aislamiento de cuenta; no aplicar texto a otra pestaña.
 - Incluir gestor, estilos, adaptadores y `canvas_documents_context.py` en recursos
   estáticos, importaciones y copia del código. No añadir agentes ni migraciones
-  por este módulo. Versión actual publicada: **2.0.0**.
+  por este módulo. Versión actual publicada: **2.1.0**.
 
 Contrato y comprobaciones: [pestañas del Canvas](docs/changes/2026-11-21-canvas-document-tabs.md)
 y [guía de edición](docs/canvas-editing.md).

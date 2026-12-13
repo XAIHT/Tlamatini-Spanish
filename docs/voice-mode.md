@@ -1,6 +1,6 @@
 # Modo de voz — habla con Tlamatini sin usar las manos
 
-> Última versión publicada: **[v2.0.0](changes/2026-12-12-v2.0.0.md)**.
+> Última versión publicada: **[v2.1.0](changes/2026-12-12-v2.1.0.md)**.
 
 > **El Ear en la tarjeta gráfica (2026-12-05), en la v1.102.0-beta.1.**
 > Con una tarjeta NVIDIA y los archivos de su voz, el Ear escribe tus palabras en la tarjeta:
@@ -55,6 +55,21 @@ se descartaba a los 30 s).
 | *"Adiós, Tlamatini"* / *"Goodbye, Tlamatini"* | Termina el modo de voz con una despedida |
 
 También termina solo después de **cinco minutos de silencio** o de **una hora**.
+
+## Cómo sabe Tlamatini que le hablaste
+
+**Mic** y **Hablar** identifican el mensaje como una entrada de voz. Si corriges
+una transcripción de Mic antes de enviarla, conserva ese origen. Si borras o
+reemplazas todo el borrador, recuperas un mensaje del historial o escribes otro
+mensaje, se envía como texto. El dictado de Windows (**Win+H**) llega al
+navegador como texto normal.
+
+Tlamatini recibe el origen de cada mensaje, incluidas las correcciones que le
+envías mientras trabaja. Puedes elegir por separado si quieres oír la respuesta.
+El origen se excluye del historial guardado y de las búsquedas en documentos
+y en internet.
+
+El chat envía `voice_input` para el origen y `voice_mode` para la reproducción. `agent/input_origin.py` genera la indicación que recibe el modelo.
 
 ## Respuestas habladas oración por oración (v1.100.0)
 
@@ -311,7 +326,7 @@ tomó el modo de voz · 4413 trama demasiado grande · 4429 demasiadas tramas.
 
 ## Verificaciones
 
-* Pruebas unitarias (consola visible): `python Tlamatini/manage.py test agent.test_voice_mode agent.test_voice_mode_barge agent.test_speech_model_offline agent.test_voice_mode_phase3 agent.test_voice_packs`
+* Pruebas unitarias (consola visible): `python Tlamatini/manage.py test agent.test_voice_mode agent.test_voice_mode_barge agent.test_speech_model_offline agent.test_voice_mode_phase3 agent.test_voice_packs agent.test_input_origin agent.test_steering`
 * Prueba visible (Chrome con interfaz, fotos de Shoter), puntos de control 1–4 y 9:
   `python .claude/skills/tlamatini-daily-chat-test/harness/voice_mode_visible.py` —
   pasaron 28 de 28 el 29 de noviembre de 2026.

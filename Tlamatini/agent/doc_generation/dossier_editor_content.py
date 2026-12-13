@@ -286,6 +286,20 @@ def wizard_section(section):
 
 def release_sections(section, facts):
     return [
+        section("release210", f"PUBLICADO · v{facts['version']}", "¿Voz o texto?",
+                "Haz la misma pregunta dos veces, primero con Mic y después por escrito.",
+                body=[
+                    "Pregunta «¿Cómo te envié este mensaje?» con Mic. Puedes corregir la transcripción "
+                    "antes de enviarla. Tlamatini la recibe como voz. Borra el borrador y escribe la misma "
+                    "pregunta para enviarla como texto.",
+                    "Hablar (Ctrl+Alt+V) también pide una respuesta hablada. Cada corrección indica su origen. "
+                    "El origen se excluye del historial y las búsquedas. El dictado de Windows (Win+H) llega como texto.",
+                ], deck_points=[
+                    ("Mic", "Corrige el dictado y envíalo como voz."),
+                    ("Hablar", "Usa Ctrl+Alt+V para conversar por voz."),
+                    ("Texto", "Borra el borrador y escribe otro mensaje."),
+                    ("Historial", "Se guardan y buscan solo tus palabras."),
+                ]),
         section("release200", f"PUBLICADO · v{facts['version']}", "Protege archivos y borradores",
                 "Elige una de las tarjetas 132 a 137 para trabajar con archivos y firmas.",
                 body=[

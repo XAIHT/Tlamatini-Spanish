@@ -1,6 +1,6 @@
 # Guiar a Tlamatini mientras trabaja (steering)
 
-> Última versión publicada: **[v2.0.0](changes/2026-12-12-v2.0.0.md)**.
+> Última versión publicada: **[v2.1.0](changes/2026-12-12-v2.1.0.md)**.
 
 > **Agregado el 1 de diciembre de 2026 y publicado en la v1.100.0.** Las pruebas unitarias
 > pasan y la prueba visible pasó 22 de 22 en las dos ediciones. Consulta el
@@ -56,13 +56,13 @@ solicitud, quítalo con su botón **Descartar**.
 
 ```text
 navegador: chat_steering.js — el cuadro abierto, las fichas, las notas, las palabras devueltas
-   │  {type: "steer", message, steer_id, opciones de la barra} por el socket /ws/agent/ de siempre
+   │  {type: "steer", message, voice_input, steer_id, opciones de la barra} por el socket /ws/agent/ de siempre
    ▼
 agent/consumers.py  AgentConsumer._route_steer() → steering.SteerBox, uno por cuenta,
    │                abierto en queue_llm_retrieval() mientras corre la solicitud de la cuenta
    ├── Multi-Turn: mcp_agent.MultiTurnToolAgentExecutor._read_steers()
    │      al inicio de cada paso, y una vez más antes de la respuesta final
-   │      → el modelo lee "[A MESSAGE FROM THE USER, typed while you were working ...]"
+   │      → el modelo recibe cada mensaje con su origen (voz transcrita o texto)
    │      → el mensaje se guarda en el historial; la página recibe steer-update "read"
    └── una sola vez: AgentConsumer._run_steer_followups()
           cuando sale la respuesta → los mensajes en espera van como UNA siguiente solicitud

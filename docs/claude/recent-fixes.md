@@ -8,7 +8,11 @@
 -->
 # Tlamatini — Recent Fixes / Gotchas (archived fix log)
 
-> Última versión publicada: **[v2.0.0](../changes/2026-12-12-v2.0.0.md)**.
+> Última versión publicada: **[v2.1.0](../changes/2026-12-12-v2.1.0.md)**.
+
+## v2.1.0 — Cómo distingue Tlamatini la voz del texto
+
+Al usar **Mic** o **Hablar**, Tlamatini recibe el mensaje como voz. Si escribes la misma pregunta, la recibe como texto. Cada corrección conserva su propio origen. La reproducción de la respuesta es independiente y la etiqueta de origen se excluye del historial y de las búsquedas. Consulta la [guía de voz](../voice-mode.md) y las [notas de la versión](../changes/2026-12-12-v2.1.0.md).
 
 ## v2.0.0 — Archivos postcuánticos, 131 prompts y protección de borradores en Canvas
 
