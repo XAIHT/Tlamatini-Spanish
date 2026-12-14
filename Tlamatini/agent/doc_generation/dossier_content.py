@@ -138,10 +138,10 @@ AGENT_FAMILIES: list[tuple[str, str, str, list[tuple[str, str]]]] = [
         ("kyber_decipher", "Lee el formato anterior de búfer. El registro contiene el texto recuperado."),
     ]),
     ("Firmware y engines", "gold", "Placas reales y editores en vivo.", [
-        ("stm32er", "Firmware de STM32 desde la Blue Pill hasta la H7: compilar, flashear, observar, fail-safe."),
-        ("esp32er", "Firmware de ESP32 a través de PlatformIO, desde una plantilla que compila de inmediato."),
-        ("arduiner", "Firmware de Arduino a través de arduino-cli, con los cores instalados automáticamente."),
-        ("esphomer", "Dispositivos de domótica ESPHome desde YAML, sin C++ requerido."),
+        ("stm32er", "Comprobación de placa, entorno y programador STM32 antes de grabar."),
+        ("esp32er", "Placas ESP32 y ESP8266 con Arduino o ESP-IDF nativo."),
+        ("arduiner", "Arduino CLI con descarga verificada y control del núcleo y del puerto."),
+        ("esphomer", "ESPHome con secretos locales y cifrado de la API y de OTA."),
         ("unrealer", "Maneja un editor de Unreal Engine 5 en vivo: 53 comandos en nueve categorías."),
         ("blenderer", "Maneja Blender a través del socket del add-on oficial de Blender MCP."),
     ]),
@@ -1359,23 +1359,21 @@ def build_chapters(f: dict) -> list[Chapter]:
                 ("7", "model", "Pregunta a un modelo; su respuesta vuelve a entrar en el peldaño 1."),
                 ("8", "bisect", "Al final: aparta el bloque con error, y lo dice."),
             ]}, deck="visual"),
-        Section("firmware", "FIRMWARE", "Tarjetas reales, a prueba de errores por diseño",
-            "Cuatro agents llevan el firmware desde el andamiaje hasta una tarjeta funcionando, y cada uno se niega antes que flashear "
-            "algo que no puede estar bien.",
-            table={"columns": ["Agent", "Toolchain", "Lo más destacado"], "widths": [0.14, 0.26, 0.60], "rows": [
-                ["STM32er", "PlatformIO ststm32 y el STM32 Template Project MCP",
-                 "De la Blue Pill a F7, G, L, H7, U5 y WB; bootstrap sin configuración; revisiones de la sonda ST-LINK; "
-                 "el silicio más nuevo se rechaza limpiamente hasta que exista su backend nativo."],
-                ["ESP32er", "PlatformIO Core, llamado directamente",
-                 "Copia una plantilla de parpadeo e impresión para que un proyecto nuevo compile de inmediato; preflight que conoce el puerto serial."],
-                ["Arduiner", "arduino-cli, descargado cuando se necesita",
-                 "La tarjeta se elige por su FQBN; el core de la tarjeta se instala automáticamente."],
-                ["ESPHomer", "El CLI de esphome",
-                 "Dispositivos de casa inteligente a partir de YAML; generador de configuración sin interfaz; primer flasheo por USB, luego OTA."],
+        Section("firmware", "FIRMWARE", "De la placa a la verificación",
+            "Elige la placa, compila sin conectarla y revisa el resultado de cada operación.",
+            table={"columns": ["Agente", "Herramienta", "Cómo elegir"], "widths": [0.14, 0.26, 0.60], "rows": [
+                ["STM32er", "ststm32 20.1.0", "C031C6 admite Arduino y STM32Cube. H563ZI admite Arduino. "
+                 "La plantilla MCP requiere STM32F407VG."],
+                ["ESP32er", "PlatformIO Core 6.2.0", "Elige Arduino o ESP-IDF según la placa. "
+                 "El perfil anterior conserva espressif32 7.0.1."],
+                ["Arduiner", "Arduino CLI 1.6.0", "Selecciona el FQBN, la versión del núcleo y el puerto. "
+                 "Uno clásico usa AVR 1.8.8."],
+                ["ESPHomer", "ESPHome 2026.11.3", "Valida el YAML. Para C6 usa esp-idf. "
+                 "Guarda las claves en secrets.yaml y fuera del repositorio."],
             ]},
-            callout=("Sólo hardware autorizado",
-                     "Flashear, borrar, reiniciar y subir cambian un dispositivo real conectado. STM32er maneja "
-                     "firmware crítico de robots, y por eso su preflight falla de forma segura."),
+            callout=("Antes de volver a grabar",
+                     "Revisa build_status, upload_status y verification_status. "
+                     "Si sólo falló la lectura, comprueba el puerto y busca la marca de compilación con expected_output."),
             deck="table"),
         Section("engines", "MOTORES CREATIVOS", "Unreal Engine y Blender, en vivo",
             "Dos agents manejan editores en ejecución por sus propios sockets, desde el chat o desde el canvas.",
@@ -1826,7 +1824,7 @@ def build_chapters(f: dict) -> list[Chapter]:
     ])
 
     release = Chapter("release", "VIII", "Release actual",
-        f"Última versión publicada: {f['version']} — guía de agentes y permisos.",
+        f"Última versión publicada: {f['version']} — perfiles de placa y verificación del firmware.",
         accent="gold", sections=[
         Section("release188", "HEREDADO DE v1.88.0", "Terminales a la vista y un release privado con tus datos",
             "Tlamatini v1.88.0 introdujo Terminater; su tag se creó el 20 de octubre.",

@@ -12,7 +12,11 @@
 
 # ⛔ PRIVATE DATA GUARD — ABSOLUTE, NON-NEGOTIABLE, READ FIRST ⛔
 
-> Última versión publicada: **[v2.1.1](docs/changes/2026-12-13-v2.1.1.md)**.
+> Última versión publicada: **[v2.2.0](docs/changes/2026-12-14-v2.2.0.md)**.
+
+## v2.2.0 — Selección de placa y verificación del firmware
+
+Elige la placa y el entorno antes de compilar. Los cuatro agentes de hardware informan por separado de la compilación, la carga y la respuesta del dispositivo. ESPHomer guarda las credenciales en un archivo local de forma predeterminada. [Guía de hardware](docs/firmware-development.md) · [Notas de la versión](docs/changes/2026-12-14-v2.2.0.md)
 
 ## v2.1.1 — Guía actualizada de la asistente
 
@@ -165,7 +169,7 @@ siguen pendientes. Consulta [uso, límites y evidencia](docs/changes/2026-11-23-
   de resultados tardíos y aislamiento de cuenta; no aplicar texto a otra pestaña.
 - Incluir gestor, estilos, adaptadores y `canvas_documents_context.py` en recursos
   estáticos, importaciones y copia del código. No añadir agentes ni migraciones
-  por este módulo. Versión actual publicada: **2.1.1**.
+  por este módulo. Versión actual publicada: **2.2.0**.
 
 Contrato y comprobaciones: [pestañas del Canvas](docs/changes/2026-11-21-canvas-document-tabs.md)
 y [guía de edición](docs/canvas-editing.md).

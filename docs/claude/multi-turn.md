@@ -8,7 +8,11 @@
 -->
 # Tlamatini — Multi-Turn Mode, Create Flow, Parametrizer Sections
 
-> Última versión publicada: **[v2.1.1](../changes/2026-12-13-v2.1.1.md)**.
+> Última versión publicada: **[v2.2.0](../changes/2026-12-14-v2.2.0.md)**.
+
+## v2.2.0 — Selección de placa y verificación del firmware
+
+Elige la placa y el entorno antes de compilar. Los cuatro agentes de hardware informan por separado de la compilación, la carga y la respuesta del dispositivo. ESPHomer guarda las credenciales en un archivo local de forma predeterminada. [Guía de hardware](../firmware-development.md) · [Notas de la versión](../changes/2026-12-14-v2.2.0.md)
 
 ## v2.1.1 — Guía actualizada de la asistente
 

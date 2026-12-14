@@ -8,7 +8,9 @@
 -->
 # ArduinoTemplateProject
 
-> Última versión publicada: **[v2.1.1](../../../../../docs/changes/2026-12-13-v2.1.1.md)**.
+> Última versión publicada: **[v2.2.0](../../../../../docs/changes/2026-12-14-v2.2.0.md)**.
+
+[Guía de firmware](../../../../../docs/firmware-development.md)
 
 
 The bundled scaffold the **Arduiner** agent (Tlamatini) copies when you run
@@ -50,4 +52,4 @@ board, not merely that the upload returned success.
 2. `write_source` overwrites `<folder>.ino` (or any `src/*` file) with your firmware.
 3. `build` compiles for the FQBN (auto-installing the core if missing).
 4. `upload` / `build_and_upload` flashes it over USB-serial.
-5. `monitor` / `monitor_session` streams the serial output back.
+5. Use `monitor` to read existing firmware. `monitor_session` builds and uploads before reading. Set `expected_output` to a unique build marker.

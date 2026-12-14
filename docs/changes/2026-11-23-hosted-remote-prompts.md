@@ -1,7 +1,7 @@
 <!-- Tlamatini — Creada por Angela López Mendoza · @angelahack1 -->
 # Instrucciones desde el sitio: cuentas, permisos y comportamiento verificado
 
-> Última versión publicada: **[v2.1.1](2026-12-13-v2.1.1.md)**.
+> Última versión publicada: **[v2.2.0](2026-12-14-v2.2.0.md)**.
 
 Documentación revisada el **23 de noviembre de 2026**, sin cambiar las versiones.
 Es una actualización de comportamiento y evidencia, no el anuncio de otra versión.
