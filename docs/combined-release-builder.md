@@ -42,6 +42,13 @@ Cada edición utiliza su propia caché fuera de los perfiles de usuario. Un fall
 una edición no elimina el ZIP correcto de la otra; el resultado general solo es cero
 si ambas terminan correctamente. Los ZIP antiguos o fallidos no se mueven.
 
+Para [la versión en español v2.2.0](https://github.com/XAIHT/Tlamatini-Spanish/releases/tag/v2.2.0), usa estos dos archivos de la misma ejecución en `Tlamatini-Spanish\Public`.
+
+- `Tlamatini-Spanish_Release_v2.2.0_Win11x64.zip`
+- `Tlamatini-Spanish_Release_v2.2.0_Win11x64.zip.sha256`
+
+La línea de verificación contiene el SHA-256 en minúsculas, dos espacios y el nombre exacto del ZIP. [Verifica ambos archivos](../README.md#instalación) después de cada compilación. Ángela publica los dos archivos juntos en la etiqueta existente. El sitio enlaza a ambos archivos de GitHub por su nombre.
+
 Los compiladores existentes conservan sus requisitos, controles de privacidad y efectos,
 incluida la recreación de la base de datos de desarrollo y las salidas de compilación.
 Guarda tu trabajo antes de una compilación real. Los ZIP privados contienen datos y

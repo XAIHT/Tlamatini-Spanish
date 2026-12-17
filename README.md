@@ -371,7 +371,23 @@ Tú eliges los proyectos, los tools y los servicios involucrados. «Local-first�
 
 ### 1 · Instala Tlamatini
 
-Descarga el paquete de Windows desde **[el release más reciente](https://github.com/XAIHT/Tlamatini-Spanish/releases/latest)**. Si viene como un archivo comprimido, extráelo primero y mantén el instalador junto con el payload que lo acompaña. Ejecuta **Installer.exe**, sigue la ventana de instalación y luego abre Tlamatini desde su acceso directo. El release incluye su runtime de Python; no hace falta una instalación de Python aparte.
+Descarga **`Tlamatini-Spanish_Release_v2.2.0_Win11x64.zip`** y **`Tlamatini-Spanish_Release_v2.2.0_Win11x64.zip.sha256`** desde [Tlamatini en español v2.2.0 para Windows 11 x64](https://github.com/XAIHT/Tlamatini-Spanish/releases/tag/v2.2.0). Abre PowerShell en la carpeta de descargas y verifica el nombre del archivo y su huella.
+
+```powershell
+$zip = 'Tlamatini-Spanish_Release_v2.2.0_Win11x64.zip'
+$sha = [Security.Cryptography.SHA256]::Create()
+$stream = [IO.File]::OpenRead((Resolve-Path -LiteralPath $zip -ErrorAction Stop).Path)
+try {
+    $hash = [BitConverter]::ToString($sha.ComputeHash($stream)).Replace('-', '').ToLowerInvariant()
+} finally {
+    $stream.Dispose()
+    $sha.Dispose()
+}
+$record = Get-Content -LiteralPath "$zip.sha256" -Raw -ErrorAction Stop
+if ($record.TrimEnd() -cne "$hash  $zip") { throw 'El nombre o la huella no coincide. Detén la instalación.' } else { 'ZIP verificado.' }
+```
+
+Tras la verificación, selecciona **Extraer todo** en el ZIP de Windows. Conserva **pkg.zip** junto a **Installer.exe**. Ejecuta **Installer.exe**, sigue las indicaciones y abre Tlamatini desde el acceso directo. Python viene incluido.
 
 Abre **[http://127.0.0.1:8000/](http://127.0.0.1:8000/)** si tu browser no se abre automáticamente. El login predeterminado documentado del instalador es **`user` / `changeme`**; cambia la contraseña predeterminada antes de usar la cuenta para tu propio trabajo. [Guía de instalación y recuperación →](docs/setup-wizards.md)
 
@@ -382,7 +398,7 @@ Instala Python **3.12.10** y Git. Ejecuta estos comandos desde una **ventana de 
 
 ```powershell
 git clone https://github.com/XAIHT/Tlamatini-Spanish.git
-cd Tlamatini
+cd Tlamatini-Spanish
 python -m venv venv
 .\venv\Scripts\python.exe -m pip install -r requirements.txt
 .\venv\Scripts\python.exe Tlamatini/manage.py migrate
