@@ -8,7 +8,11 @@
 -->
 # Tlamatini — Recent Fixes / Gotchas (archived fix log)
 
-> Última versión publicada: **[v2.2.0](../changes/2026-12-14-v2.2.0.md)**.
+> Última versión publicada: **[v2.2.1](../changes/2026-12-17-v2.2.1.md)**.
+
+## v2.2.1 — Accesos directos que abren Tlamatini directamente
+
+Los accesos directos del escritorio y de la carpeta de instalación ahora abren Tlamatini-Spanish.exe directamente, sin pasar por conhost.exe. También se crean en equipos restringidos donde PowerShell funciona en Constrained Language Mode. Para obtenerlos, vuelve a instalar con el nuevo instalador o vuelve a crear los accesos directos. [Notas de la versión](../changes/2026-12-17-v2.2.1.md)
 
 ## v2.2.0 — Selección de placa y verificación del firmware
 

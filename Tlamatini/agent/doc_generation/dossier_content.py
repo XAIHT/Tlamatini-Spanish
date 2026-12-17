@@ -1824,7 +1824,7 @@ def build_chapters(f: dict) -> list[Chapter]:
     ])
 
     release = Chapter("release", "VIII", "Release actual",
-        f"Última versión publicada: {f['version']} — perfiles de placa y verificación del firmware.",
+        f"Última versión publicada: {f['version']} — accesos directos que abren Tlamatini directamente.",
         accent="gold", sections=[
         Section("release188", "HEREDADO DE v1.88.0", "Terminales a la vista y un release privado con tus datos",
             "Tlamatini v1.88.0 introdujo Terminater; su tag se creó el 20 de octubre.",

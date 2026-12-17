@@ -1,6 +1,6 @@
 # Compilación conjunta de las ediciones inglesa y española
 
-> Última versión publicada: **[v2.2.0](changes/2026-12-14-v2.2.0.md)**.
+> Última versión publicada: **[v2.2.1](changes/2026-12-17-v2.2.1.md)**.
 
 ## Incluido desde v1.92.4 — Versiones coincidentes, identidad explícita y Markdown legible
 
@@ -42,10 +42,10 @@ Cada edición utiliza su propia caché fuera de los perfiles de usuario. Un fall
 una edición no elimina el ZIP correcto de la otra; el resultado general solo es cero
 si ambas terminan correctamente. Los ZIP antiguos o fallidos no se mueven.
 
-Para [la versión en español v2.2.0](https://github.com/XAIHT/Tlamatini-Spanish/releases/tag/v2.2.0), usa estos dos archivos de la misma ejecución en `Tlamatini-Spanish\Public`.
+Para [la versión en español v2.2.1](https://github.com/XAIHT/Tlamatini-Spanish/releases/tag/v2.2.1), usa estos dos archivos de la misma ejecución en `Tlamatini-Spanish\Public`.
 
-- `Tlamatini-Spanish_Release_v2.2.0_Win11x64.zip`
-- `Tlamatini-Spanish_Release_v2.2.0_Win11x64.zip.sha256`
+- `Tlamatini-Spanish_Release_v2.2.1_Win11x64.zip`
+- `Tlamatini-Spanish_Release_v2.2.1_Win11x64.zip.sha256`
 
 La línea de verificación contiene el SHA-256 en minúsculas, dos espacios y el nombre exacto del ZIP. [Verifica ambos archivos](../README.md#instalación) después de cada compilación. Ángela publica los dos archivos juntos en la etiqueta existente. El sitio enlaza a ambos archivos de GitHub por su nombre.
 
