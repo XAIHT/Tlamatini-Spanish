@@ -8,7 +8,11 @@
 -->
 # Tlamatini
 
-> Última versión publicada: **[v2.2.1](docs/changes/2026-12-17-v2.2.1.md)**.
+> Última versión publicada: **[v2.2.2](docs/changes/2026-12-19-v2.2.2.md)**.
+
+## v2.2.2 — Tamaño de letra de la consola con Ctrl y la rueda del ratón
+
+Ctrl + rueda del ratón, o Ctrl + dos dedos en el panel táctil, vuelve a cambiar el tamaño de letra de la consola de Tlamatini, también en Windows Terminal. Hacer clic o seleccionar texto allí no detiene el registro ni la aplicación. [Notas de la versión](docs/changes/2026-12-19-v2.2.2.md)
 
 ## v2.2.1 — Accesos directos que abren Tlamatini directamente
 
@@ -1236,7 +1240,7 @@ When the migrations finish and you have a superuser, run the server (chapter 7).
 
 ### Path B — Pre-built one-click installer (end users)
 
-Este libro documenta la **v2.2.1**. Tlamatini distingue las entradas de voz de los mensajes escritos en cada turno. En el modo de voz ella espera a que termines una petición larga: cuando ya llevas unos 5 segundos hablando, solo el silencio de la compuerta de sonido termina tu turno, hasta tres minutos. Haz clic en **Hablar** mientras su avatar habla y el avatar se calla al instante, y cuando marcas una casilla de la barra de herramientas su avatar y el modo de voz dicen las mismas palabras sobre ella. La instalación va exactamente a la carpeta que escribes, y **Abortar instalación** deshace todo. Mientras ella trabaja puedes guiarla con el botón **Guiar** junto a **Cancelar**, o con Enter. En el modo de voz puedes dar comandos hablados, usar Multi-Turn y responder Ask Execs por voz, y elegir su voz en Config → Modo de voz, y ella te escucha en la tarjeta gráfica cuando la hay. También puedes hablarle encima, y su modelo de voz se carga desde esta computadora. El steering te permite escribir mientras ella trabaja. El modo de voz agrega una conversación hablada sin manos que ella responde oración por oración. Torrenter permite gestionar las descargas de cada cuenta desde el chat y el panel de control agéntico. El Editor en vivo y Terminater admiten hasta 250 WPM. El actualizador distribuye el desinstalador y conserva la bóveda. Cada compilación mantiene un bloqueo sobre el entorno de Python correspondiente a sus dependencias. Obtén el paquete desde las [versiones de Tlamatini en español](https://github.com/XAIHT/Tlamatini-Spanish/releases) y comprueba su versión antes de instalarlo.
+Este libro documenta la **v2.2.2**. Tlamatini distingue las entradas de voz de los mensajes escritos en cada turno. En el modo de voz ella espera a que termines una petición larga: cuando ya llevas unos 5 segundos hablando, solo el silencio de la compuerta de sonido termina tu turno, hasta tres minutos. Haz clic en **Hablar** mientras su avatar habla y el avatar se calla al instante, y cuando marcas una casilla de la barra de herramientas su avatar y el modo de voz dicen las mismas palabras sobre ella. La instalación va exactamente a la carpeta que escribes, y **Abortar instalación** deshace todo. Mientras ella trabaja puedes guiarla con el botón **Guiar** junto a **Cancelar**, o con Enter. En el modo de voz puedes dar comandos hablados, usar Multi-Turn y responder Ask Execs por voz, y elegir su voz en Config → Modo de voz, y ella te escucha en la tarjeta gráfica cuando la hay. También puedes hablarle encima, y su modelo de voz se carga desde esta computadora. El steering te permite escribir mientras ella trabaja. El modo de voz agrega una conversación hablada sin manos que ella responde oración por oración. Torrenter permite gestionar las descargas de cada cuenta desde el chat y el panel de control agéntico. El Editor en vivo y Terminater admiten hasta 250 WPM. El actualizador distribuye el desinstalador y conserva la bóveda. Cada compilación mantiene un bloqueo sobre el entorno de Python correspondiente a sus dependencias. Obtén el paquete desde las [versiones de Tlamatini en español](https://github.com/XAIHT/Tlamatini-Spanish/releases) y comprueba su versión antes de instalarlo.
 
 1. Open the unzipped folder.
 2. Double-click **`Installer.exe`**.
@@ -3096,7 +3100,7 @@ Requires `pkg.zip` and `Uninstaller.exe` from steps 1 and 2. Builds `install.py`
 
 ## 48. Versioning
 
-Tlamatini sigue [Semantic Versioning 2.0.0](https://semver.org/) — `MAJOR.MINOR.PATCH`. La última versión publicada es **2.2.1**. Mantén sincronizados la documentación actual y los manifiestos con esa única versión; la compilación resuelve el mismo número a partir de una opción explícita o de la etiqueta Git y lo incorpora en los tres artefactos descritos en `47.
+Tlamatini sigue [Semantic Versioning 2.0.0](https://semver.org/) — `MAJOR.MINOR.PATCH`. La última versión publicada es **2.2.2**. Mantén sincronizados la documentación actual y los manifiestos con esa única versión; la compilación resuelve el mismo número a partir de una opción explícita o de la etiqueta Git y lo incorpora en los tres artefactos descritos en `47.
 
 ### What the three numbers mean
 
@@ -3117,7 +3121,7 @@ python build_uninstaller.py
 python build_installer.py
 ```
 
-All three build scripts pick the tag up from `git describe --tags` automatically. The final artefact lands in `dist/Tlamatini-Spanish_Release_v2.2.1/`, named for the version so the file you hand to a user is unambiguous before they even unzip it. La versión publicada es `2.2.1`; pasa `--version 2.2.1` a los generadores completos para fijar ese número. Tlamatini deliberately never puts a `.devN`, `+gSHA` or `.dirty` suffix into its version string — it always reports the base tag, which is the designed behaviour described in `VERSIONING.md`. That is exactly why the five commands above start with `git status` on a clean tree: a release cut from a dirty tree would ship a version number that says nothing about what is actually inside it.
+All three build scripts pick the tag up from `git describe --tags` automatically. The final artefact lands in `dist/Tlamatini-Spanish_Release_v2.2.2/`, named for the version so the file you hand to a user is unambiguous before they even unzip it. La versión publicada es `2.2.2`; pasa `--version 2.2.2` a los generadores completos para fijar ese número. Tlamatini deliberately never puts a `.devN`, `+gSHA` or `.dirty` suffix into its version string — it always reports the base tag, which is the designed behaviour described in `VERSIONING.md`. That is exactly why the five commands above start with `git status` on a clean tree: a release cut from a dirty tree would ship a version number that says nothing about what is actually inside it.
 
 ### Where the version shows up in a running install
 
@@ -3125,8 +3129,8 @@ The build computes the version once and bakes it into four surfaces:
 
 - **`Tlamatini/agent/_version.py`** — generated at build time, gitignored, read at runtime by `agent.version.get_version()`. This is what every in-process surface reads.
 - **Win32 `VERSIONINFO`** — `Tlamatini.exe`, `Installer.exe`, and `Uninstaller.exe` all carry the version in their resource fork. Right-click the file → Properties → Details → ProductVersion.
-- **Release folder name** — `dist/Tlamatini-Spanish_Release_v2.2.1/`.
-- **Runtime surfaces** — the About dialog renders `Tlamatini v{{ version }}` (Django context processor); after the release tag/build, the startup banner prints `--- [VERSION] Tlamatini 2.2.1` to both the console and `tlamatini.log`; `GET /agent/version/` returns `{"version":"2.2.1","commit":"abc1234","date":"…","source":"generated"}` as an **open** endpoint suitable for a health-check.
+- **Release folder name** — `dist/Tlamatini-Spanish_Release_v2.2.2/`.
+- **Runtime surfaces** — the About dialog renders `Tlamatini v{{ version }}` (Django context processor); after the release tag/build, the startup banner prints `--- [VERSION] Tlamatini 2.2.2` to both the console and `tlamatini.log`; `GET /agent/version/` returns `{"version":"2.2.2","commit":"abc1234","date":"…","source":"generated"}` as an **open** endpoint suitable for a health-check.
 
 If the four surfaces ever disagree, your build was run with a stale `$env:TLAMATINI_VERSION` or against an out-of-date `_version.py` — clear them and re-run `build.py`.
 

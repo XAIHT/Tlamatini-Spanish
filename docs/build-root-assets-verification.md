@@ -1,7 +1,7 @@
 <!-- Tlamatini Author Banner — Angela López Mendoza · @angelahack1 -->
 # Required runtime files: packaging repair and verification
 
-> Última versión publicada: **[v2.2.1](changes/2026-12-17-v2.2.1.md)**.
+> Última versión publicada: **[v2.2.2](changes/2026-12-19-v2.2.2.md)**.
 
 ## Comprobaciones actuales para las pestañas del Canvas
 

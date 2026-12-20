@@ -1,6 +1,6 @@
 # External MCP Catalog Format — Detailed Guide
 
-> Última versión publicada: **[v2.2.1](../../../../../docs/changes/2026-12-17-v2.2.1.md)**.
+> Última versión publicada: **[v2.2.2](../../../../../docs/changes/2026-12-19-v2.2.2.md)**.
 
 
 ## Overview

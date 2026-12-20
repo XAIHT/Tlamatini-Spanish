@@ -10,7 +10,7 @@
 
 [Migración de las llamadas directas en 2.0.0](docs/changes/2026-12-12-v2.0.0.md).
 
-> Última versión publicada: **[v2.2.1](docs/changes/2026-12-17-v2.2.1.md)**.
+> Última versión publicada: **[v2.2.2](docs/changes/2026-12-19-v2.2.2.md)**.
 
 ## Conservado de v1.92.3 — Descargas, actualizaciones y aislamiento de compilaciones
 

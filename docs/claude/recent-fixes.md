@@ -8,7 +8,11 @@
 -->
 # Tlamatini — Recent Fixes / Gotchas (archived fix log)
 
-> Última versión publicada: **[v2.2.1](../changes/2026-12-17-v2.2.1.md)**.
+> Última versión publicada: **[v2.2.2](../changes/2026-12-19-v2.2.2.md)**.
+
+## v2.2.2 — Tamaño de letra de la consola con Ctrl y la rueda del ratón
+
+Ctrl + rueda del ratón, o Ctrl + dos dedos en el panel táctil, vuelve a cambiar el tamaño de letra de la consola de Tlamatini, también en Windows Terminal. Hacer clic o seleccionar texto allí no detiene el registro ni la aplicación. [Notas de la versión](../changes/2026-12-19-v2.2.2.md)
 
 ## v2.2.1 — Accesos directos que abren Tlamatini directamente
 
@@ -139,6 +143,26 @@ ejecutor de Multi-Turn resuelve un nombre corto o con otras mayúsculas a la her
 vinculada antes de que Ask Execs, el bloqueo del tutorial en vivo, la deduplicación y
 las cuotas lo evalúen. Consulta [Modo de voz](../voice-mode.md) y el
 [registro de la versión v1.99.0](../changes/2026-11-30-v1.99.0.md).
+
+## 2026-12-19 — El cambio de tamaño de letra de la consola, perdido en Windows Terminal (v2.2.2)
+
+- **Síntoma.** Ctrl + rueda, o Ctrl + dos dedos, ya no cambiaba el tamaño de letra de la consola
+  instalada. Apareció con la v2.2.1, cuyos accesos directos abren el programa directamente, así que
+  Windows 11 muestra la consola en Windows Terminal y no en la ventana clásica.
+- **Causa, medida con una rueda real.** `_apply_console_quick_edit_policy` quitaba QuickEdit (0x0040) y
+  dejaba activo `ENABLE_MOUSE_INPUT` (0x0010). Windows Terminal lo interpreta como "este programa quiere
+  el ratón" y le envía la rueda. La función ahora quita los dos bits.
+- **Se conserva.** Ctrl+C se sigue activando, se vuelve a leer y se revierte ante cualquier duda; el
+  cambio solo afecta a la versión compilada y nunca impide arrancar; la cola `_ConsoleWriter` evita que
+  una selección bloquee el programa. No vuelvas a activar la entrada del ratón sin probar el cambio de
+  tamaño en Windows Terminal.
+- **Icono.** `_brand_console_window()` pone el icono en la consola clásica. Windows Terminal lo ignora,
+  igual que el del acceso directo; solo un perfil en la configuración de cada persona cambia la pestaña,
+  así que se omitió, como pidió Angela si el icono complicaba el arreglo.
+- **Comprobado.** Ventanas reales en ambas ediciones: cambio de tamaño en Windows Terminal y en la consola
+  clásica, todas las líneas impresas durante el clic, el arrastre y al soltar, y Ctrl+C recibido.
+  `agent/test_console_shield.py` (30 pruebas) ejecuta la función real y revisa los bits. Consulta la
+  [v2.2.2](../changes/2026-12-19-v2.2.2.md).
 
 ## Del 2026-12-02 al 2026-12-03 — Correcciones incluidas en v1.101.0
 

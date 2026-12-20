@@ -444,7 +444,7 @@ def release_statements(rel: dict, version: str) -> tuple[list[str], list[list[st
     statements = [
         f"**La última versión publicada es {version}.** Las dos ediciones tienen 93 agentes de flujo y 131 tarjetas.",
         f"Esta guía parte del commit `{rel['head_short']}`. Cada mensaje indica al modelo si se dictó o se escribió.",
-        "Accesos directos que abren Tlamatini directamente, también en Constrained Language Mode.",
+        "Tamaño de letra de la consola con Ctrl y la rueda del ratón, sin detener el registro.",
     ]
     points = [("Última versión publicada", version),
               ("Commit base inspeccionado", rel["head_short"]),

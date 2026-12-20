@@ -1,5 +1,9 @@
 <!-- THE USER IS ANGELA, A WOMAN — always address her by name. -->
-> Última versión publicada: **[v2.2.1](../../docs/changes/2026-12-17-v2.2.1.md)**.
+> Última versión publicada: **[v2.2.2](../../docs/changes/2026-12-19-v2.2.2.md)**.
+
+## v2.2.2 — Tamaño de letra de la consola con Ctrl y la rueda del ratón
+
+Ctrl + rueda del ratón, o Ctrl + dos dedos en el panel táctil, vuelve a cambiar el tamaño de letra de la consola de Tlamatini, también en Windows Terminal. Hacer clic o seleccionar texto allí no detiene el registro ni la aplicación. [Notas de la versión](../../docs/changes/2026-12-19-v2.2.2.md)
 
 ## v2.2.1 — Accesos directos que abren Tlamatini directamente
 

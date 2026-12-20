@@ -1,7 +1,7 @@
 <!-- Tlamatini Author Banner — Angela López Mendoza · @angelahack1 -->
 # Acceptance matrix
 
-> Última versión publicada: **[v2.2.1](../../../../docs/changes/2026-12-17-v2.2.1.md)**.
+> Última versión publicada: **[v2.2.2](../../../../docs/changes/2026-12-19-v2.2.2.md)**.
 
 
 Apply this to the current build, using actual UI labels and endpoints found in

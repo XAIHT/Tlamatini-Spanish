@@ -1,5 +1,5 @@
 <!-- Tlamatini Author Banner — Angela López Mendoza · @angelahack1 -->
-# Firmware con Tlamatini 2.2.1
+# Firmware con Tlamatini 2.2.2
 
 [Notas de la versión](changes/2026-12-14-v2.2.0.md) · [Catálogo](agent-coverage.md)
 
