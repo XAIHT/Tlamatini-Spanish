@@ -1,7 +1,7 @@
 <!-- Tlamatini Author Banner — Angela López Mendoza -->
 # Editar y guardar documentos del Canvas
 
-> Última versión publicada: **[v2.2.2](changes/2026-12-19-v2.2.2.md)**.
+> Última versión publicada: **[v2.3.0](changes/2026-12-22-v2.3.0.md)**.
 
 Introduced in v1.89.0 (2026-10-21), carried by v1.91.0 with configurable editor behavior. The tests below retain their actual dates; source verification does not certify a newly rebuilt installed executable.
 

@@ -1,6 +1,6 @@
 # 2026-11-29 · Modo de voz, fase 1 — Hablar y escuchar
 
-> Última versión publicada: **[v2.2.2](2026-12-19-v2.2.2.md)**.
+> Última versión publicada: **[v2.3.0](2026-12-22-v2.3.0.md)**.
 
 **Qué cambia para quien lo usa:** un nuevo botón **Hablar** entre **Mic** y **Enviar** inicia
 una conversación sin usar las manos. Ella te saluda, te escucha hasta que terminas tu frase,

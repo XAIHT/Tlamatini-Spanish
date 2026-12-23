@@ -15,7 +15,7 @@ metadata:
 ═══════════════════════════════════════════════════════════════════
 -->
 
-> Última versión publicada: **[v2.2.2](../../docs/changes/2026-12-19-v2.2.2.md)**.
+> Última versión publicada: **[v2.3.0](../../docs/changes/2026-12-22-v2.3.0.md)**.
 
 
 2026-05-19: Added "powerful skills" the user requested, scoped to **Code Review + Security Audit** on **both surfaces** (their explicit choices via AskUserQuestion). Split into the roadmap's Reviewer (LLM review) + Analyzer (static/security scan).

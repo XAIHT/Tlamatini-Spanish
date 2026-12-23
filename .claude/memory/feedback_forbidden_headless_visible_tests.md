@@ -6,7 +6,7 @@ type: feedback
 
 # Headless tests are forbidden — Angela, reaffirmed 2026-09-23
 
-> Última versión publicada: **[v2.2.2](../../docs/changes/2026-12-19-v2.2.2.md)**.
+> Última versión publicada: **[v2.3.0](../../docs/changes/2026-12-22-v2.3.0.md)**.
 
 
 **HEADLESS IS FORBIDDEN. ALL EXECUTION MUST BE VISIBLE.** Run every test and

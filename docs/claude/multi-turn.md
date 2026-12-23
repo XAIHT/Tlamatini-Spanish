@@ -8,7 +8,11 @@
 -->
 # Tlamatini — Multi-Turn Mode, Create Flow, Parametrizer Sections
 
-> Última versión publicada: **[v2.2.2](../changes/2026-12-19-v2.2.2.md)**.
+> Última versión publicada: **[v2.3.0](../changes/2026-12-22-v2.3.0.md)**.
+
+## v2.3.0 — Cada cuenta conserva su propia interfaz
+
+Cierra Tlamatini y vuelve a abrirlo: el chat, el Agentic Control Panel y el Prompt Flow Panel aparecen como cada cuenta los dejó, desde los divisores y el avatar hasta las casillas de la barra y los ajustes de Live Editor & Terminater. Las opciones Restablecer del menú de vista de cada panel, o instalar Tlamatini de nuevo, los devuelven a sus valores predeterminados. [Notas de la versión](../changes/2026-12-22-v2.3.0.md)
 
 ## v2.2.2 — Tamaño de letra de la consola con Ctrl y la rueda del ratón
 

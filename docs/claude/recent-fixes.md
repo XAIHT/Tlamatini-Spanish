@@ -8,7 +8,11 @@
 -->
 # Tlamatini — Recent Fixes / Gotchas (archived fix log)
 
-> Última versión publicada: **[v2.2.2](../changes/2026-12-19-v2.2.2.md)**.
+> Última versión publicada: **[v2.3.0](../changes/2026-12-22-v2.3.0.md)**.
+
+## v2.3.0 — Cada cuenta conserva su propia interfaz
+
+Cierra Tlamatini y vuelve a abrirlo: el chat, el Agentic Control Panel y el Prompt Flow Panel aparecen como cada cuenta los dejó, desde los divisores y el avatar hasta las casillas de la barra y los ajustes de Live Editor & Terminater. Las opciones Restablecer del menú de vista de cada panel, o instalar Tlamatini de nuevo, los devuelven a sus valores predeterminados. [Notas de la versión](../changes/2026-12-22-v2.3.0.md)
 
 ## v2.2.2 — Tamaño de letra de la consola con Ctrl y la rueda del ratón
 
@@ -143,6 +147,24 @@ ejecutor de Multi-Turn resuelve un nombre corto o con otras mayúsculas a la her
 vinculada antes de que Ask Execs, el bloqueo del tutorial en vivo, la deduplicación y
 las cuotas lo evalúen. Consulta [Modo de voz](../voice-mode.md) y el
 [registro de la versión v1.99.0](../changes/2026-11-30-v1.99.0.md).
+
+## 2026-12-22 — Cada cuenta conserva su propia interfaz (v2.3.0)
+
+- **Síntoma.** La mayoría de los ajustes de la interfaz vivía solo en el navegador (`localStorage`,
+  `sessionStorage`). Una segunda cuenta en el mismo navegador veía la distribución de la primera, las
+  casillas de la barra se perdían al cerrar el navegador y una reinstalación conservaba lo que el
+  navegador todavía tenía.
+- **Arreglo.** `agent/ui_prefs.py`, `static/agent/js/ui_prefs.js` y la migración 0233 guardan en el
+  servidor cada ajuste de la interfaz, para cada cuenta. El script se carga primero en el chat, el
+  Agentic Control Panel y el Prompt Flow Panel, y coloca los valores guardados antes de que los demás
+  scripts los lean. `installation.json` identifica la instalación: el instalador escribe uno nuevo, así
+  que la primera página que se abre después de reinstalar restablece todas las cuentas; la
+  actualización desde la aplicación lo conserva.
+- **Se conserva.** Nunca borres `installation.json`: eso restablece todas las cuentas. Restablecer no
+  toca los chats, archivos, flows ni modelos.
+- **Comprobado.** Una ventana real de Chrome en cada edición: pasaron las 74 comprobaciones. Las 38
+  pruebas de `agent/test_ui_prefs.py` cubren una instalación nueva, una reinstalación y una
+  actualización. Consulta la [v2.3.0](../changes/2026-12-22-v2.3.0.md).
 
 ## 2026-12-19 — El cambio de tamaño de letra de la consola, perdido en Windows Terminal (v2.2.2)
 
