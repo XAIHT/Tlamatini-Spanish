@@ -1,6 +1,6 @@
 # Modo de voz — habla con Tlamatini sin usar las manos
 
-> Última versión publicada: **[v2.4.0](changes/2026-12-27-v2.4.0.md)**.
+> Última versión publicada: **[v2.4.1](changes/2026-12-27-v2.4.1.md)**.
 
 > **El Ear en la tarjeta gráfica (2026-12-05), en la v1.102.0-beta.1.**
 > Con una tarjeta NVIDIA y los archivos de su voz, el Ear escribe tus palabras en la tarjeta:
@@ -70,6 +70,19 @@ El origen se excluye del historial guardado y de las búsquedas en documentos
 y en internet.
 
 El chat envía `voice_input` para el origen y `voice_mode` para la reproducción. `agent/input_origin.py` genera la indicación que recibe el modelo.
+
+## Pídele por voz que maneje su propia página (v2.4.1)
+
+Con Multi-Turn desactivado, Tlamatini puede manejar su propia página del chat mientras le hablas. Di "Activa
+Multi-Turn", "Abre Modelos en el menú Config" u "Oculta tu canvas". Usa Tlamatini-Controller, espera a que la página
+confirme el cambio y luego te dice el resultado. La [guía de Tlamatini-Controller](tlamatini-controller.md) muestra lo que
+puede hacer ahí.
+
+- Para trabajo fuera de su página, como archivos, comandos u otros agentes, ofrece activar Multi-Turn. Después repite tu
+  petición.
+- El modelo que elegiste debe poder usar herramientas. Si no puede, te dice que elijas otro en **Config → Modelos**.
+- El Ear conoce los nombres de la página, así que oye mejor palabras como "Multi-Turn", "canvas" y "ACPX". Aun así puede
+  oír mal un nombre; si oyó otro, dilo de nuevo.
 
 ## Respuestas habladas oración por oración (v1.100.0)
 

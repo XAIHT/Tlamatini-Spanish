@@ -171,6 +171,8 @@ _SPANISH_STEPS = tuple((re.compile(pattern, re.IGNORECASE | re.DOTALL), new) for
      r"(?:la\s+)?(?:casilla\s+)?(?:de\s+)?", "uncheck "),
     (r"^(?:activa|activar|marca|marcar|enciende|encender|prende|prender|habilita|habilitar)\s+"
      r"(?:la\s+)?(?:casilla\s+)?(?:de\s+)?", "check "),
+    (r"^(?:oculta|ocultar|esconde|esconder)\s+(?=.*(?:canvas|terminal))(?:el\s+|la\s+|las\s+|tu\s+|tus\s+)?", "hide "),
+    (r"^(?:muestra|mostrar)\s+(?=.*(?:canvas|terminal))(?:el\s+|la\s+|las\s+|tu\s+|tus\s+)?", "show "),
     (r"^(?:alterna|alternar)\s+(?:la\s+)?(?:casilla\s+)?(?:de\s+)?", "toggle "),
     (r"^(?:presiona|presionar|oprime|oprimir|pulsa|pulsar|haz\s+clic\s+en|da\s+clic\s+en)\s+"
      r"(?:el\s+)?(?:bot[oó]n\s+)?(?:de\s+)?", "press "),
@@ -487,6 +489,10 @@ def parse_line(line, where=""):
     if match:
         return make_step("set_checkbox", _strip_words(match.group(1)), "toggle", where=where)
 
+    match = re.match(r"^(hide|show)\s+(.+?)(?:\s+again)?\.?$", text, re.IGNORECASE)
+    if match and re.search(r"canvas|terminal", match.group(2), re.IGNORECASE):
+        return make_step("set_checkbox", _strip_words(match.group(2)),
+                         "on" if match.group(1).lower() == "show" else "off", where=where)
     match = re.match(r"^(?:press|click)\s+(?:the\s+)?(?:button\s+)?(.+)$", text, re.IGNORECASE)
     if match and not (low.startswith("click") and re.search(r"\s*(?:>|▸|→|»)\s*", match.group(1))):
         return make_step("press", match.group(1), where=where)

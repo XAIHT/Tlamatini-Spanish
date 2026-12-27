@@ -286,6 +286,20 @@ def wizard_section(section):
 
 def release_sections(section, facts):
     return [
+        section("release241", f"PUBLICADO · v{facts['version']}", "Maneja su propia página en todos los modos",
+                "Habla o escribe, con todas las casillas desactivadas: Tlamatini puede manejar su propia página.",
+                body=[
+                    "En el modo de voz con Multi-Turn desactivado, ahora tiene Tlamatini-Controller. Di lo que "
+                    "quieres en la página, y ella lo hace y te dice el resultado. En el chat escrito también "
+                    "entiende órdenes cortas como \"Marca otra vez ESPHomer\".",
+                    "Si dice que no puede, o que algo está hecho antes de que lo esté, Tlamatini lo nota y la hace "
+                    "usar el controlador. Para archivos, comandos y otros agentes ofrece activar Multi-Turn.",
+                ], deck_points=[
+                    ("Por voz", "Maneja su página mientras le hablas."),
+                    ("Sin casillas", "Funciona con todas desactivadas."),
+                    ("Veraz", "Corrige lo que todavía no es cierto."),
+                    ("Oye mejor", "El Ear conoce los nombres de la página."),
+                ]),
         section("release240", f"PUBLICADO · v{facts['version']}", "Tlamatini-Controller maneja la página del chat",
                 "Pídeselo a Tlamatini con tus palabras, y ella maneja su propia página por ti.",
                 body=[

@@ -8,7 +8,7 @@
 -->
 # Tlamatini — Frontend Architecture
 
-> Última versión publicada: **[v2.4.0](../changes/2026-12-27-v2.4.0.md)**.
+> Última versión publicada: **[v2.4.1](../changes/2026-12-27-v2.4.1.md)**.
 
 ## Modo de voz — un solo dueño para las bocinas (v1.105.0)
 
@@ -577,7 +577,7 @@ If you add a new canvas-level feature (layout grid, minimap, overlay HUD, etc.),
 
 ## `tlamatini_controller.js` — Tlamatini-Controller maneja la página del chat (2026-12-27)
 
-La parte del agente que vive en la página. Mantiene un WebSocket con `ws/tlamatini-controller/`, recibe un paso a la vez, hace clic en el control real y responde con el estado que la página muestra después. Se carga solo en la página del chat. Exporta `window.TlamatiniController` (`hasPass()`, `connected`, `waiting`). Las funciones que abren los menús llaman a `hasPass()` para que un paso pueda abrir un diálogo mientras corre una solicitud; un clic del usuario sigue bloqueado como antes. Todas las frases para el usuario están en el objeto `SAY`. Consulta la [guía](../tlamatini-controller.md).
+La parte del agente que vive en la página. Mantiene un WebSocket con `ws/tlamatini-controller/`, recibe un paso a la vez, hace clic en el control real y responde con el estado que la página muestra después. Se carga solo en la página del chat. Exporta `window.TlamatiniController` (`hasPass()`, `connected`, `waiting`). Las funciones que abren los menús llaman a `hasPass()` para que un paso pueda abrir un diálogo mientras corre una solicitud; un clic del usuario sigue bloqueado como antes. Todas las frases para el usuario están en el objeto `SAY`. Desde la v2.4.1 la lista de controles da el estado real de cada casilla y de cada área; la ✓ de un menú nunca se lee como el estado. Los avisos del servidor llevan `notice: true` y nunca liberan el botón Cancelar mientras corre una respuesta. Consulta la [guía](../tlamatini-controller.md).
 
 ## Terminals area — `terminater_dock.js` (1 module, 2026-10-19, shipped in `v1.88.0`)
 

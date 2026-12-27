@@ -8,7 +8,11 @@
 -->
 # Tlamatini — Multi-Turn Mode, Create Flow, Parametrizer Sections
 
-> Última versión publicada: **[v2.4.0](../changes/2026-12-27-v2.4.0.md)**.
+> Última versión publicada: **[v2.4.1](../changes/2026-12-27-v2.4.1.md)**.
+
+## v2.4.1 — Maneja su propia página en todos los modos
+
+Tlamatini ahora puede manejar su propia página del chat con todas las casillas desactivadas, también cuando le hablas en el modo de voz. Ya no dice que necesita Multi-Turn para eso, y se corrige si dice que algo está hecho antes de que lo esté. [Notas de la versión](../changes/2026-12-27-v2.4.1.md)
 
 ## v2.4.0 — Tlamatini-Controller maneja la página del chat
 

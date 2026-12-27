@@ -2367,6 +2367,33 @@ def sheet_input_source():
     return sh
 
 
+def sheet_release_241():
+    sh = new_sheet('Maneja su propia página en todos los modos',
+                   f"Última versión publicada {TAG}", "integration")
+    cards = [
+        ['Por voz', 'Lagents', [
+            '[[voice_brain.py]] da a la vía de conversación una herramienta: el controlador.',
+            'Funciona sin Multi-Turn; los demás agentes aún lo necesitan.',
+        ]],
+        ['Una sola definición', 'Lintelligence', [
+            '[[tlamatini_controller_tool.py]] decide qué es una petición de página.',
+            'La usan la vía de voz, la revisión de preguntas y el chat.',
+        ]],
+        ['Respuestas veraces', 'Lpersistence', [
+            '[[mcp_agent.py]] devuelve una respuesta que presume trabajo no hecho.',
+            'Lo hace dos veces como máximo en cada solicitud.',
+        ]],
+        ['Estados reales', 'Lplatform', [
+            '[[tlamatini_controller.js]] da el estado real de cada casilla y área.',
+            'El Ear recibe como pista los nombres de la página.',
+        ]],
+    ]
+    for i, (title, color, lines) in enumerate(cards):
+        box(sh.body, 12 if i % 2 == 0 else 215, TOP - 82 * (i // 2),
+            193, color, title, lines, h=72, size=14, tsize=14)
+    return sh
+
+
 def sheet_release_240():
     sh = new_sheet('Tlamatini-Controller maneja la página del chat',
                    f"Última versión publicada {TAG}", "integration")
@@ -2740,6 +2767,7 @@ sheet_torrenter()
 sheet_release_11051()
 sheet_input_source()
 sheet_release_232()
+sheet_release_241()
 sheet_release_240()
 sheet_current_release()
 sheet_release_11050()

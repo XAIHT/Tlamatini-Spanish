@@ -15,7 +15,7 @@ metadata:
 ═══════════════════════════════════════════════════════════════════
 -->
 
-> Última versión publicada: **[v2.4.0](../../docs/changes/2026-12-27-v2.4.0.md)**.
+> Última versión publicada: **[v2.4.1](../../docs/changes/2026-12-27-v2.4.1.md)**.
 
 
 ## Regla obligatoria de versión — todos los proyectos y sesiones, 2026-11-04

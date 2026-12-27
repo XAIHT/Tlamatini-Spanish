@@ -12,7 +12,11 @@
 
 # ⛔ PRIVATE DATA GUARD — ABSOLUTE, NON-NEGOTIABLE, READ FIRST ⛔
 
-> Última versión publicada: **[v2.4.0](docs/changes/2026-12-27-v2.4.0.md)**.
+> Última versión publicada: **[v2.4.1](docs/changes/2026-12-27-v2.4.1.md)**.
+
+## v2.4.1 — Maneja su propia página en todos los modos
+
+Tlamatini ahora puede manejar su propia página del chat con todas las casillas desactivadas, también cuando le hablas en el modo de voz. Ya no dice que necesita Multi-Turn para eso, y se corrige si dice que algo está hecho antes de que lo esté. [Notas de la versión](docs/changes/2026-12-27-v2.4.1.md)
 
 ## v2.4.0 — Tlamatini-Controller maneja la página del chat
 
@@ -193,7 +197,7 @@ siguen pendientes. Consulta [uso, límites y evidencia](docs/changes/2026-11-23-
   de resultados tardíos y aislamiento de cuenta; no aplicar texto a otra pestaña.
 - Incluir gestor, estilos, adaptadores y `canvas_documents_context.py` en recursos
   estáticos, importaciones y copia del código. No añadir agentes ni migraciones
-  por este módulo. Versión actual publicada: **2.4.0**.
+  por este módulo. Versión actual publicada: **2.4.1**.
 
 Contrato y comprobaciones: [pestañas del Canvas](docs/changes/2026-11-21-canvas-document-tabs.md)
 y [guía de edición](docs/canvas-editing.md).

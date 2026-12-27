@@ -8,7 +8,7 @@
 -->
 # Glosario de Tlamatini-Spanish
 
-> Última versión publicada: **[v2.4.0](../docs/changes/2026-12-27-v2.4.0.md)**.
+> Última versión publicada: **[v2.4.1](../docs/changes/2026-12-27-v2.4.1.md)**.
 
 Terminología de la interfaz en español de México. La regla de fondo está en la
 [guía de porteo](GUIA_DE_PORTEO.md), sección 3: **el español pone la gramática y los

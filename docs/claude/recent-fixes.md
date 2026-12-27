@@ -8,7 +8,22 @@
 -->
 # Tlamatini — Recent Fixes / Gotchas (archived fix log)
 
-> Última versión publicada: **[v2.4.0](../changes/2026-12-27-v2.4.0.md)**.
+> Última versión publicada: **[v2.4.1](../changes/2026-12-27-v2.4.1.md)**.
+
+## 2026-12-27 — Maneja su propia página en todos los modos (v2.4.1)
+
+En la 2.4.0 Tlamatini decía en el modo de voz que no tenía herramientas. Con Multi-Turn desactivado, un turno hablado toma la vía de conversación, y esa vía nunca vinculaba Tlamatini-Controller. En el chat escrito, una orden como "Marca otra vez ESPHomer" podía rechazarse como pregunta no válida.
+
+**Conserva estas reglas:**
+
+1. `voice_brain.py` vincula Tlamatini-Controller, y solo ese agente, en cada turno hablado con Multi-Turn desactivado. La regla 7 de su prompt (`HANDS`) dice que siempre lo tiene.
+2. `tlamatini_controller_tool.py` es la única definición de una petición sobre la página. La usan la vía de voz, la revisión de preguntas (`rag/interface.py`) y `mcp_agent._controller_nudge`. No agregues una segunda lista de palabras.
+3. Una respuesta que dice "no puedo" o "listo" sin que se haya ejecutado ningún paso se retiene o vuelve al modelo. `only_looks()` encuentra una ejecución que solo leyó la página. Lee la clave `do` de cada paso; con otra clave nunca encuentra ninguna.
+4. El Ear recibe como pista los nombres de la página. Cuando solo oyó ruido, se descarta un texto hecho de esos nombres.
+5. La lista de controles da el estado real de cada casilla y de cada área. Una ✓ en una etiqueta la hizo decir "el canvas está visible" cuando estaba oculto.
+6. Los avisos del servidor llevan `notice: true` y nunca vuelven a convertir Cancelar en Enviar mientras corre una respuesta.
+
+Pruebas: `test_voice_brain`, `test_voice_mode_barge`, `test_tlamatini_controller_agent`, `test_input_origin` y la prueba visible `scripts/tlamatini_self_control_visible.py`, que habla y escribe con todas las casillas desactivadas.
 
 ## 2026-12-27 — Tlamatini-Controller maneja la página del chat
 
@@ -28,6 +43,10 @@ Agente y herramienta de chat nuevos que manejan la propia página del chat de Tl
 Comprobaciones: `agent/test_tlamatini_controller_agent.py`, `python manage.py check_tlamatini_controller` (también se ejecuta dentro de cada compilación) y `scripts/tlamatini_controller_visible.py` en un Chrome visible.
 
 **Con Parametrizer (el mismo día).** Un texto de otro agente podía convertirse en pasos adicionales (un salto de línea o un `;`), un marcador podía sobrescribir una `{{variable}}` del propio agente, `model` incluía también el nombre del campo y un texto de la página con una marca de sección cortaba el resultado. Ahora `parametrizer.controller_text()` envía ese texto como `{{~base64url}}`, y `controller_steps.substitute()` lo vuelve a leer como texto; `_apply_controller_marker()` respeta las `{{variables}}`; `plain()` y `_OnlyMySections` mantienen las marcas de sección fuera del registro. Un marcador solo en su línea es la única forma de insertar pasos completos. El diálogo de asignación no ofrece `ticket` ni `{{variables}}`. Los demás agentes de destino conservan sus reglas. Para todos los agentes de origen, `\r\r\n` en un registro de Windows ahora cuenta como un solo salto de línea; antes, cada salto de línea de un archivo de Windows salía dos veces. El controlador también espera hasta 15 s a una opción de menú que sigue desactivada, como Uso justo después de cargar la página. Pruebas: `ParametrizerTests` en `agent/test_tlamatini_controller_agent.py`.
+
+## v2.4.1 — Maneja su propia página en todos los modos
+
+Tlamatini ahora puede manejar su propia página del chat con todas las casillas desactivadas, también cuando le hablas en el modo de voz. Ya no dice que necesita Multi-Turn para eso, y se corrige si dice que algo está hecho antes de que lo esté. [Notas de la versión](../changes/2026-12-27-v2.4.1.md)
 
 ## v2.4.0 — Tlamatini-Controller maneja la página del chat
 

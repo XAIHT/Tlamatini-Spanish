@@ -8,7 +8,7 @@
 -->
 # Tlamatini — Architecture & Core Systems
 
-> Última versión publicada: **[v2.4.0](../changes/2026-12-27-v2.4.0.md)**.
+> Última versión publicada: **[v2.4.1](../changes/2026-12-27-v2.4.1.md)**.
 
 ## Modo de voz — la compuerta de sonido para peticiones largas (v1.105.1)
 
@@ -47,7 +47,7 @@ semidúplex. Consulta [Modo de voz](../voice-mode.md) y el
 
 | Pieza | Dónde | Función |
 |---|---|---|
-| Vía | `voice_brain.py` | Con Multi-Turn desactivado, un turno hablado transmite la respuesta del modelo (BrainChatOllama, los últimos 8 mensajes del historial y pasajes de contexto opcionales) en lugar de pasar por la cadena completa |
+| Vía | `voice_brain.py` | Con Multi-Turn desactivado, un turno hablado transmite la respuesta del modelo (BrainChatOllama, los últimos 8 mensajes del historial y pasajes de contexto opcionales) en lugar de pasar por la cadena completa. Desde la v2.4.1 tiene una herramienta, Tlamatini-Controller, para su propia página |
 | Texto hablable | `voice_speakable.py` | Corta el flujo en oraciones y quita lo que no debe leerse (código, tablas, enlaces, marcado); cada elemento de lista termina como oración |
 | Mouth | `agents/talker/voice_mouth_worker.py` | Worker residente: Kokoro (fp16) en la tarjeta gráfica o, si no, Supertonic en el procesador; sólo voces femeninas (Bella, Dora); PCM de 24 kHz por oración |
 | Runtime | `voice_mode_runtime.py` | Inicia el Mouth junto al Ear; un checkout de código fuente usa el entorno de voz de la fase 0 y una versión instalada el Python de Tlamatini y `%LOCALAPPDATA%\Tlamatini\voice_models` |

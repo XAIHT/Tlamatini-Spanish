@@ -16,7 +16,8 @@ pon el modelo Razonamiento encadenado = Kimi-k3.1:cloud si créditos > 100
 
 | Lugar | Cómo |
 |---|---|
-| Chat | Tlamatini lo llama por sí misma (`chat_agent_tlamatini_controller`). Funciona con Multi-Turn activado o desactivado, y también en Compact mode |
+| Chat | Tlamatini lo llama por sí misma (`chat_agent_tlamatini_controller`). Funciona con todas las casillas desactivadas, con Multi-Turn activado o desactivado, y también en Compact mode |
+| Modo de voz | Dilo: "Activa Multi-Turn" u "Oculta tu canvas". También maneja su página por voz, con Multi-Turn activado o desactivado |
 | Agentic Control Panel | Arrastra **Tlamatini-Controller** al canvas y escribe tus pasos en su diálogo |
 | Flow Pills (Tlachihuani) | No está disponible. El agente solo funciona mientras Tlamatini está en ejecución |
 

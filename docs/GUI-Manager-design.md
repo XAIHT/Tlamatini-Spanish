@@ -270,7 +270,7 @@ Usage examples for the improved agents:
 ```yaml
 # Mouser: read physical cursor and monitor layout without moving anything.
 
-> Última versión publicada: **[v2.4.0](changes/2026-12-27-v2.4.0.md)**.
+> Última versión publicada: **[v2.4.1](changes/2026-12-27-v2.4.1.md)**.
 
 movement_type: inspect
 ```

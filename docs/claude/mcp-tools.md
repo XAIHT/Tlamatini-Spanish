@@ -8,7 +8,7 @@
 -->
 # Tlamatini — Creating a New MCP or Tool
 
-> Última versión publicada: **[v2.4.0](../changes/2026-12-27-v2.4.0.md)**.
+> Última versión publicada: **[v2.4.1](../changes/2026-12-27-v2.4.1.md)**.
 
 ## Interactor y los documentos del Canvas
 
