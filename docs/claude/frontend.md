@@ -8,7 +8,7 @@
 -->
 # Tlamatini — Frontend Architecture
 
-> Última versión publicada: **[v2.3.0](../changes/2026-12-22-v2.3.0.md)**.
+> Última versión publicada: **[v2.3.1](../changes/2026-12-27-v2.3.1.md)**.
 
 ## Modo de voz — un solo dueño para las bocinas (v1.105.0)
 

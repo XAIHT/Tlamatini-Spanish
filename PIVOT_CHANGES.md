@@ -8,7 +8,11 @@
 -->
 # Tlamatini — Change Pivot / Rollback Log
 
-> Última versión publicada: **[v2.3.0](docs/changes/2026-12-22-v2.3.0.md)**.
+> Última versión publicada: **[v2.3.1](docs/changes/2026-12-27-v2.3.1.md)**.
+
+## v2.3.1 — Compact mode usa los agentes que marcaste
+
+En Compact mode, un modelo pequeño podía responder que no puede hacer algo aunque ya habías marcado el agente adecuado. Ahora Tlamatini le presenta al modelo cada agente marcado por su nombre y, si aun así se niega, le pide una vez más que use el adecuado. [Notas de la versión](docs/changes/2026-12-27-v2.3.1.md)
 
 ## v2.3.0 — Cada cuenta conserva su propia interfaz
 

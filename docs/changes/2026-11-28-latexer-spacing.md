@@ -1,7 +1,7 @@
 <!-- Tlamatini — Created by Angela López Mendoza · @angelahack1 -->
 # LaTeXer: espacios excesivos en PDF, contenido propio y verificación
 
-> Última versión publicada: **[v2.3.0](2026-12-22-v2.3.0.md)**.
+> Última versión publicada: **[v2.3.1](2026-12-27-v2.3.1.md)**.
 
 **28 de noviembre de 2026 — correcciones y verificación del código completadas en ambas ediciones.**
 Las suites finales de LaTeXer aprobaron **587/587 pruebas por edición: 1,174 en

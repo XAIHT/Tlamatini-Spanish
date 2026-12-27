@@ -8,7 +8,11 @@
 -->
 # Tlamatini — Recent Fixes / Gotchas (archived fix log)
 
-> Última versión publicada: **[v2.3.0](../changes/2026-12-22-v2.3.0.md)**.
+> Última versión publicada: **[v2.3.1](../changes/2026-12-27-v2.3.1.md)**.
+
+## v2.3.1 — Compact mode usa los agentes que marcaste
+
+En Compact mode, un modelo pequeño podía responder que no puede hacer algo aunque ya habías marcado el agente adecuado. Ahora Tlamatini le presenta al modelo cada agente marcado por su nombre y, si aun así se niega, le pide una vez más que use el adecuado. [Notas de la versión](../changes/2026-12-27-v2.3.1.md)
 
 ## v2.3.0 — Cada cuenta conserva su propia interfaz
 
@@ -147,6 +151,25 @@ ejecutor de Multi-Turn resuelve un nombre corto o con otras mayúsculas a la her
 vinculada antes de que Ask Execs, el bloqueo del tutorial en vivo, la deduplicación y
 las cuotas lo evalúen. Consulta [Modo de voz](../voice-mode.md) y el
 [registro de la versión v1.99.0](../changes/2026-11-30-v1.99.0.md).
+
+## 2026-12-27 — Compact mode rechazaba agentes que estaban activados (v2.3.1)
+
+- **Síntoma.** Con `gemma4:12b-it-qat` en Compact mode, "Create PDF with ..." recibía como respuesta que no era
+  posible por Compact mode y el consejo de marcar el agente, aunque PDFer estaba marcado y disponible. Se vio en
+  la edición en inglés; el código es el mismo.
+- **Causa.** La nota COMPACT MODE solo mostraba los nombres internos (`chat_agent_pdfer`) y, justo después, una
+  frase de negativa ya escrita. Un modelo pequeño copiaba la frase en vez de relacionar la petición con la
+  herramienta.
+- **Arreglo.** `context_fitter.compact_tool_rule` pone el nombre de cada agente junto a su herramienta, dice que
+  está activado y ordena usarlo; la negativa queda solo para lo que ninguna herramienta de la lista hace.
+  `false_refusal_nudge` (`context_fitter.py`) y `_false_refusal_nudge` (`mcp_agent.py`) envían una corrección
+  cuando la negativa es falsa.
+- **Se conserva.** La frase exacta de negativa, porque las negativas correctas la siguen usando. La corrección
+  solo actúa en una petición compacta, antes de ejecutar ninguna herramienta y como máximo una vez por petición,
+  y nunca lanza un error. Compara palabras completas: "tex" no debe coincidir con "text".
+- **Comprobado.** `FalseCompactRefusalTests` en `agent/test_model_capacity.py` (4 pruebas, ambas ediciones).
+  Todavía no se ha repetido en un chat real con el modelo local. Consulta la
+  [v2.3.1](../changes/2026-12-27-v2.3.1.md).
 
 ## 2026-12-22 — Cada cuenta conserva su propia interfaz (v2.3.0)
 

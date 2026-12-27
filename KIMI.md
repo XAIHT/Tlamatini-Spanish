@@ -12,7 +12,11 @@
 
 # ⛔ PRIVATE DATA GUARD — ABSOLUTE, NON-NEGOTIABLE, READ FIRST ⛔
 
-> Última versión publicada: **[v2.3.0](docs/changes/2026-12-22-v2.3.0.md)**.
+> Última versión publicada: **[v2.3.1](docs/changes/2026-12-27-v2.3.1.md)**.
+
+## v2.3.1 — Compact mode usa los agentes que marcaste
+
+En Compact mode, un modelo pequeño podía responder que no puede hacer algo aunque ya habías marcado el agente adecuado. Ahora Tlamatini le presenta al modelo cada agente marcado por su nombre y, si aun así se niega, le pide una vez más que use el adecuado. [Notas de la versión](docs/changes/2026-12-27-v2.3.1.md)
 
 ## v2.3.0 — Cada cuenta conserva su propia interfaz
 
@@ -181,7 +185,7 @@ siguen pendientes. Consulta [uso, límites y evidencia](docs/changes/2026-11-23-
   de resultados tardíos y aislamiento de cuenta; no aplicar texto a otra pestaña.
 - Incluir gestor, estilos, adaptadores y `canvas_documents_context.py` en recursos
   estáticos, importaciones y copia del código. No añadir agentes ni migraciones
-  por este módulo. Versión actual publicada: **2.3.0**.
+  por este módulo. Versión actual publicada: **2.3.1**.
 
 Contrato y comprobaciones: [pestañas del Canvas](docs/changes/2026-11-21-canvas-document-tabs.md)
 y [guía de edición](docs/canvas-editing.md).

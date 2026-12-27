@@ -8,7 +8,7 @@
 -->
 # Tlamatini ↔ Kali Linux — Zero-Client Setup (Kalier)
 
-> Última versión publicada: **[v2.3.0](docs/changes/2026-12-22-v2.3.0.md)**.
+> Última versión publicada: **[v2.3.1](docs/changes/2026-12-27-v2.3.1.md)**.
 
 
 **Who this is for:** Anyone (human or AI) who wants Tlamatini to drive Kali Linux
