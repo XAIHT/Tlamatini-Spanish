@@ -882,7 +882,7 @@ INTEL = {"mcp_agent.py", "tools.py", "global_execution_planner.py", "capability_
          "context_baseline.py", "compact_mode.py", "cancellation.py", "global_state.py", "chat_history_loader.py",
          "local_toolcall_parser.py", "ollama_stop.py", "llm_timing.py", "web_search_llm.py", "inet_determiner.py",
          "rag_enhancements.py", "prompt.pmt", "Tlamatini.md", "agent_verdict.py", "exec_permission.py",
-         "chat_agent_registry.py", "chat_agent_runtime.py", "gpu_perf.py", "embedding_memory_guard.py",
+         "chat_agent_registry.py", "chat_agent_runtime.py", "run_liveness.py", "gpu_perf.py", "embedding_memory_guard.py",
          "pdf_context.py", "pdf_context_jobs.py", "pdf_image_analysis.py", "visual_error_reporting.py",
          "prompt_flow_panel_runtime.py", "chat_voice_runtime.py", "chat_voice_settings.py", "usage_provider.py",
          "usage_tracking.py", "config_loader.py", "config.json"}
@@ -1518,7 +1518,7 @@ def sheet_topology():
         ("pB6", "Lintegration", "Tool surface", [
             "[[agent/tools.py]]: direct tools and one `chat_agent_*` launcher per wrapped agent ([[chat_agent_registry.py]]: %d specs; [[chat_agent_runtime.py]])" % len(WRAPPED),
             "[[acpx/tools.py]]: 12 ACPX/Skill tools; [[external_mcp_manager.py]]: %d supervisors + `ext__<server>__<tool>`" % SUPERVISORS,
-            "[[agent_verdict.py]]: deterministic SUCCESS/FAILED from each agent's `INI_SECTION`"]),
+            "[[agent_verdict.py]]: deterministic SUCCESS/FAILED from each agent's `INI_SECTION` and log; [[run_liveness.py]]: slow or stuck"]),
         ("pB7", "Lintelligence", "Flow services", [
             "[[services/flow_spec.py]] \u2192 [[services/flow_compiler.py]] with [[services/agent_contracts.py]] and [[services/agent_paths.py]]",
             "[[services/response_parser.py]]: answer cleanup and Exec Report tables",
@@ -1600,7 +1600,7 @@ def sheet_lifecycle():
         (3, "Tool loop", ["[[mcp_agent.py]] executor; each model step through [[self_healing.py]] (watchdog, tactic ladder); dedup and quota guards"]),
         (0, "Ask Execs", ["[[exec_permission.py]] broker \u2192 Proceed/Deny dialog ([[agent_page_dialogs.js]]); Deny halts the chain"]),
         (4, "Run tools", ["[[agent/tools.py]] \u2192 [[chat_agent_runtime.py]] copies and starts a pool agent; `acp_*` children; `ext__*` remote tools"]),
-        (4, "Judge", ["Agent prints `INI_SECTION_<TYPE>`; [[agent_verdict.py]] rules SUCCESS/FAILED; Tier-1 [[orphan_reaper.py]]"]),
+        (4, "Judge", ["Agent prints `INI_SECTION_<TYPE>`; [[run_liveness.py]] ends a stuck wait; [[agent_verdict.py]] rules SUCCESS/FAILED; Tier-1 [[orphan_reaper.py]]"]),
         (5, "Compose answer", ["[[services/response_parser.py]] strips `END-RESPONSE`, appends the Exec Report and any denial banner, then saves the row"]),
         (1, "Broadcast", ["`agent_message` with `message_id` and `tool_calls_log`; Tier-2 reaper; [[context_governor.py]]; [[usage_tracking.py]]"]),
         (0, "Render", ["[[agent_page_chat.js]] draws the card; [[context_gauge.js]] ring; [[avatar.js]] speaks; Create Flow \u2192 `/agent/flow_from_tool_calls/`"]),
@@ -1618,7 +1618,7 @@ def sheet_lifecycle():
         o.append(T(r"\draw[arr, black!70] (st<a>.east) -- ++(1.4,0) |- (st<b>.west);", a=i, b=i + 1))
     notes = [
         ("Mode gates", ["Multi-Turn off: the legacy one-shot answer. ACPX off: `filter_acpx_tools` strips the 12 ACPX/Skill tools. Exec report and Ask Execs act only inside Multi-Turn. Step-by-Step paces one action per reply; Compact mode binds only the ticked tools."]),
-        ("Never hang, never discard, never lie", ["Each model attempt has a watchdog; distinct recovery tactics follow; a graceful answer is built from the work already done, and a recovery preamble tells the user what happened. Only Cancel ([[cancellation.py]]) or an exhausted ladder stops it."]),
+        ("Never hang, never discard, never lie", ["Each model attempt has a watchdog; distinct recovery tactics follow; a graceful answer is built from the work already done, and a recovery preamble tells the user what happened. Only Cancel ([[cancellation.py]]) or an exhausted ladder stops it. The wait for an agent lasts until it finishes, or ends after 180 s without a sign of life."]),
         ("What returns to the browser", ["Answer HTML; Exec Report tables (one per agent kind); `tool_calls_log` for Create Flow; context-gauge frames with Ollama's real token count; Compact and Self-modify state frames; message ids for Drop."]),
     ]
     wn = (400 - 2 * 3) / 3.0
@@ -1677,7 +1677,8 @@ def sheet_intelligence():
             "Live status lines reach the chat; the answer carries a recovery preamble; finished work is kept, so Create Flow and the Exec Report survive"]),
         (None, "Lagents", "Verdict engine", [
             "[[agent_verdict.py]] parses `INI_SECTION_<TYPE>` into a typed record; ordered rules decide SUCCESS or FAILED; the agent's self-report outranks the exit code",
-            "Closed vocabulary of five disjoint status sets, pinned by [[test_status_vocabulary.py]]"]),
+            "Closed vocabulary of five disjoint status sets, pinned by [[test_status_vocabulary.py]]",
+            "A row follows its run to the end: RUNNING or STOPPED while it has not ended; an error the agent only logged makes it red ([[test_exec_report_green_rows.py]])"]),
     ], size=6.4)
     right = [
         ("r1", "Lintelligence", "Model Brain", ["Sources in order: overrides \u203a [[model_profiles.json]] \u203a learned profile \u203a Ollama `/api/show` \u203a model defaults", "[[model_brain.py]], [[model_brain_views.py]]; Auto-tuning dialog [[model_brain_tuning.js]]"]),
@@ -2365,6 +2366,33 @@ def sheet_input_source():
     return sh
 
 
+def sheet_release_232():
+    sh = new_sheet('Espera a los agentes y filas veraces',
+                   f"Última versión publicada {TAG}", "integration")
+    cards = [
+        ['Espera hasta que termina', 'Lagents', [
+            '[[agent/tools.py]]: `chat_agent_run_wait` vuelve cuando el agente termina.',
+            'Cancelar o un mensaje nuevo termina la espera al instante.',
+        ]],
+        ['Lento no es atascado', 'Lintelligence', [
+            '[[run_liveness.py]] mira el registro, los procesos y los programas locales en uso.',
+            '180 s sin señales de vida terminan la espera. No se cierra nada.',
+        ]],
+        ['Las filas siguen al agente', 'Lpersistence', [
+            '[[mcp_agent.py]] actualiza cada fila hasta que el agente termina.',
+            'Mientras tanto la fila dice RUNNING o STOPPED.',
+        ]],
+        ['Verde significa hecho', 'Lplatform', [
+            '[[agent_verdict.py]] también lee el registro del propio agente.',
+            'Un error o `NOTHING DONE` pone la fila en rojo.',
+        ]],
+    ]
+    for i, (title, color, lines) in enumerate(cards):
+        box(sh.body, 12 if i % 2 == 0 else 215, TOP - 82 * (i // 2),
+            193, color, title, lines, h=72, size=14, tsize=14)
+    return sh
+
+
 def sheet_current_release():
     sh = new_sheet('Archivos postcuánticos y borradores protegidos',
                    f"Última versión publicada {TAG}", "integration")
@@ -2683,6 +2711,7 @@ sheet_interaction_settings()
 sheet_torrenter()
 sheet_release_11051()
 sheet_input_source()
+sheet_release_232()
 sheet_current_release()
 sheet_release_11050()
 sheet_release_builds()

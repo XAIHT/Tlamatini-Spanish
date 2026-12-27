@@ -1,6 +1,6 @@
 # Troubleshooting and Diagnostics
 
-> Última versión publicada: **[v2.3.1](../../../../../docs/changes/2026-12-27-v2.3.1.md)**.
+> Última versión publicada: **[v2.3.2](../../../../../docs/changes/2026-12-27-v2.3.2.md)**.
 
 
 ## Diagnostic Tools

@@ -286,6 +286,20 @@ def wizard_section(section):
 
 def release_sections(section, facts):
     return [
+        section("release232", f"PUBLICADO · v{facts['version']}", "Espera hasta que el agente termina",
+                "Un agente que usa un modelo en tu propio equipo puede necesitar muchos minutos. Ahora ella le da ese tiempo.",
+                body=[
+                    "La espera de un agente ya no tiene un límite fijo. Termina cuando el agente termina. También termina "
+                    "tras tres minutos sin ninguna señal de vida, y entonces Tlamatini te avisa de que el agente parece "
+                    "atascado. Lento no es atascado: mientras Ollama trabaja para él, cuenta como vivo.",
+                    "Una fila verde en Exec Report ahora significa que el trabajo se hizo. Un agente que no hizo nada, o "
+                    "que solo registró un error, recibe una fila roja. Si no ha terminado, dice RUNNING o STOPPED.",
+                ], deck_points=[
+                    ("Agentes lentos", "Espera hasta que terminan."),
+                    ("Agentes atascados", "Tres minutos de silencio terminan la espera."),
+                    ("Tu límite", "Cámbialo en config.json; 0 lo desactiva."),
+                    ("Exec Report", "Verde solo cuando el trabajo se hizo."),
+                ]),
         section("release210", f"PUBLICADO · v{facts['version']}", "¿Voz o texto?",
                 "Haz la misma pregunta dos veces, primero con Mic y después por escrito.",
                 body=[

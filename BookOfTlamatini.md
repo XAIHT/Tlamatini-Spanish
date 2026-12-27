@@ -8,7 +8,11 @@
 -->
 # Tlamatini
 
-> Última versión publicada: **[v2.3.1](docs/changes/2026-12-27-v2.3.1.md)**.
+> Última versión publicada: **[v2.3.2](docs/changes/2026-12-27-v2.3.2.md)**.
+
+## v2.3.2 — Espera hasta que el agente termina
+
+Tlamatini ahora espera a cada agente hasta que termina. Si el agente no da señales de vida durante tres minutos, deja de esperar y te avisa; puedes cambiar ese límite en `config.json`. Una fila verde en Exec Report ahora significa que el trabajo se hizo, y un agente que no ha terminado dice RUNNING o STOPPED. [Notas de la versión](docs/changes/2026-12-27-v2.3.2.md)
 
 ## v2.3.1 — Compact mode usa los agentes que marcaste
 
@@ -1248,7 +1252,7 @@ When the migrations finish and you have a superuser, run the server (chapter 7).
 
 ### Path B — Pre-built one-click installer (end users)
 
-Este libro documenta la **v2.3.1**. Tlamatini distingue las entradas de voz de los mensajes escritos en cada turno. En el modo de voz ella espera a que termines una petición larga: cuando ya llevas unos 5 segundos hablando, solo el silencio de la compuerta de sonido termina tu turno, hasta tres minutos. Haz clic en **Hablar** mientras su avatar habla y el avatar se calla al instante, y cuando marcas una casilla de la barra de herramientas su avatar y el modo de voz dicen las mismas palabras sobre ella. La instalación va exactamente a la carpeta que escribes, y **Abortar instalación** deshace todo. Mientras ella trabaja puedes guiarla con el botón **Guiar** junto a **Cancelar**, o con Enter. En el modo de voz puedes dar comandos hablados, usar Multi-Turn y responder Ask Execs por voz, y elegir su voz en Config → Modo de voz, y ella te escucha en la tarjeta gráfica cuando la hay. También puedes hablarle encima, y su modelo de voz se carga desde esta computadora. El steering te permite escribir mientras ella trabaja. El modo de voz agrega una conversación hablada sin manos que ella responde oración por oración. Torrenter permite gestionar las descargas de cada cuenta desde el chat y el panel de control agéntico. El Editor en vivo y Terminater admiten hasta 250 WPM. El actualizador distribuye el desinstalador y conserva la bóveda. Cada compilación mantiene un bloqueo sobre el entorno de Python correspondiente a sus dependencias. Obtén el paquete desde las [versiones de Tlamatini en español](https://github.com/XAIHT/Tlamatini-Spanish/releases) y comprueba su versión antes de instalarlo.
+Este libro documenta la **v2.3.2**. Tlamatini distingue las entradas de voz de los mensajes escritos en cada turno. En el modo de voz ella espera a que termines una petición larga: cuando ya llevas unos 5 segundos hablando, solo el silencio de la compuerta de sonido termina tu turno, hasta tres minutos. Haz clic en **Hablar** mientras su avatar habla y el avatar se calla al instante, y cuando marcas una casilla de la barra de herramientas su avatar y el modo de voz dicen las mismas palabras sobre ella. La instalación va exactamente a la carpeta que escribes, y **Abortar instalación** deshace todo. Mientras ella trabaja puedes guiarla con el botón **Guiar** junto a **Cancelar**, o con Enter. En el modo de voz puedes dar comandos hablados, usar Multi-Turn y responder Ask Execs por voz, y elegir su voz en Config → Modo de voz, y ella te escucha en la tarjeta gráfica cuando la hay. También puedes hablarle encima, y su modelo de voz se carga desde esta computadora. El steering te permite escribir mientras ella trabaja. El modo de voz agrega una conversación hablada sin manos que ella responde oración por oración. Torrenter permite gestionar las descargas de cada cuenta desde el chat y el panel de control agéntico. El Editor en vivo y Terminater admiten hasta 250 WPM. El actualizador distribuye el desinstalador y conserva la bóveda. Cada compilación mantiene un bloqueo sobre el entorno de Python correspondiente a sus dependencias. Obtén el paquete desde las [versiones de Tlamatini en español](https://github.com/XAIHT/Tlamatini-Spanish/releases) y comprueba su versión antes de instalarlo.
 
 1. Open the unzipped folder.
 2. Double-click **`Installer.exe`**.
@@ -1591,6 +1595,12 @@ This is the "show your work" view. It is the ground-truth counterpart to the pro
 Capture is automatic for every wrapped `chat_agent_*` tool that actually executes. That includes state-changing agents, diagnostics, readers, media output/capture, and observational agents such as Shoter, Camcorder, Recorder, Talker, AudioPlayer, VideoPlayer, Whisperer, Grepper, File-Interpreter, and Image-Interpreter. Direct execution tools, ACPX actions, and `invoke_skill` are also captured; management/polling helpers that do not perform the requested operation remain excluded. `_EXEC_REPORT_TOOLS` in `agent/mcp_agent.py` is now an optional styling/grouping map, not a capture whitelist.
 
 The verdict engine reads the agent's own `INI_SECTION` self-report before the process exit code. Its vocabulary is closed and split into five disjoint classes: completed diagnostics, intact completed work, degraded work, work not done, and agent errors. A diagnostic that successfully finds a problem is green because the finding is its deliverable. A degraded or missing deliverable is red even when some output exists. Unknown status tokens remain fail-open for runtime continuity but are named by rule `R8b`, while `agent/test_status_vocabulary.py` scans every pool agent and prevents undeclared tokens from shipping. Kuberneter follows this contract by keeping its numeric result in `returncode`, publishing `success`, and using `status: ok|failed`.
+
+### Rows that tell the truth to the end (v2.3.2)
+
+Some agents need minutes. The call that launches them returns after a few seconds, so their row used to be decided too early, and it was green. Now the row follows the run until it ends. If the answer is written while the agent is still working, the row says **RUNNING**; if the agent was stopped, it says **STOPPED**. Neither is a success or a failure.
+
+A second kind of false green is gone too. An agent that found nothing to do, or that only wrote an error in its log, used to end with exit code 0 and a green row. Its own log is read now, and a logged error or a `NOTHING DONE` line makes the row red. A failed attempt that the agent repaired by itself does not.
 
 ### A persistence detail worth knowing
 
@@ -2386,8 +2396,12 @@ After launching a wrapped agent, you can monitor and control it:
 | `chat_agent_run_status` | Inspect status of one run. |
 | `chat_agent_run_log` | Read the latest log excerpt. |
 | `chat_agent_run_stop` | Stop a run by `run_id`. |
-| `chat_agent_run_wait` | **Block** until a run reaches a terminal status (or `max_seconds` fires). Replaces busy-poll loops. |
+| `chat_agent_run_wait` | **Wait** until a run finishes, however long it needs. It also returns when the agent shows no sign of life, when you press Cancel or write to her, and after the longest total wait. |
 | `window_present(title)` | Fast (<100 ms) yes/no helper for "is this window open?" — use this instead of `chat_agent_image_interpreter` for window-presence gates. |
+
+**How long does she wait?** Until the agent finishes. An agent that uses a model on your own computer can need many minutes, and that is fine as long as something is happening: its log grows, its process works, or a program it is talking to, such as Ollama, works. After **three minutes** without any sign of life she stops waiting and tells you that the agent looks stuck. She does not close it unless you ask.
+
+Both limits are in `config.json`: `chat_agent_run_wait_hang_seconds` (180; `0` turns the check off) and `chat_agent_run_wait_max_seconds` (1800, the longest total wait for one agent in one request).
 
 ## 30. ACPX & Skills tools (12)
 
@@ -2782,7 +2796,9 @@ The main file is `Tlamatini/agent/config.json`.
   "unified_agent_base_url": "http://127.0.0.1:11434",
   "unified_agent_temperature": 0.0,
   "unified_agent_max_iterations": 4096,
-  "chat_agent_limit_runs": 100
+  "chat_agent_limit_runs": 100,
+  "chat_agent_run_wait_hang_seconds": 180,
+  "chat_agent_run_wait_max_seconds": 1800
 }
 ```
 
@@ -2797,6 +2813,8 @@ The main file is `Tlamatini/agent/config.json`.
 | `ANTHROPIC_API_KEY` / `GEMINI_API_KEY` | Top-level keys for Tlamatini's own cloud paths (image analysis, Opus client). |
 | `enable_unified_agent` | Master switch for the tool-calling chain. |
 | `chat_agent_limit_runs` | Wrapped-run listing cap. |
+| `chat_agent_run_wait_hang_seconds` | How long a running agent may show no sign of life before she stops waiting. Default 180; `0` turns the check off. |
+| `chat_agent_run_wait_max_seconds` | Longest total wait for one agent in one request. Default 1800. |
 | `kali_server_url` | Base URL of the MCP-Kali-Server (`server.py`) on your Kali box. Tlamatini is the **embedded client** — the `chat_agent_kalier` tool auto-injects this as the default `server_url` on every run, so chat pentest prompts never repeat the address (the LLM may still override per-call). Default `http://127.0.0.1:5000` (works for WSL2 localhost-forwarding or an SSH tunnel); editable via `Config -> URLs`. |
 
 You can still edit `config.json` by hand, but you no longer have to for the common cases. The chat navbar's `Config -> Models` dialog submits all 38 registered model, engine and voice settings, including values on hidden tabs. `Config -> URLs` writes the endpoint / host / port subset. The backend validates before `config_loader.save_config_updates()` atomically merges the submitted section into the active source/frozen `config.json`, preserving unrelated keys. The model API requires the complete 38-key object, not a one-key patch. Reconnect chat after changed client settings; already running agents must reload/restart.
@@ -3108,7 +3126,7 @@ Requires `pkg.zip` and `Uninstaller.exe` from steps 1 and 2. Builds `install.py`
 
 ## 48. Versioning
 
-Tlamatini sigue [Semantic Versioning 2.0.0](https://semver.org/) — `MAJOR.MINOR.PATCH`. La última versión publicada es **2.3.1**. Mantén sincronizados la documentación actual y los manifiestos con esa única versión; la compilación resuelve el mismo número a partir de una opción explícita o de la etiqueta Git y lo incorpora en los tres artefactos descritos en `47.
+Tlamatini sigue [Semantic Versioning 2.0.0](https://semver.org/) — `MAJOR.MINOR.PATCH`. La última versión publicada es **2.3.2**. Mantén sincronizados la documentación actual y los manifiestos con esa única versión; la compilación resuelve el mismo número a partir de una opción explícita o de la etiqueta Git y lo incorpora en los tres artefactos descritos en `47.
 
 ### What the three numbers mean
 
@@ -3129,7 +3147,7 @@ python build_uninstaller.py
 python build_installer.py
 ```
 
-All three build scripts pick the tag up from `git describe --tags` automatically. The final artefact lands in `dist/Tlamatini-Spanish_Release_v2.3.1/`, named for the version so the file you hand to a user is unambiguous before they even unzip it. La versión publicada es `2.3.1`; pasa `--version 2.3.1` a los generadores completos para fijar ese número. Tlamatini deliberately never puts a `.devN`, `+gSHA` or `.dirty` suffix into its version string — it always reports the base tag, which is the designed behaviour described in `VERSIONING.md`. That is exactly why the five commands above start with `git status` on a clean tree: a release cut from a dirty tree would ship a version number that says nothing about what is actually inside it.
+All three build scripts pick the tag up from `git describe --tags` automatically. The final artefact lands in `dist/Tlamatini-Spanish_Release_v2.3.2/`, named for the version so the file you hand to a user is unambiguous before they even unzip it. La versión publicada es `2.3.2`; pasa `--version 2.3.2` a los generadores completos para fijar ese número. Tlamatini deliberately never puts a `.devN`, `+gSHA` or `.dirty` suffix into its version string — it always reports the base tag, which is the designed behaviour described in `VERSIONING.md`. That is exactly why the five commands above start with `git status` on a clean tree: a release cut from a dirty tree would ship a version number that says nothing about what is actually inside it.
 
 ### Where the version shows up in a running install
 
@@ -3137,8 +3155,8 @@ The build computes the version once and bakes it into four surfaces:
 
 - **`Tlamatini/agent/_version.py`** — generated at build time, gitignored, read at runtime by `agent.version.get_version()`. This is what every in-process surface reads.
 - **Win32 `VERSIONINFO`** — `Tlamatini.exe`, `Installer.exe`, and `Uninstaller.exe` all carry the version in their resource fork. Right-click the file → Properties → Details → ProductVersion.
-- **Release folder name** — `dist/Tlamatini-Spanish_Release_v2.3.1/`.
-- **Runtime surfaces** — the About dialog renders `Tlamatini v{{ version }}` (Django context processor); after the release tag/build, the startup banner prints `--- [VERSION] Tlamatini 2.3.1` to both the console and `tlamatini.log`; `GET /agent/version/` returns `{"version":"2.3.1","commit":"abc1234","date":"…","source":"generated"}` as an **open** endpoint suitable for a health-check.
+- **Release folder name** — `dist/Tlamatini-Spanish_Release_v2.3.2/`.
+- **Runtime surfaces** — the About dialog renders `Tlamatini v{{ version }}` (Django context processor); after the release tag/build, the startup banner prints `--- [VERSION] Tlamatini 2.3.2` to both the console and `tlamatini.log`; `GET /agent/version/` returns `{"version":"2.3.2","commit":"abc1234","date":"…","source":"generated"}` as an **open** endpoint suitable for a health-check.
 
 If the four surfaces ever disagree, your build was run with a stale `$env:TLAMATINI_VERSION` or against an out-of-date `_version.py` — clear them and re-run `build.py`.
 

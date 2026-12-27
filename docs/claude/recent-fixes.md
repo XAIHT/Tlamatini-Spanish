@@ -8,7 +8,11 @@
 -->
 # Tlamatini — Recent Fixes / Gotchas (archived fix log)
 
-> Última versión publicada: **[v2.3.1](../changes/2026-12-27-v2.3.1.md)**.
+> Última versión publicada: **[v2.3.2](../changes/2026-12-27-v2.3.2.md)**.
+
+## v2.3.2 — Espera hasta que el agente termina
+
+Tlamatini ahora espera a cada agente hasta que termina. Si el agente no da señales de vida durante tres minutos, deja de esperar y te avisa; puedes cambiar ese límite en `config.json`. Una fila verde en Exec Report ahora significa que el trabajo se hizo, y un agente que no ha terminado dice RUNNING o STOPPED. [Notas de la versión](../changes/2026-12-27-v2.3.2.md)
 
 ## v2.3.1 — Compact mode usa los agentes que marcaste
 
@@ -151,6 +155,31 @@ ejecutor de Multi-Turn resuelve un nombre corto o con otras mayúsculas a la her
 vinculada antes de que Ask Execs, el bloqueo del tutorial en vivo, la deduplicación y
 las cuotas lo evalúen. Consulta [Modo de voz](../voice-mode.md) y el
 [registro de la versión v1.99.0](../changes/2026-11-30-v1.99.0.md).
+
+## 2026-12-27 — Espera hasta que el agente termina, y una fila verde significa trabajo hecho (v2.3.2)
+
+- **Síntoma.** En un chat real de la edición en inglés con un modelo local, `chat_agent_run_wait` se rendía a los 120 s
+  mientras Image-Interpreter (8 min) y Video-Analyzer (4 min) seguían trabajando; los dos terminaron. Además, Exec
+  Report mostraba en verde agentes que no habían hecho nada, que solo registraron un error o que seguían en marcha.
+- **Causa.** La espera tenía un límite fijo y nunca preguntaba si el agente estaba trabajando. Cada fila se juzgaba una
+  sola vez, al volver la llamada de lanzamiento, por el código de salida o por una ejecución que aún no había terminado.
+- **Arreglo, la espera.** `agent/run_liveness.py` mide cuánto tiempo lleva una ejecución sin señales de vida: su
+  registro, el procesador y los datos que usa su árbol de procesos y los programas locales a los que está conectada
+  (Ollama trabaja mientras el agente calla). `chat_agent_run_wait` vuelve cuando la ejecución termina, tras
+  `chat_agent_run_wait_hang_seconds` (180, `0` = desactivado) sin señales de vida, tras
+  `chat_agent_run_wait_max_seconds` (1800) en total, o al Cancelar o recibir un mensaje. `wait_ended` y `message` le
+  explican al modelo qué pasó. `runs_until_stopped` y `quiet_while_waiting` en `ChatWrappedAgentSpec` marcan los
+  agentes para los que callar es normal. La tercera consulta de un agente callado termina la petición.
+- **Arreglo, las filas.** `agent_verdict.py` lee el registro del propio agente: una línea ERROR o `NOTHING DONE: ` pone
+  en rojo una fila sin `status:` (reglas `R1.logged_error` y `R7c.logged_error`). Las filas quedan ligadas a su `run_id`
+  y se actualizan en cada consulta y una vez más antes de enviar el informe (`_settle_run_rows`, `_settle_open_runs`);
+  una ejecución sin terminar dice RUNNING o STOPPED. Nueve agentes registran ahora sus fallos o `NOTHING DONE: `.
+- **NO revertir.** Lento no es atascado: no vuelvas a poner un límite fijo ni juzgues a un agente por su propio
+  silencio. La espera no cierra nada. El estado que indica el agente sigue mandando sobre un error registrado. Angela
+  eligió los tres minutos; son un ajuste.
+- **Comprobado.** `agent.test_run_liveness` (28) y `agent.test_exec_report_green_rows` (24, con ejecuciones reales de
+  agentes), más las pruebas de esas mismas partes: 374 en español y 373 en inglés. Falta probarlo en un chat real.
+  Consulta la [versión 2.3.2](../changes/2026-12-27-v2.3.2.md).
 
 ## 2026-12-27 — Compact mode rechazaba agentes que estaban activados (v2.3.1)
 

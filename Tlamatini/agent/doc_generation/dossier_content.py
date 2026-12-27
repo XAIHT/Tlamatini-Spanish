@@ -356,7 +356,7 @@ def build_chapters(f: dict) -> list[Chapter]:
             points=[
                 ("Paso a paso", "Una acción concreta a la vez; espera tu READY o tu output."),
                 ("Ask Execs", "Una compuerta humana de Permitir/Denegar antes de cada paso riesgoso."),
-                ("Exec Report", "Una tabla por familia de agent, una fila por cada llamada real a un tool."),
+                ("Exec Report", "Una fila por cada llamada real a un tool, veraz hasta que termina."),
                 ("ACPX", "Agrega los tools de coding-agent externo y de Skill a la superficie."),
             ], deck="split"),
         Section("healing", "AUTO-SANACIÓN", "Nunca colgarse, nunca descartar, nunca mentir",
@@ -372,6 +372,9 @@ def build_chapters(f: dict) -> list[Chapter]:
                 "real: el botón Create Flow y el Exec Report sobreviven, y la respuesta dice qué pasó.",
                 "La recuperación se narra en vivo. Las líneas de estado como “Tactic #3 … I will NOT hang” llegan en "
                 "streaming al chat conforme pasan, y una SELF-HEALING NOTE abre la respuesta final.",
+                "La espera de un agent funciona igual. Espera hasta que termina, porque un agent que usa un modelo local "
+                "puede necesitar muchos minutos. Solo el silencio termina la espera: tres minutos en los que su registro, "
+                "sus procesos y los programas locales con los que habla no hicieron nada. Te avisa, y no cierra nada.",
             ],
             callout=("Los bugs reales no se ocultan",
                      "Sólo las fallas transitorias — timeouts, resets, HTTP 429 y 5xx — disparan nuevas "
@@ -458,9 +461,13 @@ def build_chapters(f: dict) -> list[Chapter]:
                 "Un diagnóstico de sólo lectura que reporta un problema tuvo éxito, porque el hallazgo es el "
                 "entregable. El trabajo degradado, el trabajo no hecho y los errores de agent quedan en rojo. Una fila roja por lo tanto "
                 "significa que no existe un entregable solicitado limpio, nunca sólo que una revisión encontró algo.",
+                "Cada fila sigue a su ejecución hasta el final. Si la respuesta se escribe mientras un agent sigue "
+                "trabajando, la fila dice RUNNING; si el agent se detuvo, dice STOPPED. Un agent que no indica su propio "
+                "estado y registra un error, o registra `NOTHING DONE`, recibe una fila roja aunque haya salido con código 0.",
             ],
             table={"columns": ["Regla", "Se dispara cuando", "Veredicto"], "widths": [0.10, 0.66, 0.24], "rows": [
                 ["R1", "El agent no escribió auto-reporte", "Decide el código de salida"],
+                ["R1, R7c", "Sin estado, y el registro del agent contiene un error o NOTHING DONE", "FAILED"],
                 ["R2", "El agent declara error o failed", "FAILED"],
                 ["R3", "Trabajo no hecho: refused, not_found, engine_unavailable …", "FAILED"],
                 ["R3b", "Degradado: tokens_only, compiled_with_errors, operator_required …", "FAILED"],
@@ -471,6 +478,8 @@ def build_chapters(f: dict) -> list[Chapter]:
                 ["R7b", "Una terminación nombrada: ok, created, sent …", "SUCCESS"],
                 ["R8b", "Un token de status fuera del vocabulario", "SUCCESS, marcado"],
                 ["R8", "Ninguna señal de falla en absoluto", "SUCCESS"],
+                ["R0", "La ejecución no ha terminado, o se detuvo", "RUNNING, STOPPED"],
+                ["R0", "La ejecución no da señales de vida", "FAILED"],
             ]},
             callout=("Por qué R4 supera a R5 y R6",
                      "Un linter que funcionó perfectamente reporta `status: invalid`, `success: False` y "
@@ -1711,6 +1720,8 @@ def build_chapters(f: dict) -> list[Chapter]:
                 ["unified_agent_max_iterations", "4096", "Límite superior de vueltas del ciclo de tools de Multi-Turn."],
                 ["unified_agent_llm_step_timeout_seconds", "900", "Watchdog para un intento del modelo."],
                 ["llm_client_timeout_seconds", "600", "Cuánto puede tardar una llamada al modelo."],
+                ["chat_agent_run_wait_hang_seconds", "180", "La espera de un agent termina tras este silencio; 0 la desactiva."],
+                ["chat_agent_run_wait_max_seconds", "1800", "Espera total más larga para un agent en una petición."],
                 ["model_brain", "auto", "Ajusta cada modelo a partir de fuentes formales; off restaura el sampler heredado."],
                 ["ollama_repeat_penalty", "1.2", "Sampler heredado, enviado sólo cuando model_brain está en off."],
                 ["ollama_num_ctx", "1048576", "Ventana pedida heredada; el brain la limita a la real."],
@@ -1824,7 +1835,7 @@ def build_chapters(f: dict) -> list[Chapter]:
     ])
 
     release = Chapter("release", "VIII", "Release actual",
-        f"Última versión publicada: {f['version']} — Compact mode usa tus agentes.",
+        f"Última versión publicada: {f['version']} — espera hasta que el agente termina.",
         accent="gold", sections=[
         Section("release188", "HEREDADO DE v1.88.0", "Terminales a la vista y un release privado con tus datos",
             "Tlamatini v1.88.0 introdujo Terminater; su tag se creó el 20 de octubre.",
