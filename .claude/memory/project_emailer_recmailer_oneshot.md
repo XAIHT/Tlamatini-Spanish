@@ -15,7 +15,7 @@ metadata:
 ═══════════════════════════════════════════════════════════════════
 -->
 
-> Última versión publicada: **[v2.3.2](../../docs/changes/2026-12-27-v2.3.2.md)**.
+> Última versión publicada: **[v2.4.0](../../docs/changes/2026-12-27-v2.4.0.md)**.
 
 
 2026-06-05: Fixed Emailer + RecMailer so `chat_agent_send_email` / `chat_agent_recmailer` work standalone in Multi-Turn (they previously assumed canvas flow wiring).

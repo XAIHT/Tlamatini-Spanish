@@ -1440,7 +1440,7 @@
       "aliases": [
         "flowcreator"
       ],
-      "purpose": "Diseña un workflow a partir de tu objetivo. Primero selecciona de entre los 93 tipos de agent instalados, luego usa sus instrucciones detalladas y los contratos actuales de configuración/conexión para producir un archivo .flw. Revisa las referencias, las ramas, los campos y los mapeos de Parametrizer antes de publicar, con reparación acotada para planes inválidos. El flow generado sigue siendo revisable antes de que lo corras; la cobertura del catálogo no garantiza que cada aplicación o servicio externo esté listo.",
+      "purpose": "Diseña un workflow a partir de tu objetivo. Primero selecciona de entre los 94 tipos de agent instalados, luego usa sus instrucciones detalladas y los contratos actuales de configuración/conexión para producir un archivo .flw. Revisa las referencias, las ramas, los campos y los mapeos de Parametrizer antes de publicar, con reparación acotada para planes inválidos. El flow generado sigue siendo revisable antes de que lo corras; la cobertura del catálogo no garantiza que cada aplicación o servicio externo esté listo.",
       "config_schema": {
         "flow_filename": "str",
         "prompt": "str",
@@ -4819,6 +4819,70 @@
         "screen_line",
         "enter_pressed",
         "notes",
+        "response_body"
+      ],
+      "output_slots": {
+        "0": "target_agents"
+      },
+      "input_slots": {
+        "0": "source_agents"
+      },
+      "connection_fields": [
+        "source_agents",
+        "target_agents",
+        "output_agents",
+        "source_agent",
+        "target_agent",
+        "source_agent_1",
+        "source_agent_2",
+        "target_agents_a",
+        "target_agents_b",
+        "target_agents_l",
+        "target_agents_g"
+      ],
+      "no_input": false,
+      "no_output": false,
+      "singleton": false,
+      "long_running": false,
+      "never_starts_targets": false,
+      "special": ""
+    },
+    "tlamatini_controller": {
+      "display_name": "Tlamatini-Controller",
+      "aliases": [
+        "tlamatini_controller"
+      ],
+      "purpose": "Maneja la propia página de chat de Tlamatini por ti: marca casillas, abre menús, cambia modelos, llena ventanas, presiona botones y lee datos como los créditos de Usage. Sigue tu lista de pasos uno por uno, comprueba cada uno en la página y puede decidir con condiciones (`if credits > 100`). Trabaja en un solo hilo, solo dentro de Tlamatini, y siempre está disponible en el chat, también en Compact mode. Nunca escribe contraseñas ni responde permisos por ti.",
+      "config_schema": {
+        "steps": "str",
+        "action": "str",
+        "name": "str",
+        "value": "str",
+        "stop_on_error": "bool",
+        "step_timeout_seconds": "int",
+        "page_wait_seconds": "int",
+        "open_page": "bool",
+        "target_user": "str",
+        "ticket": "str",
+        "source_agents": "list",
+        "target_agents": "list"
+      },
+      "output_fields": [
+        "action",
+        "status",
+        "success",
+        "steps_total",
+        "steps_done",
+        "steps_skipped",
+        "steps_failed",
+        "steps_scheduled",
+        "value",
+        "credits_available",
+        "model",
+        "checkbox",
+        "user",
+        "page",
+        "message",
         "response_body"
       ],
       "output_slots": {

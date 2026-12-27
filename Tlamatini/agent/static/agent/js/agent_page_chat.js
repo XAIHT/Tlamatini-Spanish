@@ -1815,6 +1815,15 @@ function _mapToolArgsToAgentConfig(canonicalName, rawArgs, _toolName) {
         const args = pairs.arguments;
         if (args && typeof args === 'object') config.arguments = JSON.stringify(args);
         else if (typeof args === 'string') config.arguments = args;
+    } else if (lower === 'tlamatini-controller') {
+        // Typed tool. The account and the page of THIS chat are never saved: in a flow the
+        // agent finds the open chat page by itself (config key target_user).
+        set('steps', Array.isArray(pairs.steps) ? pairs.steps.join('\n') : pairs.steps);
+        ['action', 'name', 'value'].forEach(function (k) { set(k, pairs[k]); });
+        if (config.steps) config.action = 'run';
+        if (pairs.stop_on_error !== undefined && pairs.stop_on_error !== '') {
+            config.stop_on_error = String(pairs.stop_on_error).toLowerCase() === 'true';
+        }
     } else if (lower === 'terminater') {
         // The chat tool takes TYPED arguments (one per setting), so every key arrives as its own
         // direct arg. A terminal ID ("t2") belongs to ONE live session: in a saved flow it would
@@ -2481,6 +2490,7 @@ function _agentPurpose(canonicalName) {
         'LaTeXer': 'Composición con LaTeX: archivos fuente .tex compilados a PDF',
         'Torrenter': 'Administra descargas persistentes con el perfil de Tlachihuani Jobs de la cuenta activa',
         'Terminater': 'Terminales visibles de CMD/PowerShell, escritas como lo haría una persona, con traspaso al usuario',
+        'Tlamatini-Controller': 'Maneja la página de chat de Tlamatini: casillas, menús, ajustes y modelos',
         'Prompter': 'Ejecución de prompts en el LLM',
         'Summarizer': 'Resumen de textos con LLM',
         'File-Creator': 'Crea archivos con el contenido indicado',

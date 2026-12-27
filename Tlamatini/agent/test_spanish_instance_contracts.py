@@ -132,8 +132,8 @@ class SpanishCatalogMigrationTests(TestCase):
         rows = list(Prompt.objects.order_by('pk'))
         from agent.rag.config import runtime_instance_context
         from agent.prompt_catalog_v1 import REVISIONS
-        self.assertEqual(len(rows), 133)
-        self.assertEqual(sum(not row.hidden for row in rows), 131)
+        self.assertEqual(len(rows), 135)
+        self.assertEqual(sum(not row.hidden for row in rows), 133)
         context = runtime_instance_context()
         self.assertIn('Tlamatini-Spanish', context)
         self.assertIn('no selecciones otra instalación', context)
@@ -141,8 +141,8 @@ class SpanishCatalogMigrationTests(TestCase):
         for row in rows:
             with self.subTest(card=row.pk):
                 if not row.hidden:
-                    rev = REVISIONS[row.category, row.sort_rank]
-                    if rev.suffix:
+                    rev = REVISIONS.get((row.category, row.sort_rank))
+                    if rev and rev.suffix:
                         self.assertNotIn('ÁMBITO DE ESTA TARJETA:', row.promptContent)
                 self.assertNotRegex(row.promptContent, r'\b(?:READY|DONE|NOWINDOW|TESTNOW|SKIP)\b')
                 self.assertNotIn('http://localhost:8000', row.promptContent)

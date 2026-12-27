@@ -221,7 +221,7 @@
   }
   function open(event) {
     event?.preventDefault();
-    if (inLongOperation || lapseLoadingContext) return;
+    if ((inLongOperation || lapseLoadingContext) && !window.TlamatiniController?.hasPass()) return;
     populate(read());
     notice(window.TlmVoiceMode?.isLive?.()
       ? 'El modo de voz está encendido: esta configuración aplica la próxima vez que lo inicies.' : '');

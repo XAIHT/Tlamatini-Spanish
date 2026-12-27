@@ -8,7 +8,7 @@
 -->
 # Tlamatini — Frontend Architecture
 
-> Última versión publicada: **[v2.3.2](../changes/2026-12-27-v2.3.2.md)**.
+> Última versión publicada: **[v2.4.0](../changes/2026-12-27-v2.4.0.md)**.
 
 ## Modo de voz — un solo dueño para las bocinas (v1.105.0)
 
@@ -575,6 +575,10 @@ If you add a new canvas-level feature (layout grid, minimap, overlay HUD, etc.),
 - `flow-canvas-interactions.js` - Canvas mechanics SHARED by the Agentic Control Panel and the Prompt Flow Panel (with `flow_canvas.css`): triangle highlighting, connection capture/cancellation, curve geometry, wire hover/selection glow, Fit/zoom, context-menu placement and divider gestures. See *Prompt Flow Panel* below
 - `ui_splitters.js` - **One gesture model for all five pane dividers** (2026-10-11, shipped in `v1.80.0`): pointer capture, Escape / blur / pointer-cancel / lost-capture cleanup and the shared active/focus state for the chat ↔ canvas seam, the composer seam, the ACP and Prompt Flow sidebars and the Prompt Run-output seam. Each layout adapter keeps its own bounds, clamping and storage, and `FlowCanvasInteractions.bindDivider` delegates to it. Loaded on all three workspaces with `ui_tokens.css` / `ui_shell.css` / `ui_splitters.css` (keep `dialog_theme.css` last). Record: `docs/changes/2026-10-11-ui-sweep.md`
 
+## `tlamatini_controller.js` — Tlamatini-Controller maneja la página del chat (2026-12-27)
+
+La parte del agente que vive en la página. Mantiene un WebSocket con `ws/tlamatini-controller/`, recibe un paso a la vez, hace clic en el control real y responde con el estado que la página muestra después. Se carga solo en la página del chat. Exporta `window.TlamatiniController` (`hasPass()`, `connected`, `waiting`). Las funciones que abren los menús llaman a `hasPass()` para que un paso pueda abrir un diálogo mientras corre una solicitud; un clic del usuario sigue bloqueado como antes. Todas las frases para el usuario están en el objeto `SAY`. Consulta la [guía](../tlamatini-controller.md).
+
 ## Terminals area — `terminater_dock.js` (1 module, 2026-10-19, shipped in `v1.88.0`)
 
 One self-contained module mounted by three pages through `data-tlm-terminals-host="chat|acp|pfp"`; any
@@ -660,7 +664,7 @@ See [operations, format, shortcuts, maintenance and carriage](../prompting-flow-
 
 Mouser now resolves explicit physical, window and screenshot coordinates; Keyboarder binds Unicode/key delivery to a verified window; Shoter publishes capture geometry. `input_sent` is delivery evidence, not application success, and a failed or interrupted input segment must be observed before replay.
 
-Parametrizer derives its parser registry from current contracts and validates complete typed mappings. FlowCreator selects from all 93 installed agents and validates the generated graph before publishing; FlowHypervisor separates execution, kill and observation relationships and uses current desktop receipts/timing. GUI-Manager remains design only.
+Parametrizer derives its parser registry from current contracts and validates complete typed mappings. FlowCreator selects from all 94 installed agents and validates the generated graph before publishing; FlowHypervisor separates execution, kill and observation relationships and uses current desktop receipts/timing. GUI-Manager remains design only.
 
 See [configuration, examples and limitations](../desktop-input-and-flow-contracts.md), the [complete generated coverage inventory](../agent-coverage.md), and the [GUI-Manager design](../GUI-Manager-design.md).
 

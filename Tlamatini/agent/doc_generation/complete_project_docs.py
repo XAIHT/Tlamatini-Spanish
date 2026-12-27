@@ -442,9 +442,9 @@ def release_facts(published: dict, head_short: str) -> dict:
 
 def release_statements(rel: dict, version: str) -> tuple[list[str], list[list[str]], list[tuple[str, str]]]:
     statements = [
-        f"**La última versión publicada es {version}.** Las dos ediciones tienen 93 agentes de flujo y 131 tarjetas.",
+        f"**La última versión publicada es {version}.** Las dos ediciones tienen 94 agentes de flujo y 133 tarjetas.",
         f"Esta guía parte del commit `{rel['head_short']}`. Cada mensaje indica al modelo si se dictó o se escribió.",
-        "Espera hasta que el agente termina, y una fila verde significa trabajo hecho.",
+        "Tlamatini-Controller maneja la página del chat por ti: casillas, menús, modelos y Uso.",
     ]
     points = [("Última versión publicada", version),
               ("Commit base inspeccionado", rel["head_short"]),

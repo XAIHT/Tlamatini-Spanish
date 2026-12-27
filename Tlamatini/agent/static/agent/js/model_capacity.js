@@ -13,7 +13,8 @@
  * The toolbar's "Compact mode" box (#compact-mode-enabled) is the switch in
  * agent/compact_mode.py.  Ticking it REALLY unticks every MCP, tool, agent
  * and skill row (Config ▸ Configure MCPs / Configure Agents / ACPX-Skills)
- * except System-Metrics, Files-Search and Current-Time; the user then ticks
+ * except System-Metrics, Files-Search, Current-Time and
+ * Tlamatini-Controller; the user then ticks
  * back - one by one - only what she needs.  Unticking it ticks them ALL
  * again.  A model that cannot hold EVERYTHING activated locks the box ON
  * (strict): it cannot be unticked until a larger model is chosen.
@@ -135,7 +136,7 @@
                 'Configurar Agents. Desmarca esta casilla para volver a activar TODO.';
         }
         return 'Compact mode: desmarca todos los MCPs, tools, agents y skills excepto System-Metrics, ' +
-            'Files-Search y Current-Time, para que le envíes al modelo sólo lo que elijas. Desmárcalo ' +
+            'Files-Search, Current-Time y Tlamatini-Controller, para que le envíes al modelo sólo lo que elijas. Desmárcalo ' +
             'después para volver a activar todo.';
     }
 
@@ -307,8 +308,8 @@
             lead.textContent = model + ' puede leer unos ' + fmt(win) + ' tokens a la vez, y ' +
                 'Tlamatini con todo activado necesita unos ' + fmt(every) + '. Si se lo enviara todo, ' +
                 'Ollama descartaría en silencio la mayor parte, así que Compact mode está ACTIVADO y bloqueado: ' +
-                'se desmarcaron todos los MCPs, tools, agents y skills excepto System-Metrics, Files-Search ' +
-                'y Current-Time, y tú vuelves a agregar sólo lo que necesitas.';
+                'se desmarcaron todos los MCPs, tools, agents y skills excepto System-Metrics, Files-Search, ' +
+                'Current-Time y Tlamatini-Controller, y tú vuelves a agregar sólo lo que necesitas.';
         } else {
             lead.textContent = 'Compact mode está ACTIVADO: Tlamatini le envía a ' + model + ' sólo lo que ' +
                 'marcaste. Desmarca la casilla Compact mode para activar todos los MCPs, tools, agents y skills ' +

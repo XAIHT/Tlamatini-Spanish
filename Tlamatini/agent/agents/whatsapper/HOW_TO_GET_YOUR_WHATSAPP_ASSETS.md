@@ -8,7 +8,7 @@
 -->
 # Whatsapper Setup: Send A WhatsApp Message From Tlamatini
 
-> Última versión publicada: **[v2.3.2](../../../../docs/changes/2026-12-27-v2.3.2.md)**.
+> Última versión publicada: **[v2.4.0](../../../../docs/changes/2026-12-27-v2.4.0.md)**.
 
 
 This guide is for absolute beginners. Do one numbered step, then the next. The **default** path (`provider=cloud`) uses **Meta's official WhatsApp Cloud API only** — no Twilio, no TextMeBot, no unofficial relay.

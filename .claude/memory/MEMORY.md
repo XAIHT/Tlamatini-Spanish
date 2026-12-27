@@ -1,5 +1,9 @@
 <!-- THE USER IS ANGELA, A WOMAN — always address her by name. -->
-> Última versión publicada: **[v2.3.2](../../docs/changes/2026-12-27-v2.3.2.md)**.
+> Última versión publicada: **[v2.4.0](../../docs/changes/2026-12-27-v2.4.0.md)**.
+
+## v2.4.0 — Tlamatini-Controller maneja la página del chat
+
+Pídele a Tlamatini con tus palabras que marque una casilla, abra un menú, lea tu Uso o elija un modelo. El nuevo agente Tlamatini-Controller lo hace en la página y comprueba el resultado. Funciona con Multi-Turn activado o desactivado, en Compact mode y en tus flujos. [Notas de la versión](../../docs/changes/2026-12-27-v2.4.0.md)
 
 ## v2.3.2 — Espera hasta que el agente termina
 

@@ -1,7 +1,7 @@
 <!-- Tlamatini Author Banner — Created by Angela López Mendoza · @angelahack1 -->
 # Catálogo de prompts
 
-El título de cada tarjeta indica la tarea. Una instalación nueva muestra **131 tarjetas en 14 secciones**. El catálogo empieza con **Primeros pasos**.
+El título de cada tarjeta indica la tarea. Una instalación nueva muestra **133 tarjetas en 14 secciones**. El catálogo empieza con **Primeros pasos**.
 
 ## Prueba una tarjeta
 

@@ -8,7 +8,30 @@
 -->
 # Tlamatini — Recent Fixes / Gotchas (archived fix log)
 
-> Última versión publicada: **[v2.3.2](../changes/2026-12-27-v2.3.2.md)**.
+> Última versión publicada: **[v2.4.0](../changes/2026-12-27-v2.4.0.md)**.
+
+## 2026-12-27 — Tlamatini-Controller maneja la página del chat
+
+Agente y herramienta de chat nuevos que manejan la propia página del chat de Tlamatini: casillas, menús, Uso, modelos, diálogos, contexto y mensajes.
+
+**Por qué un controlador en la página y no un segundo navegador.** Un navegador de Playwright abriría otra sesión, con su propia página y sus propios cambios sin guardar, y necesitaría la contraseña del usuario. El controlador funciona en la página que el usuario ya tiene abierta, así que el usuario ve cada clic y nada tiene que iniciar sesión.
+
+**Conserva estas reglas:**
+
+1. Un paso está hecho solo cuando la página responde con el estado que muestra después. Nunca conviertas "enviado" en "hecho".
+2. El token del hub se queda dentro del proceso de Django y de sus hijos. Nunca lo escribas en un archivo, como hace Terminater con su archivo de encuentro: eso es lo que deja fuera a FlowPills y a otros programas.
+3. `ALWAYS_ON_TOOLS` / `ALWAYS_ON_AGENTS` en `compact_mode.py` mantienen la herramienta vinculada en Compact mode y después de guardar cualquier diálogo de configuración. `COMPACT_TOOL_NAMES` la incluye para el caso en que no se pueda escribir en la base de datos.
+4. Los menús se bloquean mientras corre una solicitud. Las funciones que los abren dejan pasar al controlador con `window.TlamatiniController?.hasPass()`, y solo mientras ejecuta un paso.
+5. El controlador nunca responde a un permiso de Ask Execs y nunca toca campos de contraseña o de clave.
+6. El agente no tiene hilos y usa solo la biblioteca estándar.
+
+Comprobaciones: `agent/test_tlamatini_controller_agent.py`, `python manage.py check_tlamatini_controller` (también se ejecuta dentro de cada compilación) y `scripts/tlamatini_controller_visible.py` en un Chrome visible.
+
+**Con Parametrizer (el mismo día).** Un texto de otro agente podía convertirse en pasos adicionales (un salto de línea o un `;`), un marcador podía sobrescribir una `{{variable}}` del propio agente, `model` incluía también el nombre del campo y un texto de la página con una marca de sección cortaba el resultado. Ahora `parametrizer.controller_text()` envía ese texto como `{{~base64url}}`, y `controller_steps.substitute()` lo vuelve a leer como texto; `_apply_controller_marker()` respeta las `{{variables}}`; `plain()` y `_OnlyMySections` mantienen las marcas de sección fuera del registro. Un marcador solo en su línea es la única forma de insertar pasos completos. El diálogo de asignación no ofrece `ticket` ni `{{variables}}`. Los demás agentes de destino conservan sus reglas. Para todos los agentes de origen, `\r\r\n` en un registro de Windows ahora cuenta como un solo salto de línea; antes, cada salto de línea de un archivo de Windows salía dos veces. El controlador también espera hasta 15 s a una opción de menú que sigue desactivada, como Uso justo después de cargar la página. Pruebas: `ParametrizerTests` en `agent/test_tlamatini_controller_agent.py`.
+
+## v2.4.0 — Tlamatini-Controller maneja la página del chat
+
+Pídele a Tlamatini con tus palabras que marque una casilla, abra un menú, lea tu Uso o elija un modelo. El nuevo agente Tlamatini-Controller lo hace en la página y comprueba el resultado. Funciona con Multi-Turn activado o desactivado, en Compact mode y en tus flujos. [Notas de la versión](../changes/2026-12-27-v2.4.0.md)
 
 ## v2.3.2 — Espera hasta que el agente termina
 

@@ -79,7 +79,7 @@ SHORT-LIVED agents (should start, do work, and exit quickly):
   De-Compresser, LegacyBufferKeys, Kyber-Cipher, Kyber-DeCipher, Parametrizer, FlowBacker, Barrier,
   ACPXer, MCP Doctor, Unrealer, Blenderer, Reviewer, Analyzer, Playwrighter, Kalier, STM32er, ESP32er, ESPHomer, Arduiner,
   Camcorder, Recorder, Whisperer, Talker, Editor, Grepper, Globber, Discoverer, Video-Analyzer, Nmapper, PDFer, LaTeXer,
-  PPTXer, NetSpeed-Calculator
+  PPTXer, NetSpeed-Calculator, Tlamatini-Controller
   (NOTE: STM32er / ESP32er / ESPHomer / Arduiner are short-lived in steady state, but their
    FIRST build/compile/flash can run for MANY minutes while a large toolchain downloads —
    see their SPECIAL NOTES below before flagging a long firmware build as stuck.)
@@ -385,6 +385,14 @@ PDFER SPECIAL NOTES:
 
 TORRENTER SPECIAL NOTES:
   - Si los cuatro espacios de metadatos están ocupados, la inspección queda en cola. Consulta el mismo inspection_id. El recibo de descarga identifica la operación en Jobs. Con wait_for_completion activo, una pausa conserva la espera. Solo un manifiesto publicado y verificado acredita la entrega. Conserva la operation_key al recuperar el recibo.
+
+TLAMATINI-CONTROLLER SPECIAL NOTES:
+  - Maneja la propia página de chat de Tlamatini, un paso a la vez, y espera la comprobación de cada paso. Termina solo.
+  - Tiempo típico: 1 a 10 s por paso. El límite por paso es step_timeout_seconds (60 s). `wait idle` y un paso que carga un contexto o envía un mensaje pueden usar ese límite completo.
+  - Puede esperar hasta page_wait_seconds (30 s) a que se abra una página de chat. Eso es normal.
+  - Un paso saltado por su `if` es normal: la condición no se cumplió. No es un error.
+  - status: completed (todo hecho), partial (se hizo una parte), refused (sin Tlamatini, sin página o sin permiso), operator_required (la página espera a la persona), timeout, failed.
+  - Ignora el contenido de los bloques INI_SECTION_TLAMATINI_CONTROLLER<<<.
 
 TERMINATER SPECIAL NOTES:
   - Terminater runs ONE action in a real ConPTY terminal (CMD or PowerShell) that the user can see in

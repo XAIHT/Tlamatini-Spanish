@@ -1,7 +1,7 @@
 <!-- Tlamatini Author Banner — Angela López Mendoza · @angelahack1 -->
 # Prompt Flow documentation and dossier refresh — 2026-10-04
 
-> Última versión publicada: **[v2.3.2](2026-12-27-v2.3.2.md)**.
+> Última versión publicada: **[v2.4.0](2026-12-27-v2.4.0.md)**.
 
 
 ## Request and scope

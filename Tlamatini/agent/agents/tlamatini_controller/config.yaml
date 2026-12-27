@@ -1,0 +1,40 @@
+# Configuración del agente Tlamatini-Controller
+# Controla la página de chat de Tlamatini: todas las casillas y todas las opciones de los menús.
+# Solo funciona dentro de un Tlamatini en ejecución, con la página de chat abierta.
+
+# Qué hacer. Escribe un paso por línea en 'steps', por ejemplo:
+#   activa Multi-Turn
+#   lee el uso
+#   si usage.credits_available > 100: pon el modelo Razonamiento encadenado = kimi-k3.1:cloud
+# Pasos: activa / desactiva / alterna NOMBRE, abre MENÚ > OPCIÓN, lee el uso, lee el modelo NOMBRE,
+#   pon el modelo NOMBRE = MODELO, llena el campo NOMBRE = VALOR, presiona BOTÓN, lee el diálogo,
+#   cierra el diálogo, lista los controles, lee el estado, usa el contexto directorio = RUTA,
+#   envía el mensaje: TEXTO, espera SEGUNDOS, espera a que esté libre, reconecta.
+#   También funcionan 'si CONDICIÓN: PASO' y 'si no: PASO'. Los pasos en inglés (check, read usage,
+#   set model …) funcionan igual.
+steps: ""
+
+# O un solo paso sin guion: action + name + value.
+# action: run | set_checkbox | get_checkbox | open_menu | set_model | get_model | read_usage |
+#   set_field | press | read_dialog | close_dialog | get_state | list_controls | set_context |
+#   send_message | wait_idle
+action: "run"
+name: ""
+value: ""
+
+# Detenerse en el primer paso que falle (true) o seguir con los demás (false).
+stop_on_error: true
+# Tiempo máximo para un paso, en segundos.
+step_timeout_seconds: 60
+# Cuánto esperar a que la página de chat esté abierta, en segundos.
+page_wait_seconds: 30
+# En un flujo: abrir la página de chat en el navegador cuando no haya ninguna abierta.
+open_page: true
+# En un flujo: la cuenta de Tlamatini cuya página de chat se controla.
+# Vacío = la única cuenta con una página de chat abierta.
+target_user: ""
+# Lo llena Tlamatini cuando ejecuta este agente desde el chat. Déjalo vacío en un flujo.
+ticket: ""
+
+source_agents: []
+target_agents: []

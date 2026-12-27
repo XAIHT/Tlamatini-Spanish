@@ -99,7 +99,7 @@ MSG_TOGGLES_APPLY = "\n\nLo voy a usar desde tu siguiente mensaje, {name}; no ha
 MSG_COMPACT_BUSY = "No cambié Compact mode, {name}: todavía estoy respondiendo. Vuelve a intentarlo cuando termine."
 MSG_COMPACT_ERROR = "No pude cambiar Compact mode, {name}: "
 MSG_COMPACT_ON = ("¡Listo, {name}! Compact mode está ACTIVADO: desmarqué todos los MCPs, tools, agents y skills excepto "
-                  "System-Metrics, Files-Search y Current-Time. Marca lo que necesites en "
+                  "System-Metrics, Files-Search, Current-Time y Tlamatini-Controller. Marca lo que necesites en "
                   "Config > Configurar MCPs / Configurar Agents; el medidor CONTEXT-WINDOW muestra "
                   "cuánto cuesta.")
 MSG_COMPACT_OFF = ("¡Listo, {name}! Compact mode está DESACTIVADO: volví a marcar todos los MCPs, tools, agents y skills, "

@@ -642,7 +642,7 @@ def bat_desc(fi):
 
 
 SPECIAL_DESC = {
-    "docs/prompt-catalog.md": "Catálogo de prompts. Elige entre 131 tarjetas, completa los campos y revisa el borrador antes de enviarlo.",
+    "docs/prompt-catalog.md": "Catálogo de prompts. Elige entre 133 tarjetas, completa los campos y revisa el borrador antes de enviarlo.",
     "Tlamatini/tests_e2e/test_prompts_catalog_visual.py": "Prueba en Chrome de búsqueda, secciones, insignias, borradores sin enviar y modos.",
     "scripts/prompt_catalog_visible.py": "Ejecuta pruebas con Python y Playwright en Chrome en primer plano y usa una base aislada de Django.",
     A + "prompt_catalog_v1.py": "Texto fijo de las tarjetas para la migración del catálogo. Cada revisión requiere otra migración.",
@@ -882,7 +882,8 @@ INTEL = {"mcp_agent.py", "tools.py", "global_execution_planner.py", "capability_
          "context_baseline.py", "compact_mode.py", "cancellation.py", "global_state.py", "chat_history_loader.py",
          "local_toolcall_parser.py", "ollama_stop.py", "llm_timing.py", "web_search_llm.py", "inet_determiner.py",
          "rag_enhancements.py", "prompt.pmt", "Tlamatini.md", "agent_verdict.py", "exec_permission.py",
-         "chat_agent_registry.py", "chat_agent_runtime.py", "run_liveness.py", "gpu_perf.py", "embedding_memory_guard.py",
+         "chat_agent_registry.py", "chat_agent_runtime.py", "run_liveness.py", "controller_hub.py", "controller_consumer.py",
+         "controller_views.py", "tlamatini_controller_tool.py", "gpu_perf.py", "embedding_memory_guard.py",
          "pdf_context.py", "pdf_context_jobs.py", "pdf_image_analysis.py", "visual_error_reporting.py",
          "prompt_flow_panel_runtime.py", "chat_voice_runtime.py", "chat_voice_settings.py", "usage_provider.py",
          "usage_tracking.py", "config_loader.py", "config.json"}
@@ -2366,6 +2367,33 @@ def sheet_input_source():
     return sh
 
 
+def sheet_release_240():
+    sh = new_sheet('Tlamatini-Controller maneja la página del chat',
+                   f"Última versión publicada {TAG}", "integration")
+    cards = [
+        ['Un solo camino para cada paso', 'Lagents', [
+            'El agente envía cada paso a [[controller_hub.py]] por HTTP local.',
+            '[[tlamatini_controller.js]] hace clic en el control real y lo vuelve a leer.',
+        ]],
+        ['Siempre disponible', 'Lintelligence', [
+            '[[compact_mode.py]] lo mantiene vinculado, también sin Multi-Turn.',
+            'En un flujo es un agente normal que da un paso a la vez.',
+        ]],
+        ['Solo con Tlamatini', 'Lpersistence', [
+            'El token del hub vive en su proceso; sin él el agente responde `refused`.',
+            '[[agent_manifest.py]] lo deja fuera de FlowPills.',
+        ]],
+        ['Todos los controles', 'Lplatform', [
+            'Las casillas, menús, diálogos, modelos y Uso se buscan en la página.',
+            'Las contraseñas y los permisos de Ask Execs siguen siendo del usuario.',
+        ]],
+    ]
+    for i, (title, color, lines) in enumerate(cards):
+        box(sh.body, 12 if i % 2 == 0 else 215, TOP - 82 * (i // 2),
+            193, color, title, lines, h=72, size=14, tsize=14)
+    return sh
+
+
 def sheet_release_232():
     sh = new_sheet('Espera a los agentes y filas veraces',
                    f"Última versión publicada {TAG}", "integration")
@@ -2410,7 +2438,7 @@ def sheet_current_release():
             'En clientes MCP sustituye kyber_keygen por legacybufferkeys.',
         ]],
         ['Prompts y Canvas', 'Lpresentation', [
-            'Las 131 tarjetas conservan sus modos. La 8 lista las carpetas permitidas.',
+            'Las 133 tarjetas conservan sus modos. La 8 lista las carpetas permitidas.',
             'Guarda una copia del borrador si el archivo cambió en disco.',
         ]],
     ]
@@ -2712,6 +2740,7 @@ sheet_torrenter()
 sheet_release_11051()
 sheet_input_source()
 sheet_release_232()
+sheet_release_240()
 sheet_current_release()
 sheet_release_11050()
 sheet_release_builds()

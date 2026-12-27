@@ -8,7 +8,7 @@
 -->
 # `.flw` schema (schemaVersion 2) — the shape the canvas loader consumes
 
-> Última versión publicada: **[v2.3.2](../../../../../docs/changes/2026-12-27-v2.3.2.md)**.
+> Última versión publicada: **[v2.4.0](../../../../../docs/changes/2026-12-27-v2.4.0.md)**.
 
 
 Source of truth: `agent/static/agent/js/acp-file-io.js::loadDiagram(data)` and

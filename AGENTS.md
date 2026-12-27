@@ -32,7 +32,7 @@ traducción anteriores que introduzcan diferencias de comportamiento.
 
 # Tlamatini instructions for Codex and every coding agent
 
-> Última versión publicada: **[v2.3.2](docs/changes/2026-12-27-v2.3.2.md)**.
+> Última versión publicada: **[v2.4.0](docs/changes/2026-12-27-v2.4.0.md)**.
 
 ## Archivos y firmas poscuánticas
 
@@ -44,12 +44,16 @@ X.509 de una autoridad privada con ML-DSA-87. Distingue la validez de la firma
 de la confianza en la autoridad certificadora.
 
 LegacyBufferKeys (`legacybufferkeys`) usa el formato de búfer anterior. Conserva los nombres exactos en archivos,
-herramientas MCP, flujos y documentación. Contrasta las 93 plantillas, los 74
+herramientas MCP, flujos y documentación. Contrasta las 94 plantillas, los 74
 agentes de chat, las 117 herramientas integradas de Multi-Turn y las 110 de
 MCP por stdio con sus respectivos registros. Ejecuta `scripts/run_pqc_regressions.py`
 para probar el código aislado y revisar la inclusión en automodificación y
 actualización. Tras regenerar los documentos, ejecuta
 `scripts/check_pqc_documentation.py` para comprobar los nombres que verá el usuario.
+
+## v2.4.0 — Tlamatini-Controller maneja la página del chat
+
+Pídele a Tlamatini con tus palabras que marque una casilla, abra un menú, lea tu Uso o elija un modelo. El nuevo agente Tlamatini-Controller lo hace en la página y comprueba el resultado. Funciona con Multi-Turn activado o desactivado, en Compact mode y en tus flujos. [Notas de la versión](docs/changes/2026-12-27-v2.4.0.md)
 
 ## v2.3.2 — Espera hasta que el agente termina
 
@@ -215,7 +219,7 @@ las cuotas lo evalúen. Consulta [Modo de voz](docs/voice-mode.md) y el
   de resultados tardíos y aislamiento de cuenta; no aplicar texto a otra pestaña.
 - Incluir gestor, estilos, adaptadores y `canvas_documents_context.py` en recursos
   estáticos, importaciones y copia del código. No añadir agentes ni migraciones
-  por este módulo. Versión actual publicada: **2.3.2**.
+  por este módulo. Versión actual publicada: **2.4.0**.
 
 Contrato y comprobaciones: [pestañas del Canvas](docs/changes/2026-11-21-canvas-document-tabs.md)
 y [guía de edición](docs/canvas-editing.md).
@@ -483,7 +487,7 @@ Ollama failure is retried after 15 s and Refresh rechecks a refused connection. 
 
 ## Existing repository contracts
 
-**Catálogo de prompts**. La [guía del catálogo](docs/prompt-catalog.md) describe 131 tarjetas visibles en 14 secciones. La migración `0231_compact_prompt_catalog` usa la copia fija `Tlamatini/agent/prompt_catalog_v1.py`. Consérvala. Para modificar una tarjeta, crea otra migración que compruebe la coincidencia exacta del texto anterior. Conserva las ediciones locales, los identificadores, la visibilidad, la categoría y el orden. Revisa `Tlamatini/agent/test_compact_prompt_catalog.py` y ejecuta `python/python.exe -u scripts/prompt_catalog_visible.py` desde una consola en primer plano. Python y Playwright comprueban cada tarjeta en Chrome visible. Mantén Chrome al frente durante la prueba. La migración `0232_catalog_guard_corrections` aplica las correcciones de herramientas y modos solo cuando coincide el texto distribuido. Conserva `agent/prompt_catalog_v2.py` junto con la primera versión y las dos migraciones. Comprueba las rutas desde una consola en primer plano con `python/python.exe -u scripts/prompt_catalog_routes.py`.
+**Catálogo de prompts**. La [guía del catálogo](docs/prompt-catalog.md) describe 133 tarjetas visibles en 14 secciones. La migración `0231_compact_prompt_catalog` usa la copia fija `Tlamatini/agent/prompt_catalog_v1.py`. Consérvala. Para modificar una tarjeta, crea otra migración que compruebe la coincidencia exacta del texto anterior. Conserva las ediciones locales, los identificadores, la visibilidad, la categoría y el orden. Revisa `Tlamatini/agent/test_compact_prompt_catalog.py` y ejecuta `python/python.exe -u scripts/prompt_catalog_visible.py` desde una consola en primer plano. Python y Playwright comprueban cada tarjeta en Chrome visible. Mantén Chrome al frente durante la prueba. La migración `0232_catalog_guard_corrections` aplica las correcciones de herramientas y modos solo cuando coincide el texto distribuido. Conserva `agent/prompt_catalog_v2.py` junto con la primera versión y las dos migraciones. Comprueba las rutas desde una consola en primer plano con `python/python.exe -u scripts/prompt_catalog_routes.py`.
 
 Read [CLAUDE.md](CLAUDE.md) and relevant documents indexed by
 [docs/claude/INDEX.md](docs/claude/INDEX.md). Preserve unrelated local edits.
@@ -557,7 +561,7 @@ Contract: [CLAUDE.md](CLAUDE.md) → *Self-modify*,
 for every page: each dropped file is recognised by its bytes and sent to its own mechanism, so an MCP
 .json imports everywhere and never errors, opens as text or navigates away."* It was published on GitHub
 on 2026-10-14 ("Tlamatini Release v1.83.0 Win11x64", marked Latest), so self-update delivered `v1.83.0` then;
-that historical runtime version was `1.83.0`. La versión actual es `v2.3.2`. `v1.83.0` carried everything in `v1.82.0` plus the three
+that historical runtime version was `1.83.0`. La versión actual es `v2.4.0`. `v1.83.0` carried everything in `v1.82.0` plus the three
 changes below. `v1.83.0` added no migration after 0213 (0214 arrived in v1.87.0); the frontend has 60 JS modules and 26
 stylesheets, and the live `STATIC_VERSION` cache suffix is now `-agent-catalog-1-quality-cleanup-1-usage-status-2`.
 

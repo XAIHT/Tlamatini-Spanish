@@ -286,6 +286,21 @@ def wizard_section(section):
 
 def release_sections(section, facts):
     return [
+        section("release240", f"PUBLICADO · v{facts['version']}", "Tlamatini-Controller maneja la página del chat",
+                "Pídeselo a Tlamatini con tus palabras, y ella maneja su propia página por ti.",
+                body=[
+                    "Pídele que marque una casilla, abra un menú, lea tu Uso o elija un modelo. Tlamatini-Controller "
+                    "hace clic en el control real y luego lee la página. Un paso cuenta como hecho solo cuando la "
+                    "página lo muestra.",
+                    "Funciona con Multi-Turn activado o desactivado, en Compact mode y en tus flujos de agentes. Solo "
+                    "corre dentro de Tlamatini, un paso a la vez. Nunca responde a un permiso de Ask Execs y nunca "
+                    "lee ni escribe una contraseña.",
+                ], deck_points=[
+                    ("Con tus palabras", "Casillas, menús, modelos y Uso."),
+                    ("Comprobado", "Un paso cuenta cuando la página lo muestra."),
+                    ("Siempre ahí", "Con o sin Multi-Turn, y en Compact mode."),
+                    ("En tus flujos", "Agrégalo como cualquier otro agente."),
+                ]),
         section("release232", f"PUBLICADO · v{facts['version']}", "Espera hasta que el agente termina",
                 "Un agente que usa un modelo en tu propio equipo puede necesitar muchos minutos. Ahora ella le da ese tiempo.",
                 body=[
