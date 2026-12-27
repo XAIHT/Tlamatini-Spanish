@@ -835,7 +835,7 @@
             } catch (e) { error.textContent = e.message; }
         };
         form.addEventListener('submit', event => { event.preventDefault(); submit(); });
-        const buttons = options.buttons ? options.buttons(fields, close, () => { accepted = true; }) : [{ text: options.acceptLabel || 'Guardar', click: submit }, { text: 'Cancelar', click: close }];
+        const buttons = options.buttons ? options.buttons(fields, close, () => { accepted = true; }) : [{ text: options.acceptLabel || 'Guardar', class: 'tlm-dlg-primary', click: submit }, { text: 'Cancelar', click: close }];
         window.jQuery(form).dialog({ title, modal: true, resizable: false, width: Math.min(640, window.innerWidth - 24), closeOnEscape: true,
             buttons,
             close() { window.jQuery(form).dialog('destroy'); form.remove(); options.onClose?.(accepted); },
@@ -1071,7 +1071,7 @@
         }, fields => send('reply', { request_id: data.request_id, value: fields.reply.value }), {
             acceptLabel: 'Continuar el flow',
             buttons: decision ? (_fields, close, accepted) => [
-                { text: 'Sí', click() { send('reply', { request_id: data.request_id, value: 'yes' }); accepted(); close(); } },
+                { text: 'Sí', class: 'tlm-dlg-primary', click() { send('reply', { request_id: data.request_id, value: 'yes' }); accepted(); close(); } },
                 { text: 'No', click() { send('reply', { request_id: data.request_id, value: 'no' }); accepted(); close(); } },
                 { text: 'Cancelar', click: close },
             ] : undefined,

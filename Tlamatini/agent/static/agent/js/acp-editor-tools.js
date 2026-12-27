@@ -209,7 +209,7 @@
     }
     ACP.duplicateSelection = duplicate;
 
-    function dialog(title, content, buttons = [{ text: 'Cerrar', click() { $(this).dialog('close'); } }]) {
+    function dialog(title, content, buttons = [{ text: 'Cerrar', class: 'tlm-dlg-primary', click() { $(this).dialog('close'); } }]) {
         const element = $('<div class="acp-editor-dialog">').append(content).appendTo(document.body);
         element.dialog({ title, modal: true, dialogClass: 'acp-editor-dialog-window', width: Math.min(660, window.innerWidth - 32),
             maxHeight: window.innerHeight - 40, buttons,
@@ -252,7 +252,7 @@
                 $(this).dialog('close'); locate(item); ACP.performEdit(() => ACP.configureItem(item));
             }
         }));
-        buttons.push({ text: 'Aplicar', click() {
+        buttons.push({ text: 'Aplicar', class: 'tlm-dlg-primary', click() {
             if (!ACP.canEdit()) return;
             canvasContent.classList.toggle('acp-grid-hidden', !grid.prop('checked'));
             setZoom(Number(zoom.val()));
