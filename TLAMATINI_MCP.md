@@ -82,7 +82,7 @@ Contracts and evidence: [v1.90.0](docs/changes/2026-10-22-v1.90.0.md), [Canvas e
 
 ## Inventario del conector local
 
-El servidor por entrada y salida estándar (`stdio`) descubre **93 agentes de flujo** en esta edición. Junto con las **7 herramientas de gestión y habilidades** y las **10 de ACPX**, ofrece **110 herramientas**. Cada directorio con `<nombre>.py` y `config.yaml` aporta una herramienta. Reinicia el conector después de añadir una plantilla.
+El servidor por entrada y salida estándar (`stdio`) descubre **93 agentes de flujo** en esta edición. Junto con las **7 herramientas de gestión y habilidades** y las **10 de ACPX**, ofrece **110 herramientas**. De los 94 agentes de flujo, solo se excluye Tlamatini-Controller porque requiere una página del chat abierta en Tlamatini. Reinicia el conector después de añadir una plantilla.
 
 El chat de Tlamatini tiene su propio inventario de **118 herramientas integradas**, incluidas **75 que ejecutan agentes**. Las seis operaciones criptográficas aparecen en ambos inventarios. El chat requiere Multi-Turn para invocarlas. El conector local las ejecuta directamente.
 

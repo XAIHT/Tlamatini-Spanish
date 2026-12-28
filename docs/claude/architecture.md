@@ -704,7 +704,7 @@ Key rules:
 
 ## Catálogo de prompts
 
-El [Catálogo de prompts](../prompt-catalog.md) parte de 133 registros `Prompt`. La vista excluye los dos ocultos y ordena los 131 restantes por categoría, rango e identificador. `tools_dialog.js` deduce los modos del texto seleccionado. La migración `0231_compact_prompt_catalog` usa `agent/prompt_catalog_v1.py` y exige una coincidencia exacta del texto anterior para conservar las ediciones locales. Mantén ambos archivos intactos para que la migración se pueda reproducir. La migración `0232_catalog_guard_corrections` aplica las correcciones de herramientas y modos solo cuando coincide el texto distribuido. Conserva `agent/prompt_catalog_v2.py` junto con la primera versión y las dos migraciones. Comprueba las rutas desde una consola en primer plano con `python/python.exe -u scripts/prompt_catalog_routes.py`.
+El [Catálogo de prompts](../prompt-catalog.md) parte de 135 registros `Prompt`. La vista excluye los dos ocultos y ordena los 133 restantes por categoría, rango e identificador. `tools_dialog.js` deduce los modos del texto seleccionado. La migración `0231_compact_prompt_catalog` usa `agent/prompt_catalog_v1.py` y exige una coincidencia exacta del texto anterior para conservar las ediciones locales. Mantén ambos archivos intactos para que la migración se pueda reproducir. La migración `0232_catalog_guard_corrections` aplica las correcciones de herramientas y modos solo cuando coincide el texto distribuido. Conserva `agent/prompt_catalog_v2.py` junto con la primera versión y las dos migraciones. Comprueba las rutas desde una consola en primer plano con `python/python.exe -u scripts/prompt_catalog_routes.py`.
 
 ## Self-Knowledge & Self-Modification (2026-05-25)
 

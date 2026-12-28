@@ -24,8 +24,8 @@ X.509 de una autoridad privada con ML-DSA-87. Distingue la validez de la firma
 de la confianza en la autoridad certificadora.
 
 LegacyBufferKeys (`legacybufferkeys`) usa el formato de búfer anterior. Conserva los nombres exactos en archivos,
-herramientas MCP, flujos y documentación. Contrasta las 94 plantillas, los 74
-agentes de chat, las 117 herramientas integradas de Multi-Turn y las 110 de
+herramientas MCP, flujos y documentación. Contrasta las 94 plantillas, los 75
+agentes de chat, las 118 herramientas integradas de Multi-Turn y las 110 de
 MCP por stdio con sus respectivos registros. Ejecuta `scripts/run_pqc_regressions.py`
 para probar el código aislado y revisar la inclusión en automodificación y
 actualización. Tras regenerar los documentos, ejecuta

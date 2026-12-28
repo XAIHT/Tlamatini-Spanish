@@ -38,7 +38,7 @@
 > **EL PODER COMPLETO EMPIEZA CON OLLAMA PRO.** Una **suscripción Ollama Pro o superior** activa es un prerrequisito para la experiencia completa que Tlamatini busca ofrecer. Tlamatini en sí es **gratis y de código abierto**; la suscripción de Ollama es una compra aparte que se hace directamente con [Ollama](https://ollama.com/pricing). Las ejecuciones largas de agents, los contextos grandes de proyecto, las llamadas repetidas a tools y el trabajo de visión en paralelo necesitan una capacidad de nube considerable. Pro es el nivel mínimo previsto; las cargas de trabajo más pesadas pueden necesitar más capacidad. [Entiende los requisitos →](#requirements)
 
 <p align="center">
-  <b>94 workflow agents</b> &nbsp;·&nbsp; <b>74 agents que se invocan desde el chat</b> &nbsp;·&nbsp; <b>118 tools integrados</b><br />
+  <b>94 workflow agents</b> &nbsp;·&nbsp; <b>75 agentes que se invocan desde el chat</b> &nbsp;·&nbsp; <b>118 tools integrados</b><br />
   <sub>Catálogo actual de fuentes con los seis agentes PQC: 118 tools, incluidos 75 wrappers de chat. Los servidores MCP externos activos agregan sus propios tools.</sub>
 </p>
 
@@ -374,7 +374,7 @@ puedes elegir archivos, controlar jobs y consultar los resultados verificados. [
 - **Multi-Turn** deja que Tlamatini avance en una tarea con llamadas sucesivas a tools; **Paso a paso** se detiene para que participes durante el trabajo guiado.
 - **Ask Execs** ofrece **Permitir/Denegar** antes de las acciones de Multi-Turn que cambian estado y están cubiertas; **Exec Report** da a cada agent una fila: SUCCESS, FAILURE, o RUNNING/STOPPED si no ha terminado.
 - **Los agents lentos** tienen el tiempo que necesitan: ella espera hasta que terminan. Tras tres minutos sin ninguna señal de vida deja de esperar y te avisa; cambia el límite con `chat_agent_run_wait_hang_seconds` en `config.json`.
-- **Compact mode** cambia la selección real de tools habilitados. Empieza con System-Metrics, Files-Search y Current-Time, y luego te deja agregar lo que la tarea necesite. Un modelo con capacidad insuficiente lo deja fijo en activado.
+- **Compact mode** cambia la selección real de tools habilitados. Empieza con System-Metrics, Files-Search y Current-Time, y luego te deja agregar lo que la tarea necesite. Si al modelo le falta capacidad, el modo Compact queda activado. Tlamatini-Controller sigue disponible en el chat con un modelo compatible con herramientas.
 - **Model Brain** ajusta los modelos configurados usando sus perfiles y la información disponible del modelo. Al guardar **Config ▸ Modelos** se muestra el diálogo de Auto-tuning.
 - **Self-modify** controla si su propio autoconocimiento entra en la solicitud. Aparece sólo en las ejecuciones desde el código fuente o en los builds que incluyen el árbol de código de la automodificación, y se bloquea en apagado cuando el modelo no puede contener ese conocimiento.
 - **Acerca de ▸ Uso** muestra los créditos de nube disponibles, el uso y la información de recarga junto con la actividad registrada localmente. Los campos faltantes de un proveedor se explican en vez de inventarse.

@@ -484,7 +484,7 @@ Use `1 for the current inventory. Keep the counts in dated release records tied 
 | Direct/module tools | **21** | Base gate table, including Interactor |
 | ACPX tools (`acp_*`, `list_acp_agents`, `invoke_skill`, `list_skills`) | **12** | `agent/acpx/tools.py` |
 | External-MCP supervisor tools | **10** (+ dynamic `ext__*`) | `_SUPERVISOR_TOOL_NAMES` in `agent/external_mcp_manager.py` |
-| **Built-in Multi-Turn tool surface** | **117** (+ dynamic) | 21 + 75 + 12 + 10 from the source gate and registries |
+| **Built-in Multi-Turn tool surface** | **118** (+ dynamic) | 21 + 75 + 12 + 10 from the source gate and registries |
 | Root stdio MCP server tools | **110** | 93 agent launchers + 7 management + 10 ACPX (`tlamatini_mcp_server.py`) |
 | SKILL.md packages | **29** | `agent/skills_pkg/` (confirmed live via `tlamatini_list_skills`) |
 | ACPX external CLI agent_ids | **14** | `agent/acpx/agent_registry.py` `DEFAULT_ACP_AGENTS` |

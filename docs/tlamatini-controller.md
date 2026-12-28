@@ -14,6 +14,8 @@ pon el modelo Razonamiento encadenado = Kimi-k3.1:cloud si créditos > 100
 
 ## Dónde puedes usarlo
 
+Para pedir cambios por voz o por escrito, elige en Config → Modelos un modelo compatible con herramientas.
+
 | Lugar | Cómo |
 |---|---|
 | Chat | Tlamatini lo llama por sí misma (`chat_agent_tlamatini_controller`). Funciona con todas las casillas desactivadas, con Multi-Turn activado o desactivado, y también en Compact mode |
@@ -48,7 +50,7 @@ Escribe un paso por línea. Los nombres son las palabras que ves en la página; 
 
 ### Condiciones
 
-Agrega `si` (o `if`) a cualquier paso. Un paso omitido no es un error.
+Si la condición es falsa, el paso se omite sin error. Al enviar mensajes o escribir en un campo, pon la condición al principio, por ejemplo `si créditos > 100 entonces envía el mensaje Hola`. Si escribes la condición al final, formará parte del texto.
 
 ```text
 pon el modelo Razonamiento encadenado = nombre si créditos > 100
@@ -62,7 +64,8 @@ Si la condición necesita los créditos, una casilla o un modelo que ningún pas
 | Ajuste | Valor inicial | Uso |
 |---|---|---|
 | `steps` | vacío | Los pasos, uno por línea |
-| `action`, `name`, `value` | `run` | Un solo paso sin escribir una lista |
+| `action` | `run` | Acción que se ejecuta si `steps` está vacío |
+| `name`, `value` | Vacíos | Nombre y valor para esa acción |
 | `stop_on_error` | `true` | Se detiene en el primer paso que falla |
 | `step_timeout_seconds` | `60` | Tiempo máximo de cada paso |
 | `page_wait_seconds` | `30` | Tiempo de espera hasta que haya una página de chat |
@@ -71,11 +74,13 @@ Si la condición necesita los créditos, una casilla o un modelo que ningún pas
 
 ## Resultados
 
+`DONE` indica que el controlador comprobó el resultado en la página. `SCHEDULED` indica que la acción quedó programada para después de la respuesta. Consulta `steps_scheduled` antes de confirmar un cambio, incluso si el estado general es `completed`.
+
 | `status` | Significado |
 |---|---|
-| `completed` | Se hicieron todos los pasos. Los pasos omitidos por su condición también cuentan |
+| `completed` | Cada paso se completó, se programó o se omitió por su condición |
 | `partial` | Se hicieron algunos pasos y otro falló |
-| `refused` | No se pudo empezar: no hay página de chat, o Tlamatini no está en ejecución |
+| `refused` | Consulta el motivo. Puede faltar la página del chat, la cuenta puede ser desconocida o ambigua, el permiso de sesión puede ser inválido o el paso puede estar bloqueado. |
 | `operator_required` | Solo tú puedes hacer ese paso, por ejemplo elegir un archivo en una ventana de Windows |
 | `timeout` | La página no terminó el paso a tiempo |
 | `failed` | El primer paso falló |
