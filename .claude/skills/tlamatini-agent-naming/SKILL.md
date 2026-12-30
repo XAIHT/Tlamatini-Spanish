@@ -107,3 +107,18 @@ boot repopulate uses. Everything else is lowercase: the directory `agents/termin
 class `.canvas-item.terminater-agent`, the connection check `'terminater'`, the tool `chat_agent_terminater`, the Exec Report
 key `terminater`. The ALL-CAPS tokens `INI_SECTION_TERMINATER` and `TERMINATER SPECIAL NOTES:` stay as they are. Quick check:
 `grep -rnE "Terminator|TerminaTer" --include=*.py --include=*.md --include=*.js --include=*.html .`.
+
+## Ejemplo con guion — Tlachihuani-Controller (2026-12-29)
+
+El nombre visible es exactamente `Tlachihuani-Controller`, con las dos mayúsculas y el guion, fijado en `display_name_from_agent_type`
+(`"tlachihuani_controller": "Tlachihuani-Controller"`). Su hermano `Tlamatini-Controller` sigue el mismo patrón:
+
+| Lugar | Forma |
+|---|---|
+| Carpeta, script y nombre en el pool | `tlachihuani_controller` (guion bajo) |
+| Clase CSS y clave del classMap en JS | `tlachihuani-controller-agent`, `'tlachihuani-controller'` (guion) |
+| Comprobaciones de conexión | `'tlachihuani-controller'` |
+| Función de conexión | `updateTlachihuaniControllerConnection` |
+| Herramienta de chat y su fila Tool | `chat_agent_tlachihuani_controller`, `Chat-Agent-Tlachihuani-Controller` |
+| Clave del Exec Report | `tlachihuanicontroller` (sin separador) |
+| Marcas del protocolo | `INI_SECTION_TLACHIHUANI_CONTROLLER`, `TLACHIHUANI-CONTROLLER SPECIAL NOTES:` |

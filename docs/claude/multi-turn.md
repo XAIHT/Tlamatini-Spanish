@@ -430,6 +430,7 @@ The tool executor is synchronous and runs in a worker thread (`sync_to_async(ask
 | **B** — messaging / reaches real people | **no-ask (ON PURPOSE, 2026-07-26)** | Emailer, Whatsapper, Telegrammer, Instant Messaging Doctor |
 | **D** — remote systems / network | **ASK** | SCPer, Apirer, Nmapper, Discoverer, Crawler, NetSpeed-Calculator (reaches remote hosts AND deliberately saturates the link with ~100-200 MB of metered traffic per full run) |
 | **C** — desktop UI + hardware | **no-ask (ON PURPOSE)** | Keyboarder, Mouser, Windower, Playwrighter, STM32er, ESP32er, Arduiner, ESPHomer, Blenderer, Unrealer |
+| **sus propios pasos** | **ASK, desde la herramienta** | Tlachihuani-Controller: solo antes de ejecutar un flujo, detener un servicio, cerrar Flow Pills o quitar una conexión (`exec_permission.ask_if_enabled`). No está en la lista, así que leer y explicar nunca preguntan |
 | read-only / observational / management-polling / crypto / `invoke_skill` / ACPX | no-ask | Globber, Grepper, the interpreters, the media agents, `chat_agent_run_*`, … |
 
 **Tier C is not an oversight.** Angela: *"I need the AI moves fast and they are operations of visible proceding: so don't make C set ask"* — you SEE the pointer move, the window shift, the board flash, so a prompt buys no safety and only costs speed. **Do not "helpfully" gate tier C.**
@@ -510,7 +511,7 @@ Contract: `docs/claude/architecture.md` → *Chat history and the Drop button*; 
 
 ## Unified Section Format (Parametrizer)
 
-All declared section-generating agents (53 currently) use a single output format:
+All declared section-generating agents (60 currently) use a single output format:
 
 ```
 INI_SECTION_<AGENT_TYPE><<<
@@ -539,7 +540,7 @@ The generic parser (`_parse_section_content` + `_section_regex`) in `parametrize
 
 El catálogo generado contiene **60 fuentes de Parametrizer**. Cada agente de la lista declara campos de salida estructurados en el [inventario de cobertura](../agent-coverage.md).
 
-`acpxer`, `analyzer`, `apirer`, `arduiner`, `audioplayer`, `blenderer`, `camcorder`, `crawler`, `de_compresser`, `discoverer`, `editor`, `esp32er`, `esphomer`, `file_extractor`, `file_interpreter`, `flowcreator`, `gitter`, `globber`, `googler`, `grepper`, `image_interpreter`, `instant_messaging_doctor`, `kalier`, `keyboarder`, `kuberneter`, `kyber_cipher`, `kyber_decipher`, `kybercertissuer`, `kyberdecryptor`, `kyberencryptor`, `kyberkeygen`, `kybersigner`, `kyberverifsign`, `latexer`, `legacybufferkeys`, `mcp_doctor`, `mouser`, `netspeed_calculator`, `nmapper`, `pdfer`, `playwrighter`, `pptxer`, `prompter`, `recorder`, `reviewer`, `shoter`, `stm32er`, `summarizer`, `talker`, `telegrammer`, `terminater`, `tlachihuani_controller`, `torrenter`, `unrealer`, `video_analyzer`, `videoplayer`, `whatsapper`, `whisperer`, `windower`.
+`acpxer`, `analyzer`, `apirer`, `arduiner`, `audioplayer`, `blenderer`, `camcorder`, `crawler`, `de_compresser`, `discoverer`, `editor`, `esp32er`, `esphomer`, `file_extractor`, `file_interpreter`, `flowcreator`, `gitter`, `globber`, `googler`, `grepper`, `image_interpreter`, `instant_messaging_doctor`, `kalier`, `keyboarder`, `kuberneter`, `kyber_cipher`, `kyber_decipher`, `kybercertissuer`, `kyberdecryptor`, `kyberencryptor`, `kyberkeygen`, `kybersigner`, `kyberverifsign`, `latexer`, `legacybufferkeys`, `mcp_doctor`, `mouser`, `netspeed_calculator`, `nmapper`, `pdfer`, `playwrighter`, `pptxer`, `prompter`, `recorder`, `reviewer`, `shoter`, `stm32er`, `summarizer`, `talker`, `telegrammer`, `terminater`, `tlachihuani_controller`, `tlamatini_controller`, `torrenter`, `unrealer`, `video_analyzer`, `videoplayer`, `whatsapper`, `whisperer`, `windower`.
 
 Cada resultado de los [seis agentes de archivos poscuánticos](../post-quantum-agents.md) consta de 17 campos de cabecera sin cuerpo. Asigna `public_key_path` de `kyberkeygen` a `recipient_public_key_path` de `kyberencryptor`. Conserva `private_key_ref` como ruta de archivo vinculada a la cuenta. Comprueba `success` antes de usar el resultado, ya que los pasos siguientes también se activan tras un rechazo.
 

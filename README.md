@@ -371,11 +371,12 @@ puedes elegir archivos, controlar jobs y consultar los resultados verificados. [
 
 | Tu siguiente tarea | Los tools detrás de ella |
 | :--- | :--- |
-| **Entender y cambiar un proyecto** | Recuperación híbrida **FAISS + BM25**, contexto de proyecto, operaciones de archivos, agents de Git y de shell/Python. La detección de binarios mantiene el contenido de archivos inapropiados fuera de la recuperación de texto. |
+| **Entender y cambiar un proyecto** | Recuperación híbrida **FAISS + BM25**, contexto de proyecto, operaciones de archivos, agents de Git y de shell/Python. La detección de binarios (**Binary Guard**) mantiene el contenido de archivos inapropiados fuera de la recuperación de texto. |
 | **Crear algo que valga la pena compartir** | **PDFer** compone documentos, **PPTXer** crea presentaciones editables y **LaTeXer** compone matemáticas, referencias y publicaciones estructuradas, cada uno con sus propias opciones de estilo. |
 | **Leer documentos junto a la conversación** | **PDF.js** integrado, Vista previa/Source de Markdown y un canvas de texto editable. El procesamiento del contexto de un PDF puede incluir análisis de imágenes cuando tú lo eliges. |
 | **Entender imágenes y video** | **Image-Interpreter** combina interpretaciones visuales independientes. **Video-Analyzer** admite análisis de robótica, transcripción y resúmenes, con errores con nombre cuando un modelo requerido no puede completar el análisis. |
 | **Trabajar en el escritorio y el browser** | **Playwrighter, Windower, Shoter, Mouser y Keyboarder** dan operaciones de browser, ventana, screenshot e input. |
+| **Medir tu conexión a Internet** | **NetSpeed-Calculator** mide descarga, subida, latencia, jitter y pérdida de paquetes con varios proveedores públicos y da cada resultado con su margen de error. Una medición puede usar de 100 a 200 MB. |
 | **Conectar tools externos** | El cliente **External MCP** admite los transportes stdio, HTTP streamable, SSE y WebSocket, con hasta **cinco servidores activos** y **MCP Doctor** para el diagnóstico. |
 | **Llevar agents de código a un workflow** | **ACPX** conecta las CLIs de agents de código externos ya configuradas; los **Skills** dan instrucciones y procedimientos de tareas reutilizables. Las cuentas y los tools de los proveedores tienen su propia configuración. |
 | **Conectar mensajería** | **Telegrammer, Whatsapper y TeleTlamatini** agregan mensajería configurada y un bridge de Telegram. La vía de WhatsApp Web es no oficial; la Cloud API es la vía oficial. |

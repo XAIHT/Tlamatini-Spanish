@@ -964,3 +964,20 @@ the numbered phases still applies; these are the additional traps it exposed. Co
   event and let the page close the dialog itself.
 * **Mixed line endings:** many tracked files hold both CRLF and LF-only lines. Edit by bytes (or restore the committed endings
   from `git show HEAD:<file>`) and read `git diff --numstat`; see gotcha 41 in `docs/claude/gotchas.md`.
+
+## Un agente nuevo que maneja otro programa: lo aprendido con Tlachihuani-Controller (2026-12-29)
+
+Tlachihuani-Controller (agente 95) explica y controla un programa que tiene sus propias versiones. Contrato: `docs/tlachihuani-controller.md`.
+
+* **Pregúntale al programa qué puede hacer.** El agente lee la lista de capacidades del programa instalado y lleva una copia para las
+  computadoras que no lo tienen. Un programa anterior da `needs_newer` y el nombre del botón, nunca un error.
+* **Responde con guías, no de memoria.** Las guías viajan con el agente en los dos idiomas y nombran solo botones que existen.
+* **Prueba Parametrizer en los dos sentidos.** Como origen: cada campo del `INI_SECTION`. Como destino: el texto de otro agente sigue
+  siendo texto, así que un salto de línea o un `;` dentro de un valor nunca inicia otro paso. Cubre también el diálogo de asignación y
+  ejecuta un flujo real en cada sentido. El modelo es `ParametrizerTests` en `test_tlachihuani_controller_agent.py`.
+* **Ask Execs decide.** Con la casilla apagada no se pregunta nada en el chat. Encendida, la herramienta pregunta solo por sus pasos
+  delicados.
+* **Una sola definición del tema.** Compact mode, la voz y el chat comparten `concerns_tlachihuani()`, así que la herramienta se une
+  exactamente a las peticiones que la necesitan.
+* **Aparta la revisión de la compilación del programa instalado.** Apúntala a un programa que no existe y a su propia carpeta, y haz que
+  lo demuestre. Si no, la compilación funciona en todas las computadoras menos en la que tiene el programa.

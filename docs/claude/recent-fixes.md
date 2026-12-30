@@ -21,6 +21,7 @@ Agente y herramienta de chat nuevos que explican y controlan Tlachihuani: la con
 3. Una llave de computadora se rechaza antes que cualquier otra revisión, para que ningún mensaje de error la repita.
 4. Las respuestas salen de las guías de `knowledge/`. Una guía nombra solo botones que existen.
 5. **Parametrizer, en los dos sentidos.** El texto de otro agente nunca se convierte en un paso. Con una sola `action`, un salto de línea o un `;` en `area`, `name` o `value` iniciaba un segundo paso, así que `pasa la página` seguido de `detén los servicios` habría detenido los servicios (`tlachihuani_steps.plan`, corregido antes de publicar). `ParametrizerTests` cubre los dos sentidos, el diálogo de asignación y las llaves rechazadas. Dale a cada agente nuevo que recibe pasos la misma clase de pruebas.
+6. **La revisión de la compilación no toca el Tlachihuani instalado.** El 30 de diciembre de 2026 la compilación privada se detuvo en `check_tlachihuani_controller`: la computadora ya tenía Tlachihuani 1.15.0 y el gesto de prueba llegó al HandGI real en lugar de la carpeta de prueba. Ahora la revisión usa la ruta de un programa que no existe y su propia carpeta, y falla si el registro no dice `catalog: bundled`. Con el arreglo, las dos versiones privadas se compilaron de principio a fin. `ReleaseCheckTests` lo vigila.
 
 Pruebas: `test_tlachihuani_controller_agent`, `check_tlachihuani_controller` y la visible `scripts/tlachihuani_controller_visible.py`.
 

@@ -101,6 +101,18 @@ En un flujo, un Forker puede usar `status`, y un Parametrizer puede usar `state`
 
 **De Tlachihuani-Controller a otro agente.** Conecta Tlachihuani-Controller → Parametrizer → el otro agente y asigna cualquier campo del resultado, por ejemplo `status` o `flow_path`. La respuesta completa es `response_body`.
 
+Por ejemplo, para guardar en un archivo lo que responde, dale a File-Creator este `content` y asígnale dos campos:
+
+```text
+Estado: {estado}
+{respuesta}
+```
+
+| Campo de Tlachihuani-Controller | Ajuste de File-Creator | Marcador |
+| --- | --- | --- |
+| `status` | `content` | `{estado}` |
+| `response_body` | `content` | `{respuesta}` |
+
 **De otro agente a Tlachihuani-Controller.** Escribe un marcador como `{texto}` en `steps` y asígnale un campo:
 
 ```text
@@ -150,3 +162,5 @@ Reglas que hay que conservar al cambiarlo:
 6. El agente lee otra vez el estado después de cada cambio e informa lo que vio.
 7. Una guía nombra solo botones que existen. Cámbiala cuando Tlachihuani cambie.
 8. Los pasos en español se convierten a los de inglés (`in_english` en `tlachihuani_steps.py`). Un paso nuevo necesita las dos formas.
+
+9. La revisión de la compilación nunca usa el Tlachihuani instalado en la computadora. Trabaja en su propia carpeta y falla si encuentra otro.

@@ -87,13 +87,19 @@ class Command(BaseCommand):
             data.update(steps=STEPS, target_agents=[], source_agents=[])
             config.write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True), encoding='utf-8')
             env = os.environ.copy()
-            env.update(PYTHONUNBUFFERED='1', PYTHONIOENCODING='utf-8', TLAMATINI_TEMPLATES=str(work / 'Templates'))
+            # Where Tlachihuani is installed, the agent would ask the real HandGI to save this gesture. A door that
+            # does not exist makes it work as on a computer without Tlachihuani and write its files in this folder.
+            env.update(PYTHONUNBUFFERED='1', PYTHONIOENCODING='utf-8', TLAMATINI_TEMPLATES=str(work / 'Templates'),
+                       TLACHIHUANI_CONTROL_EXE=str(work / 'no-door' / 'Tlachihuani.Control.exe'),
+                       TLACHIHUANI_USER_DIR=str(work / 'user'))
             run = subprocess.run([str(python), '-u', f'{AGENT}.py'], cwd=pool, env=env, capture_output=True,
                                  text=True, encoding='utf-8', errors='replace', timeout=120)
             log_path = pool / f'{AGENT}_1.log'
             log = log_path.read_text(encoding='utf-8', errors='replace') if log_path.is_file() else ''
             if 'INI_SECTION_TLACHIHUANI_CONTROLLER' not in log or 'status: completed' not in log:
                 fail('el agente no terminó sus pasos: ' + (log or run.stdout + run.stderr)[-1200:])
+            if 'catalog: bundled' not in log:
+                fail('el agente usó el Tlachihuani de esta computadora en lugar de trabajar sin él')
             made = {path.suffix: path for path in (work / 'Templates' / 'Tlachihuani').glob('Release check*')}
             if '.fpmt' not in made:
                 fail('el agente no escribió la píldora')

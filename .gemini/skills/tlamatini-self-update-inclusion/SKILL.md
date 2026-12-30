@@ -467,3 +467,12 @@ Carry the updated panel template, `prompt-flow-panel.js`, `prompt_flow_panel.css
 ## v1.85.0 Views and Refresh carriage
 
 Require `agent_page.html`, `agent_page_layout.js`, `avatar_size.js`, `agent_page_canvas.js` and `agent_page_init.js` through the shared runtime inventory. The self-modify snapshot also requires both Views harnesses. Keep Refresh support, the avatar stylesheet and the existing PDF/Markdown assets together. Verify these from a confirmed visible foreground console.
+
+### Tlachihuani-Controller en las actualizaciones (2026-12-29, publicado en `v2.5.0`)
+
+- El agente, su lenguaje de pasos y sus guías viajan sueltos con la carpeta `agents/`, y una actualización los sustituye juntos. `build_runtime_assets.ROOT_SOURCES` lleva `docs/tlachihuani-controller.md`. `build.py::_FROZEN_TLACHIHUANI_CONTROLLER_MODULES` nombra `agent.tlachihuani_controller_tool` y `agent.management.commands.check_tlachihuani_controller` para las importaciones y la verificación del ejecutable.
+- La migración `0235_tlachihuani_controller.py` agrega la fila del agente, la de la herramienta y tres tarjetas del catálogo. Una instalación existente las recibe en el primer arranque después de actualizar. En Compact mode las filas nuevas empiezan sin marcar.
+- Lo que escribe para el usuario va a `Templates\Tlachihuani`, y `Templates` se conserva. Nunca agregues el agente ni sus guías a `$Preserve`.
+- Tlachihuani es un programa aparte, con su propio instalador. Una versión de Tlamatini nunca lo lleva, instala ni actualiza. Sin él, el agente responde con sus propias guías.
+- ⚠️ **Una revisión de la compilación nunca debe tocar un programa instalado en la computadora que compila.** El 2026-12-30 la compilación se detuvo en `check_tlachihuani_controller` porque la computadora ya tenía Tlachihuani 1.15.0 y el gesto de prueba llegó al HandGI real en lugar de la carpeta de prueba. Ahora `run_agent` apunta `TLACHIHUANI_CONTROL_EXE` a un programa que no existe y `TLACHIHUANI_USER_DIR` a su propia carpeta, y falla si el registro no dice `catalog: bundled`. `ReleaseCheckTests` lo vigila. Dale a cada agente que maneja otro programa el mismo aislamiento, y ejecuta su revisión una vez en una computadora que tenga ese programa.
+- Comprobado el 2026-12-30: la revisión sale limpia, y la versión privada 2.5.0 se compiló de principio a fin con Tlachihuani 1.15.0 instalado.

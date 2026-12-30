@@ -591,3 +591,19 @@ or tool is registered. These carriage changes do not modify DB backup/restore.
 ## Actualizar una instalación 1.92
 
 El instalador y el actualizador conservan la bóveda `data.keys` existente. El registro del paquete identifica la copia de `Uninstaller.exe`. El actualizador puede instalarla incluso cuando un cliente anterior solo preparó el ZIP interior. La copia de automodificación incluye los archivos de compilación y el espacio de descargas de Torrenter. Las compilaciones con dependencias distintas pueden coexistir. Un bloqueo protege cada entorno compartido durante la preparación y toda la compilación.
+
+## Distribución de Tlachihuani-Controller (2026-12-29, publicado en `v2.5.0`)
+
+El agente no necesita dependencias ni paquetes nuevos. Qué debe viajar y quién lo comprueba:
+
+| Pieza | Cómo viaja | Comprobación |
+| --- | --- | --- |
+| `agents/tlachihuani_controller/*`: el agente, cuatro módulos auxiliares, la lista de capacidades y 22 guías | la copia existente de la carpeta `agents/` | `check_tlachihuani_controller` encuentra cada archivo y ejecuta el agente |
+| `agent.tlachihuani_controller_tool` y la revisión misma | `_FROZEN_TLACHIHUANI_CONTROLLER_MODULES` en `build.py` | `verify_frozen_agent_modules()` |
+| `docs/tlachihuani-controller.md` | `ROOT_SOURCES` en `build_runtime_assets.py` | el manifiesto del paquete |
+| todo lo anterior en la copia de fuentes | `REQUIRED_SNAPSHOT_FILES` en `copy_source_assets.py` | la revisión de inclusión para automodificación |
+| migración 0235: el agente, su herramienta de chat y tres tarjetas | el `migrate` normal después de actualizar | la base de datos dentro del paquete |
+
+Los archivos que escribe para el usuario van a `Templates\Tlachihuani`, y una actualización conserva `Templates`. Tlachihuani es un programa aparte: una versión de Tlamatini nunca lo lleva ni lo actualiza.
+
+La revisión corre dentro del programa recién compilado y nunca toca el Tlachihuani instalado en la computadora que compila. Las dos revisiones de inclusión salen limpias, y el 30 de diciembre de 2026 los paquetes privados de la 2.5.0 de las dos ediciones se compilaron de principio a fin con los archivos del agente dentro. No se probó instalarlos ni actualizar una instalación anterior.

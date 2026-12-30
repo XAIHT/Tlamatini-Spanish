@@ -78,6 +78,8 @@ Multi-Turn", "Abre Modelos en el menú Config" u "Oculta tu canvas". Usa Tlamati
 confirme el cambio y luego te dice el resultado. La [guía de Tlamatini-Controller](tlamatini-controller.md) muestra lo que
 puede hacer ahí.
 
+- Desde la v2.5.0 también puedes preguntarle así por [Tlachihuani](tlachihuani-controller.md), por ejemplo "Conecta mi
+  teléfono" o "Enciende HandGI".
 - Para trabajo fuera de su página, como archivos, comandos u otros agentes, ofrece activar Multi-Turn. Después repite tu
   petición.
 - El modelo que elegiste debe poder usar herramientas. Si no puede, te dice que elijas otro en **Config → Modelos**.

@@ -109,3 +109,16 @@ repository's tracked-skill inventory check.
 | T10 | Frozen build: `check_terminater` passes inside the frozen app, the engine loads by path from the shipped agents tree, and the pool agent runs under the carried Python. |
 | T11 | No shell, console host or ConPTY survives Tlamatini's exit; the reapers never kill a parked prompt while the app runs. |
 | T12 | `terminater_enabled: false` switches the feature off everywhere (WebSocket 4404, API refusal, state view). |
+
+## Tlachihuani-Controller (agregado en v2.5.0; obsérvalo en los archivos compilados)
+
+| ID | Observación requerida |
+| --- | --- |
+| K01 | Programa compilado: `check_tlachihuani_controller` pasa en una computadora con Tlachihuani y en una sin él. El registro dice `catalog: bundled` y ningún gesto de prueba aparece en el HandGI real. |
+| K02 | Una pregunta sobre el teléfono, una seña o Flow Pills se responde con las guías y los nombres reales de los botones, con Multi-Turn encendido y apagado. |
+| K03 | Compact mode: un mensaje sobre Tlachihuani tiene la herramienta, y cualquier otro no. |
+| K04 | Ask Execs apagada: un flujo se ejecuta sin preguntas. Encendida: Denegar lo detiene y Permitir lo ejecuta. |
+| K05 | Un gesto nuevo se guarda apagado y se puede probar en Practice. |
+| K06 | Panel de Control Agéntico: Parametrizer lleva sus resultados a otro agente, y el texto de otro agente nunca se convierte en un paso. |
+| K07 | Una llave de computadora en un paso se rechaza, y ningún mensaje ni registro la repite. |
+| K08 | Sin Tlachihuani, o con uno anterior, explica, escribe gestos y píldoras de flujo como archivos y nombra el botón para lo demás. |

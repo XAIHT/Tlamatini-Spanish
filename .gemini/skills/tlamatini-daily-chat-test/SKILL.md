@@ -265,6 +265,11 @@ asserts `completed` and exit code 0 (a non-zero exit is `command_failed` and mus
 need a chat page open to run it, but the Terminals area is where a human watches it. Use `scripts/terminater_visible_all.py` for
 the three-page visible suite.
 
+Cuando se toca Tlachihuani-Controller, el banco de herramientas trae para él una pregunta segura que solo lee. Usa
+`scripts/tlachihuani_controller_visible.py` para la ronda visible completa: teléfono, señas, Flow Pills, XT y descargas, en modo normal y
+en Compact mode, con Ask Execs apagada y encendida. Dale ajustes separados de Tlachihuani (`TLACHIHUANI_USER_DIR`) y nunca dejes que una
+prueba inicie o detenga los servicios reales.
+
 > ⚠️ If the answer-complete logic ever needs adjusting, verify it against a LIVE
 > server with `--count 2` before trusting a full run — a daily test that silently
 > mis-detects completion is worse than no test.

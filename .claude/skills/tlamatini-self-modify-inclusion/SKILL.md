@@ -379,3 +379,10 @@ Carry the updated panel template, `prompt-flow-panel.js`, `prompt_flow_panel.css
 ## v1.85.0 Views and Refresh carriage
 
 Require `agent_page.html`, `agent_page_layout.js`, `avatar_size.js`, `agent_page_canvas.js` and `agent_page_init.js` through the shared runtime inventory. The self-modify snapshot also requires both Views harnesses. Keep Refresh support, the avatar stylesheet and the existing PDF/Markdown assets together. Verify these from a confirmed visible foreground console.
+
+### Tlachihuani-Controller en la copia de fuentes (2026-12-29, publicado en `v2.5.0`)
+
+- `REQUIRED_SNAPSHOT_FILES` nombra los 29 archivos de `agents/tlachihuani_controller/`: el agente, `config.yaml`, sus cuatro módulos auxiliares, `knowledge/catalog.json` y las 22 guías (11 temas, en español e inglés). También nombra la herramienta de chat `tlachihuani_controller_tool.py`, la migración `0235_tlachihuani_controller.py`, `test_tlachihuani_controller_agent.py`, `check_tlachihuani_controller.py`, `scripts/tlachihuani_controller_visible.py` y `docs/tlachihuani-controller.md`.
+- Una guía es parte del programa. Sin ella Tlamatini responde de memoria y puede inventar un botón. Para un tema nuevo, agrégalo a `TOPICS` en `tlachihuani_steps.py`, escríbelo en los dos idiomas y agrega los dos archivos a `REQUIRED_SNAPSHOT_FILES`.
+- El `config.yaml` de la copia es más pequeño que el original porque la limpieza de secretos lo vuelve a escribir sin comentarios. Sus claves deben ser las mismas.
+- Comprobado el 2026-12-30: la revisión sale limpia, y en el paquete privado de la 2.5.0 los otros 28 archivos del agente en `TlamatiniSourceCode/` son idénticos a las fuentes.

@@ -3411,7 +3411,7 @@
       "aliases": [
         "parametrizer"
       ],
-      "purpose": "Lleva resultados estructurados de un agente a la configuración de otro, un segmento a la vez. Su registro de parsers sigue a todos los productores de output declarados (50 por ahora, incluido Keyboarder). Conserva los campos vacíos, revisa las conversiones numéricas y booleanas, y exige que cada mapeo configurado tenga éxito antes de escribir o iniciar el objetivo. Respalda y restaura la config del objetivo y bloquea la reproducción automática de input de mouse/teclado interrumpido hasta que se revise el estado de la aplicación. Puede enviar pasos a Tlamatini-Controller o pasar sus resultados al siguiente agente.",
+      "purpose": "Lleva resultados estructurados de un agente a la configuración de otro, un segmento a la vez. Su registro de parsers sigue a todos los productores de output declarados (60 por ahora, incluidos Keyboarder y los dos controladores). Conserva los campos vacíos, revisa las conversiones numéricas y booleanas, y exige que cada mapeo configurado tenga éxito antes de escribir o iniciar el objetivo. Respalda y restaura la config del objetivo y bloquea la reproducción automática de input de mouse/teclado interrumpido hasta que se revise el estado de la aplicación. Puede enviar pasos a Tlamatini-Controller y a Tlachihuani-Controller, o pasar sus resultados al siguiente agente.",
       "config_schema": {
         "source_agent": "str",
         "target_agent": "str",
