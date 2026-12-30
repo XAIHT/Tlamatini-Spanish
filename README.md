@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/XAIHT/Tlamatini-Spanish/releases/tag/v2.4.1"><img src="https://img.shields.io/badge/RELEASE-v2.4.1-38BDF8?style=for-the-badge&labelColor=101827" alt="Tlamatini versión de lanzamiento v2.4.1" /></a>
+  <a href="https://github.com/XAIHT/Tlamatini-Spanish/releases/tag/v2.5.0"><img src="https://img.shields.io/badge/RELEASE-v2.5.0-38BDF8?style=for-the-badge&labelColor=101827" alt="Tlamatini versión de lanzamiento v2.5.0" /></a>
   <a href="#installation"><img src="https://img.shields.io/badge/WINDOWS-10%20%7C%2011-14B8A6?style=for-the-badge&labelColor=101827" alt="Windows 10 and 11" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/OPEN%20SOURCE-MIT-E9C46A?style=for-the-badge&labelColor=101827" alt="MIT open source" /></a>
   <a href="https://discord.gg/WFQsrskgc"><img src="https://img.shields.io/badge/DISCORD-JOIN%20US-818CF8?style=for-the-badge&labelColor=101827&logo=discord&logoColor=white" alt="Join the community on Discord" /></a>
@@ -31,15 +31,15 @@
   <a href="https://xaiht.org">Sitio web</a> ·
   <a href="BookOfTlamatini.md">Guía completa</a> ·
   <a href="Tlamatini-Architecture.pdf">Atlas de arquitectura</a> ·
-  <a href="docs/changes/2026-12-27-v2.4.1.md">Novedades</a>
+  <a href="docs/changes/2026-12-29-v2.5.0.md">Novedades</a>
 </p>
 
 > > [!IMPORTANT]
 > **EL PODER COMPLETO EMPIEZA CON OLLAMA PRO.** Una **suscripción Ollama Pro o superior** activa es un prerrequisito para la experiencia completa que Tlamatini busca ofrecer. Tlamatini en sí es **gratis y de código abierto**; la suscripción de Ollama es una compra aparte que se hace directamente con [Ollama](https://ollama.com/pricing). Las ejecuciones largas de agents, los contextos grandes de proyecto, las llamadas repetidas a tools y el trabajo de visión en paralelo necesitan una capacidad de nube considerable. Pro es el nivel mínimo previsto; las cargas de trabajo más pesadas pueden necesitar más capacidad. [Entiende los requisitos →](#requirements)
 
 <p align="center">
-  <b>94 workflow agents</b> &nbsp;·&nbsp; <b>75 agentes que se invocan desde el chat</b> &nbsp;·&nbsp; <b>118 tools integrados</b><br />
-  <sub>Catálogo actual de fuentes con los seis agentes PQC: 118 tools, incluidos 75 wrappers de chat. Los servidores MCP externos activos agregan sus propios tools.</sub>
+  <b>95 workflow agents</b> &nbsp;·&nbsp; <b>76 agentes que se invocan desde el chat</b> &nbsp;·&nbsp; <b>119 tools integrados</b><br />
+  <sub>Catálogo actual de fuentes con los seis agentes PQC: 119 tools, incluidos 76 wrappers de chat. Los servidores MCP externos activos agregan sus propios tools.</sub>
 </p>
 
 <p align="center">
@@ -52,7 +52,11 @@
 </p>
 
 
-> Última versión publicada: **[v2.4.1](docs/changes/2026-12-27-v2.4.1.md)**.
+> Última versión publicada: **[v2.5.0](docs/changes/2026-12-29-v2.5.0.md)**.
+
+## v2.5.0 — Tlachihuani-Controller conoce y maneja Tlachihuani
+
+Pregúntale a Tlamatini cómo conectar tu teléfono, crear una seña o escribir una píldora de flujo. El nuevo agente Tlachihuani-Controller responde con las guías de Tlachihuani, con los nombres reales de los botones, y hace los pasos que un programa puede hacer. Funciona en el chat, en Compact mode y en tus flujos. Con Ask Execs apagado, nunca pide permiso en el chat. [Notas de la versión](docs/changes/2026-12-29-v2.5.0.md)
 
 ## v2.4.1 — Maneja su propia página en todos los modos
 
@@ -240,7 +244,7 @@ El compilador combinado anticipa el número que informará cada edición antes d
 
 ## Edita, aprende, ejecuta
 
-La versión 2.4.1 mantiene a Tlamatini cerca del trabajo mismo: **un canvas editable, una tutora que lee tu texto en vivo y terminales reales que puedes ver.**
+La versión 2.5.0 mantiene a Tlamatini cerca del trabajo mismo: **un canvas editable, una tutora que lee tu texto en vivo y terminales reales que puedes ver.**
 
 ### ✍️ Edita el archivo junto a la conversación
 
@@ -284,6 +288,16 @@ Tlamatini-Controller maneja la página del chat por ti. Escribe lo que quieres c
 
 Ves cada clic en tu pantalla. Funciona con todas las casillas desactivadas, cuando le hablas en el **modo de voz**, con **Multi-turn** activado o desactivado y en **Compact mode**, y puedes agregarlo a un flujo en el **Panel de Control Agéntico**. La [guía](docs/tlamatini-controller.md) muestra todos los pasos que entiende.
 
+### ✋ Pregúntale a Tlamatini por Tlachihuani
+
+Tlachihuani-Controller conoce [Tlachihuani](https://github.com/XAIHT/Tlachihuani) y lo maneja por ti: tu teléfono, tus señas y tus flujos. Por ejemplo:
+
+> ¿Cómo uso Tlamatini desde mi teléfono?
+>
+> Haz un gesto que cierre la ventana cuando cierro el puño.
+
+Ella te da una instrucción a la vez, con los nombres reales de los botones. Los gestos nuevos se guardan apagados, y con Ask Execs encendido te pregunta antes de ejecutar un flujo. La [guía](docs/tlachihuani-controller.md) dice todo lo que puede hacer.
+
 ### ⌨️ Mira cómo pasan los comandos con Terminater
 
 Abre **Views ▸ Terminals** para trabajar con sesiones reales de **CMD y PowerShell**. Tlamatini escribe los comandos tecla por tecla, espera el resultado y lo lee de vuelta. Puedes usar pestañas, vistas divididas o una cuadrícula, y presionar **Esc** para tomar el teclado.
@@ -299,11 +313,11 @@ segmento de enseñanza, elige qué dice y cuándo, y deja que la voz termine ant
 teclear. Los presets **Estándar** y **Aprendizaje guiado** te dan un punto de partida;
 la Vista previa te deja probar el borrador antes de guardar. [Explora la configuración →](docs/interaction-settings.md)
 
-**Versión de lanzamiento [2.4.1](docs/changes/2026-12-27-v2.4.1.md).** Torrenter permite gestionar las descargas de cada cuenta desde el chat y el panel de control agéntico. El Editor en vivo y Terminater admiten hasta 250 WPM. El actualizador distribuye el desinstalador y conserva la bóveda. Cada compilación mantiene un bloqueo sobre el entorno de Python correspondiente a sus dependencias.
+**Versión de lanzamiento [2.5.0](docs/changes/2026-12-29-v2.5.0.md).** Torrenter permite gestionar las descargas de cada cuenta desde el chat y el panel de control agéntico. El Editor en vivo y Terminater admiten hasta 250 WPM. El actualizador distribuye el desinstalador y conserva la bóveda. Cada compilación mantiene un bloqueo sobre el entorno de Python correspondiente a sus dependencias.
 
 **Desde [v1.91.0](docs/changes/2026-10-23-v1.91.0.md):** el diálogo de configuración
 compartido controla el comportamiento real del editor y de la terminal en el chat y en ambos
-paneles de control. Esta configuración está incluida en la versión de lanzamiento **2.4.1**.
+paneles de control. Esta configuración está incluida en la versión de lanzamiento **2.5.0**.
 
 **Historial de releases:** la edición en el canvas llegó con la v1.89.0; la tutoría del editor en vivo encabeza la [v1.90.0](docs/changes/2026-10-22-v1.90.0.md), junto con las terminales visibles que se presentaron en la [v1.88.0](docs/changes/2026-10-20-v1.88.0.md). El [registro de 1.97.0](docs/changes/2026-11-21-v1.97.0.md) agregó el Canvas con varios documentos, el [registro de 1.99.0](docs/changes/2026-11-30-v1.99.0.md) agregó el modo de voz, el [registro de 1.100.0](docs/changes/2026-12-01-v1.100.0.md) agregó el steering y las respuestas habladas, el [registro de 1.101.0](docs/changes/2026-12-03-v1.101.0.md) agregó hablarle encima, el [registro de 1.102.0-beta.1](docs/changes/2026-12-05-v1.102.0-beta.1.md) agregó los comandos de voz y la escucha en la tarjeta gráfica, el [registro de 1.103.0](docs/changes/2026-12-06-v1.103.0.md) agregó el botón Guiar, el [registro de 1.105.0](docs/changes/2026-12-07-v1.105.0.md) agregó el modo de voz y su avatar que se turnan y la instalación justo donde dices, y el [registro de 1.105.1](docs/changes/2026-12-09-v1.105.1.md) documenta las peticiones largas de voz. La [guía de la versión 2.0.0](docs/changes/2026-12-12-v2.0.0.md) explica la migración de herramientas. La [versión 2.1.0](docs/changes/2026-12-12-v2.1.0.md) identifica los mensajes de voz y de texto.
 
@@ -342,7 +356,7 @@ Los seis agentes se pueden configurar en el panel, enlazar con Parametrizer e in
 
 | Agentic Control Panel · `.flw` | Prompt Flow Panel · `.fpmt` |
 | :--- | :--- |
-| Acomoda **94 tipos de agent**, configura su trabajo y conéctalos en flows ejecutables. | Compón prompts, decisiones, embeddings, preguntas al usuario y operaciones ejecutables. |
+| Acomoda **95 tipos de agent**, configura su trabajo y conéctalos en flows ejecutables. | Compón prompts, decisiones, embeddings, preguntas al usuario y operaciones ejecutables. |
 | Usa **Parametrizer** para pasar el output de un agent a la configuración del siguiente. | **User Input** se detiene a esperar una respuesta real; **User Commentary** agrega notas con formato para explicar el diseño. |
 | Pídele a **FlowCreator** que convierta un objetivo en un flow que se pueda cargar en el canvas, y luego inspecciónalo y refínalo. | Guarda secuencias de prompts reutilizables, sigue su output de ejecución y cambia el tamaño de los paneles de canvas y de output por separado. |
 | Busca agents, duplica nodos ya configurados, deshaz, rehaz, haz zoom y ajusta. | Mantén notas explicativas en el canvas mientras el flow ejecutable hace el trabajo. |
@@ -408,10 +422,10 @@ Tú eliges los proyectos, los tools y los servicios involucrados. «Local-first�
 
 ### 1 · Instala Tlamatini
 
-Descarga **`Tlamatini-Spanish_Release_v2.4.1_Win11x64.zip`** y **`Tlamatini-Spanish_Release_v2.4.1_Win11x64.zip.sha256`** desde [Tlamatini en español v2.4.1 para Windows 11 x64](https://github.com/XAIHT/Tlamatini-Spanish/releases/tag/v2.4.1). Abre PowerShell en la carpeta de descargas y verifica el nombre del archivo y su huella.
+Descarga **`Tlamatini-Spanish_Release_v2.5.0_Win11x64.zip`** y **`Tlamatini-Spanish_Release_v2.5.0_Win11x64.zip.sha256`** desde [Tlamatini en español v2.5.0 para Windows 11 x64](https://github.com/XAIHT/Tlamatini-Spanish/releases/tag/v2.5.0). Abre PowerShell en la carpeta de descargas y verifica el nombre del archivo y su huella.
 
 ```powershell
-$zip = 'Tlamatini-Spanish_Release_v2.4.1_Win11x64.zip'
+$zip = 'Tlamatini-Spanish_Release_v2.5.0_Win11x64.zip'
 $sha = [Security.Cryptography.SHA256]::Create()
 $stream = [IO.File]::OpenRead((Resolve-Path -LiteralPath $zip -ErrorAction Stop).Path)
 try {
@@ -488,7 +502,7 @@ Usa **Config ▸ URLs** para los endpoints de servicios y **Config ▸ Access Ke
 
 ### 5 · Dale algo que construir
 
-Abre el **[Catálogo de prompts](docs/prompt-catalog.md)** en el chat. Hay 133 tarjetas y la primera sección es **Primeros pasos**. Una tarjeta sustituye tu borrador y activa los modos que indican sus insignias. Revisa la acción, completa los campos obligatorios `[[ … ]]` y habilita las herramientas necesarias antes de pulsar **Enviar**.
+Abre el **[Catálogo de prompts](docs/prompt-catalog.md)** en el chat. Hay 136 tarjetas y la primera sección es **Primeros pasos**. Una tarjeta sustituye tu borrador y activa los modos que indican sus insignias. Revisa la acción, completa los campos obligatorios `[[ … ]]` y habilita las herramientas necesarias antes de pulsar **Enviar**.
 
 Prueba una primera tarea con un alcance claro:
 
@@ -535,7 +549,7 @@ Elige una puerta de entrada y profundiza tanto como lo necesite tu proyecto.
 | [Registro de la versión v1.99.0](docs/changes/2026-11-30-v1.99.0.md) | Modo de voz, configuración guiada de xaiht.org y correcciones incluidas. |
 | [Registro de la versión v1.97.0](docs/changes/2026-11-21-v1.97.0.md) | Canvas con varios documentos, contexto explícito y funciones conservadas. |
 | [Registro del release v1.91.0](docs/changes/2026-10-23-v1.91.0.md) | Desarrollos recientes, inventario del código fuente y evidencia de verificación fechada. |
-| [Edición en el canvas](docs/canvas-editing.md) · [Interactor](docs/interactor.md) · [Terminater](docs/terminater.md) · [Tlamatini-Controller](docs/tlamatini-controller.md) | Edita, aprende y ejecuta con control directo. |
+| [Edición en el canvas](docs/canvas-editing.md) · [Interactor](docs/interactor.md) · [Terminater](docs/terminater.md) · [Tlamatini-Controller](docs/tlamatini-controller.md) · [Tlachihuani-Controller](docs/tlachihuani-controller.md) | Edita, aprende y ejecuta con control directo. |
 | [Configuración de Editor en vivo y Terminater](docs/interaction-settings.md) | Tecleo, enseñanza, narración, comportamiento de la terminal, presets y apariencia. |
 | [Configuración de modelos](docs/model_configuration.md) · [Voz](docs/chat-microphone-design.md) · [Modo de voz](docs/voice-mode.md) · [Uso](docs/usage-dashboard.md) | Modelos, voz, uso de nube y configuración. |
 | [Prompt Flow Panel](docs/prompting-flow-designer.md) · [Contratos de escritorio y de flow](docs/desktop-input-and-flow-contracts.md) | Los procesos visuales y las reglas detrás de su ejecución. |

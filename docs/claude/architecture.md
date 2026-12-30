@@ -8,7 +8,7 @@
 -->
 # Tlamatini — Architecture & Core Systems
 
-> Última versión publicada: **[v2.4.1](../changes/2026-12-27-v2.4.1.md)**.
+> Última versión publicada: **[v2.5.0](../changes/2026-12-29-v2.5.0.md)**.
 
 ## Modo de voz — la compuerta de sonido para peticiones largas (v1.105.1)
 
@@ -704,7 +704,7 @@ Key rules:
 
 ## Catálogo de prompts
 
-El [Catálogo de prompts](../prompt-catalog.md) parte de 135 registros `Prompt`. La vista excluye los dos ocultos y ordena los 133 restantes por categoría, rango e identificador. `tools_dialog.js` deduce los modos del texto seleccionado. La migración `0231_compact_prompt_catalog` usa `agent/prompt_catalog_v1.py` y exige una coincidencia exacta del texto anterior para conservar las ediciones locales. Mantén ambos archivos intactos para que la migración se pueda reproducir. La migración `0232_catalog_guard_corrections` aplica las correcciones de herramientas y modos solo cuando coincide el texto distribuido. Conserva `agent/prompt_catalog_v2.py` junto con la primera versión y las dos migraciones. Comprueba las rutas desde una consola en primer plano con `python/python.exe -u scripts/prompt_catalog_routes.py`.
+El [Catálogo de prompts](../prompt-catalog.md) parte de 138 registros `Prompt`. La vista excluye los dos ocultos y ordena los 136 restantes por categoría, rango e identificador. `tools_dialog.js` deduce los modos del texto seleccionado. La migración `0231_compact_prompt_catalog` usa `agent/prompt_catalog_v1.py` y exige una coincidencia exacta del texto anterior para conservar las ediciones locales. Mantén ambos archivos intactos para que la migración se pueda reproducir. La migración `0232_catalog_guard_corrections` aplica las correcciones de herramientas y modos solo cuando coincide el texto distribuido. Conserva `agent/prompt_catalog_v2.py` junto con la primera versión y las dos migraciones. Comprueba las rutas desde una consola en primer plano con `python/python.exe -u scripts/prompt_catalog_routes.py`.
 
 ## Self-Knowledge & Self-Modification (2026-05-25)
 
@@ -815,7 +815,7 @@ startup must not pass its return value to `asyncio.run`.
 - Defined in `tools.py` as synchronous `@tool` functions
 - Returned by `get_mcp_tools()` (misnamed - returns LangChain tools, NOT MCP services)
 - Only active when unified-agent chain is selected
-- El catálogo local del chat contiene **118 herramientas integradas** antes de añadir las `ext__*`. Incluye 21 herramientas directas o de módulos, 75 que ejecutan agentes, 12 de ACPX y habilidades y 10 de supervisión de MCP externos. Los seis [agentes de archivos poscuánticos](../post-quantum-agents.md) usan `chat_agent_registry.WRAPPED_CHAT_AGENT_SPECS` y el motor criptográfico local. El [conector stdio](../../TLAMATINI_MCP.md) descubre las plantillas por separado.
+- El catálogo local del chat contiene **119 herramientas integradas** antes de añadir las `ext__*`. Incluye 21 herramientas directas o de módulos, 76 que ejecutan agentes, 12 de ACPX y habilidades y 10 de supervisión de MCP externos. Los seis [agentes de archivos poscuánticos](../post-quantum-agents.md) usan `chat_agent_registry.WRAPPED_CHAT_AGENT_SPECS` y el motor criptográfico local. El [conector stdio](../../TLAMATINI_MCP.md) descubre las plantillas por separado.
 - Googler tool must run Playwright inside a `ThreadPoolExecutor` — `sync_playwright()` is incompatible with Django Channels' running event loop
 
 ---
@@ -984,7 +984,7 @@ Every chat card has a **Drop** button beside Copy (`agent_page_chat.js`). After 
 
 Mouser now resolves explicit physical, window and screenshot coordinates; Keyboarder binds Unicode/key delivery to a verified window; Shoter publishes capture geometry. `input_sent` is delivery evidence, not application success, and a failed or interrupted input segment must be observed before replay.
 
-Parametrizer derives its parser registry from current contracts and validates complete typed mappings. FlowCreator selects from all 94 installed agents and validates the generated graph before publishing; FlowHypervisor separates execution, kill and observation relationships and uses current desktop receipts/timing. GUI-Manager remains design only.
+Parametrizer derives its parser registry from current contracts and validates complete typed mappings. FlowCreator selects from all 95 installed agents and validates the generated graph before publishing; FlowHypervisor separates execution, kill and observation relationships and uses current desktop receipts/timing. GUI-Manager remains design only.
 
 See [configuration, examples and limitations](../desktop-input-and-flow-contracts.md), the [complete generated coverage inventory](../agent-coverage.md), and the [GUI-Manager design](../GUI-Manager-design.md).
 

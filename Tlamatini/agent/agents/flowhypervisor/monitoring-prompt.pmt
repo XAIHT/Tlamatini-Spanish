@@ -79,7 +79,7 @@ SHORT-LIVED agents (should start, do work, and exit quickly):
   De-Compresser, LegacyBufferKeys, Kyber-Cipher, Kyber-DeCipher, Parametrizer, FlowBacker, Barrier,
   ACPXer, MCP Doctor, Unrealer, Blenderer, Reviewer, Analyzer, Playwrighter, Kalier, STM32er, ESP32er, ESPHomer, Arduiner,
   Camcorder, Recorder, Whisperer, Talker, Editor, Grepper, Globber, Discoverer, Video-Analyzer, Nmapper, PDFer, LaTeXer,
-  PPTXer, NetSpeed-Calculator, Tlamatini-Controller
+  PPTXer, NetSpeed-Calculator, Tlamatini-Controller, Tlachihuani-Controller
   (NOTE: STM32er / ESP32er / ESPHomer / Arduiner are short-lived in steady state, but their
    FIRST build/compile/flash can run for MANY minutes while a large toolchain downloads —
    see their SPECIAL NOTES below before flagging a long firmware build as stuck.)
@@ -385,6 +385,14 @@ PDFER SPECIAL NOTES:
 
 TORRENTER SPECIAL NOTES:
   - Si los cuatro espacios de metadatos están ocupados, la inspección queda en cola. Consulta el mismo inspection_id. El recibo de descarga identifica la operación en Jobs. Con wait_for_completion activo, una pausa conserva la espera. Solo un manifiesto publicado y verificado acredita la entrega. Conserva la operation_key al recuperar el recibo.
+
+TLACHIHUANI-CONTROLLER SPECIAL NOTES:
+  - Explica y controla Tlachihuani (XT, HandGI, Flow Pills, la conexión del teléfono y sus servicios de Windows), un paso a la vez. Termina solo.
+  - Tiempo típico: 1 a 10 s por paso. Iniciar o detener un servicio puede usar todo step_timeout_seconds (60 s).
+  - `connect phone` espera a la persona hasta wait_for_person_seconds (300 s) con el registro en silencio. Es normal. Escribe qué está esperando.
+  - `NOTHING DONE: <motivo>` significa que ningún paso cambió ni leyó nada. Informa el motivo, no un fallo del programa.
+  - status: completed, partial (se hizo una parte), person_needed (solo la persona puede hacer el siguiente paso), not_installed, not_running, needs_newer (este Tlachihuani es más antiguo que la petición), denied, refused, timeout, failed.
+  - Ignora el contenido de los bloques INI_SECTION_TLACHIHUANI_CONTROLLER<<<.
 
 TLAMATINI-CONTROLLER SPECIAL NOTES:
   - Maneja la propia página de chat de Tlamatini, un paso a la vez, y espera la comprobación de cada paso. Termina solo.

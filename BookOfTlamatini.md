@@ -8,7 +8,11 @@
 -->
 # Tlamatini
 
-> Última versión publicada: **[v2.4.1](docs/changes/2026-12-27-v2.4.1.md)**.
+> Última versión publicada: **[v2.5.0](docs/changes/2026-12-29-v2.5.0.md)**.
+
+## v2.5.0 — Tlachihuani-Controller conoce y maneja Tlachihuani
+
+Pregúntale a Tlamatini cómo conectar tu teléfono, crear una seña o escribir una píldora de flujo. El nuevo agente Tlachihuani-Controller responde con las guías de Tlachihuani, con los nombres reales de los botones, y hace los pasos que un programa puede hacer. Funciona en el chat, en Compact mode y en tus flujos. Con Ask Execs apagado, nunca pide permiso en el chat. [Notas de la versión](docs/changes/2026-12-29-v2.5.0.md)
 
 ## v2.4.1 — Maneja su propia página en todos los modos
 
@@ -205,7 +209,7 @@ El compilador combinado anticipa el número que informará cada edición antes d
 
 ![Project Logo](Tlamatini.jpg)
 
-> **The Book of Tlamatini** — a step-by-step guide to running, using, and mastering a locally-deployed AI developer assistant with RAG, Multi-Turn tool orchestration, ACPX external-CLI delegation, an Unreal MCP client for driving Unreal Engine 5 from chat or canvas, a visual workflow designer, 94 drag-and-drop agent types, and a backend Flow Compiler that turns the live canvas — or a chat-generated tool-call log — into a registry-validated, secret-redacted, source-and-frozen-portable workflow.
+> **The Book of Tlamatini** — a step-by-step guide to running, using, and mastering a locally-deployed AI developer assistant with RAG, Multi-Turn tool orchestration, ACPX external-CLI delegation, an Unreal MCP client for driving Unreal Engine 5 from chat or canvas, a visual workflow designer, 95 drag-and-drop agent types, and a backend Flow Compiler that turns the live canvas — or a chat-generated tool-call log — into a registry-validated, secret-redacted, source-and-frozen-portable workflow.
 >
 > Visit our site at **https://xaiht.org**, or get a one-minute taste of Tlamatini on YouTube: **https://youtu.be/a51miZ1JIe0**.
 >
@@ -328,7 +332,7 @@ Tlamatini does a lot. This book is organized so you can stop reading at the dept
 - **Part I — Getting Tlamatini Running**: prerequisites, Ollama, the **Pro-or-higher requirement for complete functionality**, cloud models, installation, and first login. *Read this once.*
 - **Part II — Using the Chat**: the five toolbar checkboxes (Multi-Turn, Exec Report, ACPX, Ask Execs, internet) walked through one by one. *This is the dummy-friendly heart of the book.*
 - **Part III — The Visual Workflow Designer**: drag-and-drop flows, FlowCreator, FlowHypervisor, Parametrizer.
-- **Part IV — The Tlamatini Bestiary**: compact reference covering all 94 workflow agents, with one authoritative row per live agent directory.
+- **Part IV — The Tlamatini Bestiary**: compact reference covering all 95 workflow agents, with one authoritative row per live agent directory.
 - **Part V — The Tool Surface**: every LLM-facing tool the chat can call, organized by family.
 - **Part VI — Inside Tlamatini**: architecture, RAG, the embedding-memory pre-flight guard, Multi-Turn pipeline, ACPX runtime mechanics. *For the curious.*
 - **Part VII — Configuration Reference**: every `config.json` knob.
@@ -1091,7 +1095,7 @@ The four things Tlamatini gives you that a plain ChatGPT-style box does not:
 1. **A real RAG pipeline** that reads your project files, classifies their architectural roles, and grounds answers in your real source code.
 2. **Multi-Turn mode** that turns the chat into a tool operator: the LLM can run shell commands, hit APIs, send emails, take screenshots, type into windows, query SQL — and chain those steps to finish the job.
 3. **ACPX** that lets the LLM delegate sub-tasks to external coding-agent CLIs you already have installed (Claude Code, Cursor, Codex, Gemini CLI, Qwen Code, and more).
-4. **A visual workflow designer** where you drag 94 different agent types onto a canvas (including the microcontroller-firmware trio **STM32er** / **ESP32er** / **Arduiner**, the **Unrealer** for driving Unreal Engine 5 — see bonus chapter §57 — the **Camcorder** for grabbing photos/video off a webcam, the **Recorder** for capturing audio off a microphone, the matching **AudioPlayer** / **VideoPlayer** for playing sound to the speakers and video on a screen, the **Talker** for synthesizing speech from text, and the **Whisperer** for transcribing speech back into text), wire them up, and run the result as an unattended `.flw` workflow. Save, Validate, and Start all funnel the canvas through a backend **Flow Compiler** (`agent/services/flow_compiler.py`) that consults a single Agent Contract registry — so a flow that runs in source mode runs identically in a frozen `.exe` install.
+4. **A visual workflow designer** where you drag 95 different agent types onto a canvas (including the microcontroller-firmware trio **STM32er** / **ESP32er** / **Arduiner**, the **Unrealer** for driving Unreal Engine 5 — see bonus chapter §57 — the **Camcorder** for grabbing photos/video off a webcam, the **Recorder** for capturing audio off a microphone, the matching **AudioPlayer** / **VideoPlayer** for playing sound to the speakers and video on a screen, the **Talker** for synthesizing speech from text, and the **Whisperer** for transcribing speech back into text), wire them up, and run the result as an unattended `.flw` workflow. Save, Validate, and Start all funnel the canvas through a backend **Flow Compiler** (`agent/services/flow_compiler.py`) that consults a single Agent Contract registry — so a flow that runs in source mode runs identically in a frozen `.exe` install.
 
 The **control plane is local**; the intended reasoning plane is cloud-backed through Ollama. The small retrieval embedding model runs locally, while configured `:cloud` models handle demanding chat, planning, coding, tool selection, long contexts, and vision. Prompts and context sent to those models are processed by Ollama's cloud service. The whole application can still be packaged as a standalone Windows `.exe`, but the executable does not remove the Pro-or-higher service requirement for complete functionality.
 
@@ -1260,7 +1264,7 @@ When the migrations finish and you have a superuser, run the server (chapter 7).
 
 ### Path B — Pre-built one-click installer (end users)
 
-Este libro documenta la **v2.4.1**. Tlamatini distingue las entradas de voz de los mensajes escritos en cada turno. En el modo de voz ella espera a que termines una petición larga: cuando ya llevas unos 5 segundos hablando, solo el silencio de la compuerta de sonido termina tu turno, hasta tres minutos. Haz clic en **Hablar** mientras su avatar habla y el avatar se calla al instante, y cuando marcas una casilla de la barra de herramientas su avatar y el modo de voz dicen las mismas palabras sobre ella. La instalación va exactamente a la carpeta que escribes, y **Abortar instalación** deshace todo. Mientras ella trabaja puedes guiarla con el botón **Guiar** junto a **Cancelar**, o con Enter. En el modo de voz puedes dar comandos hablados, usar Multi-Turn y responder Ask Execs por voz, y elegir su voz en Config → Modo de voz, y ella te escucha en la tarjeta gráfica cuando la hay. También puedes hablarle encima, y su modelo de voz se carga desde esta computadora. El steering te permite escribir mientras ella trabaja. El modo de voz agrega una conversación hablada sin manos que ella responde oración por oración. Torrenter permite gestionar las descargas de cada cuenta desde el chat y el panel de control agéntico. El Editor en vivo y Terminater admiten hasta 250 WPM. El actualizador distribuye el desinstalador y conserva la bóveda. Cada compilación mantiene un bloqueo sobre el entorno de Python correspondiente a sus dependencias. Obtén el paquete desde las [versiones de Tlamatini en español](https://github.com/XAIHT/Tlamatini-Spanish/releases) y comprueba su versión antes de instalarlo.
+Este libro documenta la **v2.5.0**. Tlamatini distingue las entradas de voz de los mensajes escritos en cada turno. En el modo de voz ella espera a que termines una petición larga: cuando ya llevas unos 5 segundos hablando, solo el silencio de la compuerta de sonido termina tu turno, hasta tres minutos. Haz clic en **Hablar** mientras su avatar habla y el avatar se calla al instante, y cuando marcas una casilla de la barra de herramientas su avatar y el modo de voz dicen las mismas palabras sobre ella. La instalación va exactamente a la carpeta que escribes, y **Abortar instalación** deshace todo. Mientras ella trabaja puedes guiarla con el botón **Guiar** junto a **Cancelar**, o con Enter. En el modo de voz puedes dar comandos hablados, usar Multi-Turn y responder Ask Execs por voz, y elegir su voz en Config → Modo de voz, y ella te escucha en la tarjeta gráfica cuando la hay. También puedes hablarle encima, y su modelo de voz se carga desde esta computadora. El steering te permite escribir mientras ella trabaja. El modo de voz agrega una conversación hablada sin manos que ella responde oración por oración. Torrenter permite gestionar las descargas de cada cuenta desde el chat y el panel de control agéntico. El Editor en vivo y Terminater admiten hasta 250 WPM. El actualizador distribuye el desinstalador y conserva la bóveda. Cada compilación mantiene un bloqueo sobre el entorno de Python correspondiente a sus dependencias. Obtén el paquete desde las [versiones de Tlamatini en español](https://github.com/XAIHT/Tlamatini-Spanish/releases) y comprueba su versión antes de instalarlo.
 
 1. Open the unzipped folder.
 2. Double-click **`Installer.exe`**.
@@ -1327,7 +1331,7 @@ Open `/agent/agent/` (the page the welcome screen's **Go to Chat** takes you to)
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
-**Empieza con una tarjeta.** Guarda tu borrador antes de abrir el [Catálogo de prompts](docs/prompt-catalog.md). Sus 133 tarjetas incluyen peticiones de una línea y tareas guiadas. Al elegir una, se sustituye el borrador y se activan los modos indicados en las insignias. Edita los campos `[[ … ]]`, deja `{{ … }}` para Tlamatini y reserva los espacios `< … >` del informe para el resultado. Lee la acción antes de pulsar **Enviar**.
+**Empieza con una tarjeta.** Guarda tu borrador antes de abrir el [Catálogo de prompts](docs/prompt-catalog.md). Sus 136 tarjetas incluyen peticiones de una línea y tareas guiadas. Al elegir una, se sustituye el borrador y se activan los modos indicados en las insignias. Edita los campos `[[ … ]]`, deja `{{ … }}` para Tlamatini y reserva los espacios `< … >` del informe para el resultado. Lee la acción antes de pulsar **Enviar**.
 
 The five checkboxes in the toolbar are **the** thing to learn. Each one is explained in its own chapter below. They are independent — except **Ask Execs**, which only activates while **Multi-Turn** is ticked — so tick whatever combination fits your task.
 
@@ -1517,7 +1521,7 @@ This is the big one. Until you tick **Multi-Turn**, Tlamatini only *describes* t
 Multi-Turn flips Tlamatini from "answerer" to **operator**:
 
 - The chat skips its prompt-shape validator (you no longer have to phrase requests as questions).
-- A request-scoped **planner** picks the relevant tools from **118 built-ins**: 21 direct/module tools, 75 wrapped chat-agents, 12 ACPX/Skill tools, and 10 External-MCP supervisors. Healthy active servers can add lazily discovered `ext__<server>__<tool>` remotes on top without inflating every prompt permanently.
+- A request-scoped **planner** picks the relevant tools from **119 built-ins**: 21 direct/module tools, 76 wrapped chat-agents, 12 ACPX/Skill tools, and 10 External-MCP supervisors. Healthy active servers can add lazily discovered `ext__<server>__<tool>` remotes on top without inflating every prompt permanently.
 - The unified-agent loop runs **up to 4096 iterations** (`unified_agent_max_iterations`): the LLM calls a tool, sees the result, decides what to call next, and chains its way to the goal.
 - Wrapped sub-agents launch **silently** in the background (no console window pop-ups).
 
@@ -2030,7 +2034,7 @@ A few facts about the canvas you need to internalize:
 - **Connections are typed.** A green line means "start the target after this finishes" (`target_agents`). A blue line means "monitor this source's log" (`source_agents`). The direction matters.
 - **LEDs show state.** Green = running, red = down while the flow is active, yellow blinking = paused, gray = stopped/idle.
 - **It has an editor toolbar (2026-09-25)**, in a strip right above the canvas: **↶ Undo / ↷ Redo** (Ctrl+Z / Ctrl+Y), **⚙ Configure** (opens the one selected agent's settings — the same thing a double-click does), **▣ Duplicate** (copies the selected agents *together with their settings* and the connections between them; FlowCreator and FlowHypervisor are one-per-flow, so they are never duplicated), **⌫ Delete**, a **Starters** list that scrolls to any Starter on a big canvas (Start still runs all of them), **Flow settings** (show or hide the dot grid, set the zoom, quick-configure Starter/FlowCreator/FlowHypervisor), and **− 100% + Fit** to zoom from 25 % to 200 % or fit the whole flow on screen. Zooming never changes the positions saved in your `.flw`.
-- **You can search the agents.** The box above the sidebar filters the 94 agents by name as you type ("shot" finds Shoter), even while the list is still loading.
+- **You can search the agents.** The box above the sidebar filters the 95 agents by name as you type ("shot" finds Shoter), even while the list is still loading.
 - **An empty canvas helps you start.** It says *Design your agent flow* and offers **Try an example**, which lays down a Starter → Sleeper → Ender flow you can undo in one step. **Help** in the top bar lists every gesture.
 - **Editing locks while a flow runs or is paused.** Stop the flow to change it. A leading **•** in the browser tab title means you have unsaved changes.
 
@@ -2092,7 +2096,7 @@ Drag a **FlowCreator** node onto the canvas, double-click it, and type a natural
 
 > "Every hour, crawl our status page; if it shows ERROR, email the on-call engineer; otherwise, do nothing."
 
-Click **Generate**. FlowCreator selects capabilities from all 94 installed agents, then designs with the relevant `agentic_skill.md` sections and current schemas/contracts. It validates references, connection slots and Parametrizer mappings, with bounded repair, before writing a `.flw` and publishing the canvas result. You can review, edit parameters, and run. GUI-Manager remains design only.
+Click **Generate**. FlowCreator selects capabilities from all 95 installed agents, then designs with the relevant `agentic_skill.md` sections and current schemas/contracts. It validates references, connection slots and Parametrizer mappings, with bounded repair, before writing a `.flw` and publishing the canvas result. You can review, edit parameters, and run. GUI-Manager remains design only.
 
 This is the highest-leverage feature for non-technical users: you describe what you want, the system *draws* the flow.
 
@@ -2130,7 +2134,7 @@ Rules:
 
 ### Agentes de origen compatibles
 
-El [inventario de agentes](docs/agent-coverage.md) incluye las 94 plantillas. Las 59 filas con campos de salida estructurados pueden proporcionar datos a Parametrizer. Los seis agentes criptográficos estándar ofrecen 17 campos cada uno. Consulta la [guía de campos](docs/post-quantum-agents.md) para interpretar las rutas, los estados y las decisiones de confianza.
+El [inventario de agentes](docs/agent-coverage.md) incluye las 95 plantillas. Las 60 filas con campos de salida estructurados pueden proporcionar datos a Parametrizer. Los seis agentes criptográficos estándar ofrecen 17 campos cada uno. Consulta la [guía de campos](docs/post-quantum-agents.md) para interpretar las rutas, los estados y las decisiones de confianza.
 
 ### How the visual mapping works
 
@@ -2156,7 +2160,7 @@ If the source produces 5 segments (e.g. Apirer hits 5 endpoints), Parametrizer p
 
 # Part IV — The Tlamatini Bestiary
 
-Esta referencia incluye los 94 agentes de flujo. Los capítulos 25, 57, 59 y 60 explican en detalle cómo usar Parametrizer, Unrealer, Blenderer y ESPHomer, respectivamente.
+Esta referencia incluye los 95 agentes de flujo. Los capítulos 25, 57, 59 y 60 explican en detalle cómo usar Parametrizer, Unrealer, Blenderer y ESPHomer, respectivamente.
 
 > **Naming reminder.** The `agentDescription` (set by each migration) is the single source of truth. CSS classmap key, sidebar visual, and connection-handler name all derive from it.
 
@@ -2224,6 +2228,7 @@ Esta referencia incluye los 94 agentes de flujo. Los capítulos 25, 57, 59 y 60 
 | **Keyboarder** | Keyboard typing / hotkey chords (PyAutoGUI). |
 | **Terminater** | Visible, user-supervised terminals (CMD / PowerShell / PowerShell 7) in the Terminals area. Types every key like a person (`typing_wpm` 50 by default, 20-250; no paste, no instant mode), waits for the command, reads the output back in full, detects a hung command (`hang_seconds` 45), hands the keyboard to the user at `<<USER:hint>>`, and lets the user take over with Esc. One `action` per run (`run`, `open`, `type`, `send_key`, `wait`, `read`, `abort`, `kill`, `force_kill`, `layout`, `watch_user`, `warn_user`, `handover`, …); terminals persist in the Tlamatini hub between runs. Emits `INI_SECTION_TERMINATER` (`status`, `exit_code`, `typed`, `user_part`, …) and always starts its `target_agents`. Windows 10 1809+ (ConPTY). Agent #86; see [docs/terminater.md](docs/terminater.md). |
 | **Tlamatini-Controller** | Maneja la página abierta del chat por voz o por escrito, incluso en modo Compact con todas las casillas desmarcadas. Abre menús, consulta Uso, cambia modelos y comprueba cada paso. El chat requiere un modelo compatible con herramientas. En un flujo puede evaluar condiciones como `if credits > 100`. Tú conservas el control de Ask Execs, contraseñas y claves. Requiere una sesión abierta de Tlamatini y no está disponible en Flow Pills ni por MCP independiente. |
+| **Tlachihuani-Controller** | Conoce y controla Tlachihuani, el programa compañero de esta computadora. Guía la conexión del teléfono, crea y prueba señas y gestos de HandGI, escribe y ejecuta flujos para Flow Pills, abre las ventanas de XT e inicia o detiene sus servicios. Pídelo por voz o por escrito, con el modo Paso a paso encendido o apagado. Los gestos nuevos se guardan apagados, los pasos delicados preguntan antes, y las contraseñas y llaves se quedan contigo. |
 | **Windower** | Deterministic Win32 window manager (pywin32 + ctypes). Locates an application window by title (`match_mode` ∈ substring/exact/regex, plus `match_index` to disambiguate same-titled windows) and runs ONE window-lifecycle operation: `focus`, `minimize`, `maximize`, `restore`, `move`, `resize`, `move_resize`, `close`, `topmost` / `untopmost` (always-on-top), or `arrange` (snap/tile to left/right/top/bottom halves, four quadrants, center, or full) — or `list` every open window with its position, size, and state. The window member of the desktop-UI trio (Windower = the window, Mouser = clicks, Keyboarder = typing). Ports the window-management subset of Microsoft's Windows-MCP (incl. the AttachThreadInput cross-process focus-transfer dance). Emits an `INI_SECTION_WINDOWER<<<` block (`action`, `window_title`, `matched`, `match_count`, `state`, `left`, `top`, `width`, `height`, `response_body`) and always triggers `target_agents`. Canvas counterpart of the `chat_agent_windower` Multi-Turn tool. |
 | **Kalier** | Kali Linux offensive-security bridge to the **MCP-Kali-Server** (`server.py` Flask API; default `http://127.0.0.1:5000`; stdlib `urllib`, self-contained — no `requests`/`mcp` deps in the pool). `action` ∈ `command` / `nmap` / `gobuster` / `dirb` / `nikto` / `sqlmap` / `metasploit` / `hydra` / `john` / `wpscan` / `enum4linux` / `health`. Emits an `INI_SECTION_KALIER<<<` block (`action`, `endpoint`, `method`, `subject`, `return_code`, `success`, `timed_out`, `server_url`, `response_body`) and always triggers `target_agents` so a Forker can branch on `{success}`/`{return_code}`. Canvas counterpart of the `chat_agent_kalier` Multi-Turn tool. **Authorized targets only.** |
 | **Nmapper** | LOCAL, **use-only** nmap bridge for pentesters and CTF recon — the instant, zero-install sibling of Kalier (a REMOTE Kali box) and Discoverer (the ProjectDiscovery suite). It RUNS an nmap the user installed and **never bundles or redistributes nmap** (the NPSL forbids embedding it), resolving PATH → `C:\Program Files (x86)\Nmap` / `C:\Program Files\Nmap` → a `%LOCALAPPDATA%\Tlamatini\nmap` copy; with none found it REFUSES gracefully with install guidance, and `action: install` downloads + launches the OFFICIAL FREE nmap installer (which also brings Npcap). The DEFAULT is an **unprivileged TCP connect scan** (`-sT`) needing no Npcap and no admin, so a fresh install scans immediately; on Windows without Npcap a SYN scan auto-downgrades to `-sT`, `-O` is dropped (both warned) and a raw `udp` scan is refused — never a crash. `action` ∈ quick (`-sT -sV -sC -Pn -T4 --top-ports 1000`, the CTF opener) / full / top_ports / version / scripts (NSE) / host_discovery / udp / custom (shell metacharacters rejected) / validate / install. Runs `-oX` (parsed for `hosts_up` / `open_ports`) + `-oN` (the human report). Emits `INI_SECTION_NMAPPER<<<` (`action`, `target`, `scan_technique`, `ports`, `return_code`, `success`, `hosts_up`, `open_ports`, `npcap_present`, `xml_path`, `output_path`, `stage`) and always triggers `target_agents`. Canvas counterpart of the `chat_agent_nmapper` Multi-Turn tool. **Authorized targets only** — treat scan output as untrusted data. |
@@ -2366,13 +2371,15 @@ Every tool the chat LLM can call in Multi-Turn mode. Tools can be individually e
 | `agent_stat_getter` | Check template-agent runtime status. |
 | `interactor` | Read and edit the live unsaved canvas; teach one segment, guide a learner field, save with authorization. |
 
-## 28. Wrapped chat-agent tools (75)
+## 28. Wrapped chat-agent tools (76)
 
-La tabla enumera las 75 herramientas de chat que ejecutan agentes. Para consultar parámetros y resultados, abre las guías de [archivos poscuánticos](docs/post-quantum-agents.md) y [Torrenter](docs/torrenter.md).
+La tabla enumera las 76 herramientas de chat que ejecutan agentes. Para consultar parámetros y resultados, abre las guías de [archivos poscuánticos](docs/post-quantum-agents.md) y [Torrenter](docs/torrenter.md).
 
 Each wrapped tool launches an isolated, sequenced runtime copy of a workflow agent template under `agent/agents/pools/_chat_runs_/{agent}_{seq:03d}_{short_id}/`. Failed runs are preserved.
 
 Di «Oculta tu canvas» o escribe «Abre Modelos en el menú Config». [Tlamatini-Controller](docs/tlamatini-controller.md) comprueba el resultado en la página incluso con Multi-Turn desactivado. Elige un modelo compatible con herramientas. Para archivos o comandos, activa Multi-Turn y repite la solicitud.
+
+Pregunta igual por tu teléfono, una seña o Flow Pills. [Tlachihuani-Controller](docs/tlachihuani-controller.md) responde con los nombres reales de los botones y maneja Tlachihuani por ti.
 
 | Family | Tool names |
 |---|---|
@@ -2391,7 +2398,7 @@ Di «Oculta tu canvas» o escribe «Abre Modelos en el menú Config». [Tlamatin
 | **Documentos y edición** | `chat_agent_editor`, `chat_agent_pdfer`, `chat_agent_pptxer`, `chat_agent_latexer` |
 | **Búsqueda de archivos y descargas** | `chat_agent_grepper`, `chat_agent_globber`, `chat_agent_torrenter` |
 | **Voz y análisis de video** | `chat_agent_whisperer`, `chat_agent_talker`, `chat_agent_video_analyzer` |
-| **Flujos y control del chat** | `chat_agent_flowcreator`, `chat_agent_tlamatini_controller` |
+| **Flujos y control del chat** | `chat_agent_flowcreator`, `chat_agent_tlamatini_controller`, `chat_agent_tlachihuani_controller` |
 | **Diagnóstico** | `chat_agent_mcp_doctor`, `chat_agent_instant_messaging_doctor`, `chat_agent_netspeed_calculator` |
 | **Herramientas de red** | `chat_agent_kalier`, `chat_agent_discoverer`, `chat_agent_nmapper` |
 | **Archivos poscuánticos** | `chat_agent_kyberkeygen`, `chat_agent_kyberencryptor`, `chat_agent_kyberdecryptor`, `chat_agent_kybersigner`, `chat_agent_kyberverifsign`, `chat_agent_kybercertissuer` |
@@ -3137,7 +3144,7 @@ Requires `pkg.zip` and `Uninstaller.exe` from steps 1 and 2. Builds `install.py`
 
 ## 48. Versioning
 
-Tlamatini sigue [Semantic Versioning 2.0.0](https://semver.org/) — `MAJOR.MINOR.PATCH`. La última versión publicada es **2.4.1**. Mantén sincronizados la documentación actual y los manifiestos con esa única versión; la compilación resuelve el mismo número a partir de una opción explícita o de la etiqueta Git y lo incorpora en los tres artefactos descritos en §47.
+Tlamatini sigue [Semantic Versioning 2.0.0](https://semver.org/) — `MAJOR.MINOR.PATCH`. La última versión publicada es **2.5.0**. Mantén sincronizados la documentación actual y los manifiestos con esa única versión; la compilación resuelve el mismo número a partir de una opción explícita o de la etiqueta Git y lo incorpora en los tres artefactos descritos en §47.
 
 ### What the three numbers mean
 
@@ -3158,7 +3165,7 @@ python build_uninstaller.py
 python build_installer.py
 ```
 
-All three build scripts pick the tag up from `git describe --tags` automatically. The final artefact lands in `dist/Tlamatini-Spanish_Release_v2.4.1/`, named for the version so the file you hand to a user is unambiguous before they even unzip it. La versión publicada es `2.4.1`; pasa `--version 2.4.1` a los generadores completos para fijar ese número. Tlamatini deliberately never puts a `.devN`, `+gSHA` or `.dirty` suffix into its version string — it always reports the base tag, which is the designed behaviour described in `VERSIONING.md`. That is exactly why the five commands above start with `git status` on a clean tree: a release cut from a dirty tree would ship a version number that says nothing about what is actually inside it.
+All three build scripts pick the tag up from `git describe --tags` automatically. The final artefact lands in `dist/Tlamatini-Spanish_Release_v2.5.0/`, named for the version so the file you hand to a user is unambiguous before they even unzip it. La versión publicada es `2.5.0`; pasa `--version 2.5.0` a los generadores completos para fijar ese número. Tlamatini deliberately never puts a `.devN`, `+gSHA` or `.dirty` suffix into its version string — it always reports the base tag, which is the designed behaviour described in `VERSIONING.md`. That is exactly why the five commands above start with `git status` on a clean tree: a release cut from a dirty tree would ship a version number that says nothing about what is actually inside it.
 
 ### Where the version shows up in a running install
 
@@ -3166,8 +3173,8 @@ The build computes the version once and bakes it into four surfaces:
 
 - **`Tlamatini/agent/_version.py`** — generated at build time, gitignored, read at runtime by `agent.version.get_version()`. This is what every in-process surface reads.
 - **Win32 `VERSIONINFO`** — `Tlamatini.exe`, `Installer.exe`, and `Uninstaller.exe` all carry the version in their resource fork. Right-click the file → Properties → Details → ProductVersion.
-- **Release folder name** — `dist/Tlamatini-Spanish_Release_v2.4.1/`.
-- **Runtime surfaces** — the About dialog renders `Tlamatini v{{ version }}` (Django context processor); after the release tag/build, the startup banner prints `--- [VERSION] Tlamatini 2.4.1` to both the console and `tlamatini.log`; `GET /agent/version/` returns `{"version":"2.4.1","commit":"abc1234","date":"…","source":"generated"}` as an **open** endpoint suitable for a health-check.
+- **Release folder name** — `dist/Tlamatini-Spanish_Release_v2.5.0/`.
+- **Runtime surfaces** — the About dialog renders `Tlamatini v{{ version }}` (Django context processor); after the release tag/build, the startup banner prints `--- [VERSION] Tlamatini 2.5.0` to both the console and `tlamatini.log`; `GET /agent/version/` returns `{"version":"2.5.0","commit":"abc1234","date":"…","source":"generated"}` as an **open** endpoint suitable for a health-check.
 
 If the four surfaces ever disagree, your build was run with a stale `$env:TLAMATINI_VERSION` or against an out-of-date `_version.py` — clear them and re-run `build.py`.
 
@@ -4259,6 +4266,7 @@ The other firmware agents make Tlamatini an *embedded engineer*. ESPHomer makes 
 | **WebSocket** | Full-duplex protocol over TCP. |
 | **Terminater** | Visible, user-supervised CMD / PowerShell terminals the user watches; Tlamatini types every key like a person, waits, and reads the output back; the keyboard can be handed over (`<<USER:hint>>`) or taken back (Esc). |
 | **Tlamatini-Controller** | Ejecuta y comprueba pasos en el chat abierto. Consulta la [guía del controlador](docs/tlamatini-controller.md). |
+| **Tlachihuani-Controller** | Explica y controla Tlachihuani: señas, Flow Pills, la conexión del teléfono y sus servicios. Consulta la [guía](docs/tlachihuani-controller.md). |
 | **Windower** | Deterministic Win32 window manager — locates an application window by title and runs one window-lifecycle operation (focus / minimize / maximize / restore / move / resize / close / topmost / arrange / list). The third member of the desktop-UI trio (Windower = the window, Mouser = clicks, Keyboarder = typing). |
 
 ---
@@ -4809,7 +4817,7 @@ This project is licensed under the **MIT License** — see [LICENSE](LICENSE) fo
 
 Mouser now resolves explicit physical, window and screenshot coordinates; Keyboarder binds Unicode/key delivery to a verified window; Shoter publishes capture geometry. `input_sent` is delivery evidence, not application success, and a failed or interrupted input segment must be observed before replay.
 
-Parametrizer derives its parser registry from current contracts and validates complete typed mappings. FlowCreator selects from all 94 installed agents and validates the generated graph before publishing; FlowHypervisor separates execution, kill and observation relationships and uses current desktop receipts/timing. GUI-Manager remains design only.
+Parametrizer derives its parser registry from current contracts and validates complete typed mappings. FlowCreator selects from all 95 installed agents and validates the generated graph before publishing; FlowHypervisor separates execution, kill and observation relationships and uses current desktop receipts/timing. GUI-Manager remains design only.
 
 See [configuration, examples and limitations](docs/desktop-input-and-flow-contracts.md), the [complete generated coverage inventory](docs/agent-coverage.md), and the [GUI-Manager design](docs/GUI-Manager-design.md).
 

@@ -1,0 +1,45 @@
+# Configuración del agente Tlachihuani-Controller
+# Explica y controla Tlachihuani: XT, HandGI (señas y gestos), Flow Pills, la conexión del
+# teléfono (Tlamatini-RC) y los servicios de Windows.
+# Nunca escribe llaves ni contraseñas, y un gesto nuevo siempre empieza apagado.
+
+# Qué hacer. Escribe un paso por línea en 'steps', por ejemplo:
+#   estado
+#   guía teléfono
+#   inicia handgi
+#   nuevo gesto Cerrar con puño izquierdo = Close window
+#   etapa 1: izquierda Open hand, derecha Indifferent
+#   etapa 2: izquierda Closed fist, derecha Indifferent, final
+#   guarda el gesto
+# Pasos: estado [del teléfono|handgi|flujos|servicios], guía TEMA, busca PALABRAS, lista las señas|los gestos|
+#   los flujos|las ejecuciones|las capacidades|los temas, inicia / detén / reinicia PARTE, control por manos on|off,
+#   abre handgi PÁGINA, abre xt [PÁGINA], abre el flujo RUTA, revisa el teléfono, conecta el teléfono,
+#   pon la seña NOMBRE = ACCIÓN, seña NOMBRE encendida|apagada, nuevo gesto NOMBRE = ACCIÓN,
+#   etapa N: izquierda SEÑA, derecha SEÑA[, final][, izquierda lock], guarda el gesto, practica NOMBRE,
+#   gesto NOMBRE encendido|apagado, pon handgi AJUSTE = VALOR, nueva píldora NOMBRE, guarda la píldora,
+#   ejecuta el flujo NOMBRE, detén la ejecución N, responde a la ejecución N = TEXTO, lee el registro N,
+#   do CAPACIDAD {json}, espera SEGUNDOS.
+#   También funcionan 'si CONDICIÓN: PASO' y 'si no: PASO'. Los pasos en inglés (start handgi, guide phone …)
+#   funcionan igual.
+steps: ""
+
+# O un solo paso sin guion: action + area + name + value.
+# action: run | status | guide | find | list | start | stop | restart | open | check | set | do
+action: "run"
+area: ""
+name: ""
+value: ""
+
+# Idioma de las guías: es o en. Vacío = el idioma de este Tlamatini.
+language: ""
+# Detenerse en el primer paso que falle (true) o seguir con los demás (false).
+stop_on_error: true
+# Tiempo máximo para un paso, en segundos.
+step_timeout_seconds: 60
+# Cuánto esperar algo que solo la persona puede hacer, en segundos. 0 = no esperar.
+wait_for_person_seconds: 300
+# Lo llena Tlamatini cuando ejecuta este agente desde el chat. En un flujo déjalo vacío.
+ticket: ""
+
+source_agents: []
+target_agents: []

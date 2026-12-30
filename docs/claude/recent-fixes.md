@@ -8,7 +8,21 @@
 -->
 # Tlamatini — Recent Fixes / Gotchas (archived fix log)
 
-> Última versión publicada: **[v2.4.1](../changes/2026-12-27-v2.4.1.md)**.
+> Última versión publicada: **[v2.5.0](../changes/2026-12-29-v2.5.0.md)**.
+
+## 2026-12-29 — Tlachihuani-Controller conoce y maneja Tlachihuani (v2.5.0)
+
+Agente y herramienta de chat nuevos que explican y controlan Tlachihuani: la conexión del teléfono, las señas y gestos, Flow Pills, XT y los servicios. Antes Tlamatini respondía estas preguntas de memoria e inventaba botones.
+
+**Conserva estas reglas:**
+
+1. `tlachihuani_controller_tool.py` es la única definición de un mensaje sobre Tlachihuani. En Compact mode se une solo a esas peticiones.
+2. La casilla Ask Execs decide si pregunta. Encendida, la herramienta muestra Permitir y Denegar solo para sus pasos delicados (`exec_permission.ask_if_enabled`). Apagada, no pregunta nada. La primera versión preguntaba también con la casilla apagada, y Angela pidió corregirlo el 29 de diciembre de 2026. Una petición que se cortó antes de su respuesta queda marcada como terminada (`mcp_agent.build_request_messages`), así que el mensaje siguiente nunca la ejecuta.
+3. Una llave de computadora se rechaza antes que cualquier otra revisión, para que ningún mensaje de error la repita.
+4. Las respuestas salen de las guías de `knowledge/`. Una guía nombra solo botones que existen.
+5. **Parametrizer, en los dos sentidos.** El texto de otro agente nunca se convierte en un paso. Con una sola `action`, un salto de línea o un `;` en `area`, `name` o `value` iniciaba un segundo paso, así que `pasa la página` seguido de `detén los servicios` habría detenido los servicios (`tlachihuani_steps.plan`, corregido antes de publicar). `ParametrizerTests` cubre los dos sentidos, el diálogo de asignación y las llaves rechazadas. Dale a cada agente nuevo que recibe pasos la misma clase de pruebas.
+
+Pruebas: `test_tlachihuani_controller_agent`, `check_tlachihuani_controller` y la visible `scripts/tlachihuani_controller_visible.py`.
 
 ## 2026-12-27 — Maneja su propia página en todos los modos (v2.4.1)
 
@@ -43,6 +57,10 @@ Agente y herramienta de chat nuevos que manejan la propia página del chat de Tl
 Comprobaciones: `agent/test_tlamatini_controller_agent.py`, `python manage.py check_tlamatini_controller` (también se ejecuta dentro de cada compilación) y `scripts/tlamatini_controller_visible.py` en un Chrome visible.
 
 **Con Parametrizer (el mismo día).** Un texto de otro agente podía convertirse en pasos adicionales (un salto de línea o un `;`), un marcador podía sobrescribir una `{{variable}}` del propio agente, `model` incluía también el nombre del campo y un texto de la página con una marca de sección cortaba el resultado. Ahora `parametrizer.controller_text()` envía ese texto como `{{~base64url}}`, y `controller_steps.substitute()` lo vuelve a leer como texto; `_apply_controller_marker()` respeta las `{{variables}}`; `plain()` y `_OnlyMySections` mantienen las marcas de sección fuera del registro. Un marcador solo en su línea es la única forma de insertar pasos completos. El diálogo de asignación no ofrece `ticket` ni `{{variables}}`. Los demás agentes de destino conservan sus reglas. Para todos los agentes de origen, `\r\r\n` en un registro de Windows ahora cuenta como un solo salto de línea; antes, cada salto de línea de un archivo de Windows salía dos veces. El controlador también espera hasta 15 s a una opción de menú que sigue desactivada, como Uso justo después de cargar la página. Pruebas: `ParametrizerTests` en `agent/test_tlamatini_controller_agent.py`.
+
+## v2.5.0 — Tlachihuani-Controller conoce y maneja Tlachihuani
+
+Pregúntale a Tlamatini cómo conectar tu teléfono, crear una seña o escribir una píldora de flujo. El nuevo agente Tlachihuani-Controller responde con las guías de Tlachihuani, con los nombres reales de los botones, y hace los pasos que un programa puede hacer. Funciona en el chat, en Compact mode y en tus flujos. Con Ask Execs apagado, nunca pide permiso en el chat. [Notas de la versión](../changes/2026-12-29-v2.5.0.md)
 
 ## v2.4.1 — Maneja su propia página en todos los modos
 

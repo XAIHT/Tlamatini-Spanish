@@ -1,6 +1,6 @@
 # The Avatar — from a 150 ms metronome to a talking head
 
-> Última versión publicada: **[v2.4.1](docs/changes/2026-12-27-v2.4.1.md)**.
+> Última versión publicada: **[v2.5.0](docs/changes/2026-12-29-v2.5.0.md)**.
 
 
 **Date:** 2026-09-11 · **Baseline:** v1.51.5 · **Author of Tlamatini:** Angela López Mendoza

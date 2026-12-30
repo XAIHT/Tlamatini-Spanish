@@ -1828,6 +1828,15 @@ function _mapToolArgsToAgentConfig(canonicalName, rawArgs, _toolName) {
         if (pairs.stop_on_error !== undefined && pairs.stop_on_error !== '') {
             config.stop_on_error = String(pairs.stop_on_error).toLowerCase() === 'true';
         }
+    } else if (lower === 'tlachihuani-controller') {
+        // Typed tool. What the user approved in THIS chat (the ticket) is never saved: in a flow,
+        // Tlachihuani itself asks before a delicate step.
+        set('steps', Array.isArray(pairs.steps) ? pairs.steps.join('\n') : pairs.steps);
+        set('language', pairs.language);
+        if (config.steps) config.action = 'run';
+        if (pairs.stop_on_error !== undefined && pairs.stop_on_error !== '') {
+            config.stop_on_error = String(pairs.stop_on_error).toLowerCase() === 'true';
+        }
     } else if (lower === 'terminater') {
         // The chat tool takes TYPED arguments (one per setting), so every key arrives as its own
         // direct arg. A terminal ID ("t2") belongs to ONE live session: in a saved flow it would
@@ -2495,6 +2504,7 @@ function _agentPurpose(canonicalName) {
         'Torrenter': 'Administra descargas persistentes con el perfil de Tlachihuani Jobs de la cuenta activa',
         'Terminater': 'Terminales visibles de CMD/PowerShell, escritas como lo haría una persona, con traspaso al usuario',
         'Tlamatini-Controller': 'Maneja la página de chat de Tlamatini: casillas, menús, ajustes y modelos',
+        'Tlachihuani-Controller': 'Explica y controla Tlachihuani: señas y gestos, Flow Pills, la conexión del teléfono y sus servicios',
         'Prompter': 'Ejecución de prompts en el LLM',
         'Summarizer': 'Resumen de textos con LLM',
         'File-Creator': 'Crea archivos con el contenido indicado',

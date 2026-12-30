@@ -15,7 +15,7 @@ metadata:
 ═══════════════════════════════════════════════════════════════════
 -->
 
-> Última versión publicada: **[v2.4.1](../../docs/changes/2026-12-27-v2.4.1.md)**.
+> Última versión publicada: **[v2.5.0](../../docs/changes/2026-12-29-v2.5.0.md)**.
 
 
 2026-06-05: Built a new **Claude Code skill** `tlamatini-daily-chat-test` at

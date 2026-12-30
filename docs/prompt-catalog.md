@@ -1,7 +1,7 @@
 <!-- Tlamatini Author Banner — Created by Angela López Mendoza · @angelahack1 -->
 # Catálogo de prompts
 
-El título de cada tarjeta indica la tarea. Una instalación nueva muestra **133 tarjetas en 14 secciones**. El catálogo empieza con **Primeros pasos**.
+El título de cada tarjeta indica la tarea. Una instalación nueva muestra **136 tarjetas en 14 secciones**. El catálogo empieza con **Primeros pasos**.
 
 ## Prueba una tarjeta
 
@@ -22,7 +22,7 @@ Si la tarjeta pide `[[ carpeta ]]` y necesitas un informe de tus facturas, susti
 
 ## Mantenimiento del catálogo
 
-- Una base nueva contiene 135 registros iniciales, con 133 tarjetas visibles. Los identificadores 121 y 122 siguen ocultos. Los números 90 a 93 se retiraron. Agrega las tarjetas en `max(idPrompt) + 1`. Usa `sort_rank` para ubicarlas, con 10 para el asistente inicial y 0 al final.
+- Una base nueva contiene 138 registros iniciales, con 136 tarjetas visibles. Los identificadores 121 y 122 siguen ocultos. Los números 90 a 93 se retiraron. Agrega las tarjetas en `max(idPrompt) + 1`. Usa `sort_rank` para ubicarlas, con 10 para el asistente inicial y 0 al final.
 - Redacta las peticiones directas en pocas palabras. Para una tarea larga, usa un título claro, coloca los datos al principio, indica qué hacer si falta alguno y concreta la acción y la respuesta esperada. Conserva los nombres exactos de las herramientas, los límites de ejecución, las confirmaciones y las condiciones de parada.
 - La [migración 0231](../Tlamatini/agent/migrations/0231_compact_prompt_catalog.py) actualiza el texto que coincide con el original distribuido. Conserva las ediciones locales, los identificadores, las categorías, el orden y la visibilidad. La [prueba del catálogo](../Tlamatini/agent/test_compact_prompt_catalog.py) evalúa los ejemplos por separado de la ejecución de herramientas.
 - Desde una consola en primer plano, ejecuta `python/python.exe -u scripts/prompt_catalog_visible.py` en la raíz del repositorio. El [lanzador de Python](../scripts/prompt_catalog_visible.py) usa una base aislada de Django y abre Chrome visible con Playwright de forma predeterminada. El alias opcional `--browser` ejecuta la misma prueba.

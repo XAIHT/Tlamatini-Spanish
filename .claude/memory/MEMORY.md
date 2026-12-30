@@ -1,5 +1,9 @@
 <!-- THE USER IS ANGELA, A WOMAN — always address her by name. -->
-> Última versión publicada: **[v2.4.1](../../docs/changes/2026-12-27-v2.4.1.md)**.
+> Última versión publicada: **[v2.5.0](../../docs/changes/2026-12-29-v2.5.0.md)**.
+
+## v2.5.0 — Tlachihuani-Controller conoce y maneja Tlachihuani
+
+Pregúntale a Tlamatini cómo conectar tu teléfono, crear una seña o escribir una píldora de flujo. El nuevo agente Tlachihuani-Controller responde con las guías de Tlachihuani, con los nombres reales de los botones, y hace los pasos que un programa puede hacer. Funciona en el chat, en Compact mode y en tus flujos. Con Ask Execs apagado, nunca pide permiso en el chat. [Notas de la versión](../../docs/changes/2026-12-29-v2.5.0.md)
 
 ## v2.4.1 — Maneja su propia página en todos los modos
 

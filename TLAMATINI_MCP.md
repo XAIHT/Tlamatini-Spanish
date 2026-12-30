@@ -10,7 +10,7 @@
 
 [Migración de las llamadas directas en 2.0.0](docs/changes/2026-12-12-v2.0.0.md).
 
-> Última versión publicada: **[v2.4.1](docs/changes/2026-12-27-v2.4.1.md)**.
+> Última versión publicada: **[v2.5.0](docs/changes/2026-12-29-v2.5.0.md)**.
 
 ## Conservado de v1.92.3 — Descargas, actualizaciones y aislamiento de compilaciones
 
@@ -82,9 +82,9 @@ Contracts and evidence: [v1.90.0](docs/changes/2026-10-22-v1.90.0.md), [Canvas e
 
 ## Inventario del conector local
 
-El servidor por entrada y salida estándar (`stdio`) descubre **93 agentes de flujo** en esta edición. Junto con las **7 herramientas de gestión y habilidades** y las **10 de ACPX**, ofrece **110 herramientas**. De los 94 agentes de flujo, solo se excluye Tlamatini-Controller porque requiere una página del chat abierta en Tlamatini. Reinicia el conector después de añadir una plantilla.
+El servidor por entrada y salida estándar (`stdio`) descubre **94 agentes de flujo** en esta edición. Junto con las **7 herramientas de gestión y habilidades** y las **10 de ACPX**, ofrece **111 herramientas**. De los 95 agentes de flujo, solo se excluye Tlamatini-Controller porque requiere una página del chat abierta en Tlamatini. Reinicia el conector después de añadir una plantilla.
 
-El chat de Tlamatini tiene su propio inventario de **118 herramientas integradas**, incluidas **75 que ejecutan agentes**. Las seis operaciones criptográficas aparecen en ambos inventarios. El chat requiere Multi-Turn para invocarlas. El conector local las ejecuta directamente.
+El chat de Tlamatini tiene su propio inventario de **119 herramientas integradas**, incluidas **76 que ejecutan agentes**. Las seis operaciones criptográficas aparecen en ambos inventarios. El chat requiere Multi-Turn para invocarlas. El conector local las ejecuta directamente.
 
 ## Archivos y firmas poscuánticas
 
@@ -262,7 +262,7 @@ Typical long-running pattern: call the agent (gets `run_id`) →
 
 Mouser now resolves explicit physical, window and screenshot coordinates; Keyboarder binds Unicode/key delivery to a verified window; Shoter publishes capture geometry. `input_sent` is delivery evidence, not application success, and a failed or interrupted input segment must be observed before replay.
 
-Parametrizer derives its parser registry from current contracts and validates complete typed mappings. FlowCreator selects from all 94 installed agents and validates the generated graph before publishing; FlowHypervisor separates execution, kill and observation relationships and uses current desktop receipts/timing. GUI-Manager remains design only.
+Parametrizer derives its parser registry from current contracts and validates complete typed mappings. FlowCreator selects from all 95 installed agents and validates the generated graph before publishing; FlowHypervisor separates execution, kill and observation relationships and uses current desktop receipts/timing. GUI-Manager remains design only.
 
 See [configuration, examples and limitations](docs/desktop-input-and-flow-contracts.md), the [complete generated coverage inventory](docs/agent-coverage.md), and the [GUI-Manager design](docs/GUI-Manager-design.md).
 

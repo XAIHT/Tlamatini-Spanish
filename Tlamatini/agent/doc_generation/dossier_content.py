@@ -150,6 +150,7 @@ AGENT_FAMILIES: list[tuple[str, str, str, list[tuple[str, str]]]] = [
         ("keyboarder", "Escribe Unicode en una ventana de primer plano verificada."),
         ("windower", "Enfoca, acomoda en mosaico, redimensiona, lista y cierra ventanas por título."),
         ("tlamatini_controller", "Maneja la página del chat: casillas, menús, modelos, Uso y diálogos, y comprueba cada resultado."),
+        ("tlachihuani_controller", "Explica y controla Tlachihuani: señas, Flow Pills, el teléfono y sus servicios."),
         ("shoter", "Screenshots de todo el escritorio con geometría de captura publicada."),
         ("camcorder", "Foto o video de webcam a la resolución nativa de la cámara."),
     ]),
@@ -1069,7 +1070,7 @@ def build_chapters(f: dict) -> list[Chapter]:
                 ("Distribución recordada", "Colapsar/reabrir y cambiar el tamaño de la ventana conservan la proporción. Se guarda por usuario, fuera de los archivos de flow y de Deshacer/Rehacer."),
             ]),
         Section("catalog", "CATÁLOGO DE PROMPTS", "Elige una tarea y revisa el borrador",
-            f"Explora 133 tarjetas en {sections_count} secciones. Cada título indica una tarea. "
+            f"Explora 136 tarjetas en {sections_count} secciones. Cada título indica una tarea. "
             "La primera tarjeta de cada sección te guía paso a paso.",
             body=[
                 f"Las secciones incluyen {catalog_names}. Guarda tu borrador antes de elegir una tarjeta. "
@@ -1083,7 +1084,7 @@ def build_chapters(f: dict) -> list[Chapter]:
                 ["< … >", "Respuesta", "Espacio para un resultado en el informe."],
             ]}, deck="split",
             deck_points=[
-                ("Buscar", f"133 tarjetas en {sections_count} secciones. Empieza por Primeros pasos."),
+                ("Buscar", f"136 tarjetas en {sections_count} secciones. Empieza por Primeros pasos."),
                 ("Elegir", "La tarjeta sustituye tu borrador y ajusta los modos."),
                 ("Completar", "Llena los campos [[ … ]] obligatorios y revisa los opcionales."),
                 ("Revisar", "Comprueba la acción y el resultado esperado antes de enviar."),
@@ -1836,7 +1837,7 @@ def build_chapters(f: dict) -> list[Chapter]:
     ])
 
     release = Chapter("release", "VIII", "Release actual",
-        f"Última versión publicada: {f['version']} — maneja su propia página en todos los modos.",
+        f"Última versión publicada: {f['version']} — Tlachihuani-Controller conoce y maneja Tlachihuani.",
         accent="gold", sections=[
         Section("release188", "HEREDADO DE v1.88.0", "Terminales a la vista y un release privado con tus datos",
             "Tlamatini v1.88.0 introdujo Terminater; su tag se creó el 20 de octubre.",

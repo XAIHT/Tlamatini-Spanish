@@ -286,6 +286,21 @@ def wizard_section(section):
 
 def release_sections(section, facts):
     return [
+        section("release250", f"PUBLICADO · v{facts['version']}", "Tlachihuani-Controller conoce y maneja Tlachihuani",
+                "Pregúntale a Tlamatini por tu teléfono, tus señas o tus píldoras de flujo.",
+                body=[
+                    "Responde con las guías de Tlachihuani y con los nombres reales de los botones, una instrucción a "
+                    "la vez. También hace los pasos que un programa puede hacer: revisa la conexión del teléfono, "
+                    "guarda un gesto, escribe una píldora de flujo o abre la ventana correcta.",
+                    "Un gesto nuevo se guarda apagado. Nunca lee ni escribe una llave de computadora, y lo que no se "
+                    "puede deshacer se aprueba en la ventana de Tlachihuani. Con Ask Execs apagado no pide permiso en "
+                    "el chat.",
+                ], deck_points=[
+                    ("Tu teléfono", "Dice qué falta y qué presionar."),
+                    ("Tus manos", "Crea y prueba señas y gestos."),
+                    ("Tus flujos", "Escribe y corre píldoras de flujo."),
+                    ("Con Parametrizer", "Recibe y entrega resultados."),
+                ]),
         section("release241", f"PUBLICADO · v{facts['version']}", "Maneja su propia página en todos los modos",
                 "Habla o escribe, con todas las casillas desactivadas: Tlamatini puede manejar su propia página.",
                 body=[
