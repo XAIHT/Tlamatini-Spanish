@@ -10,6 +10,51 @@
 
 > Última versión publicada: **[v2.5.1](../changes/2026-12-31-v2.5.1.md)**.
 
+## 2026-12-31 — Los límites de tiempo y la detección de bloqueos son exactos con scripts y copias largas
+
+Se encontró con bucles y copias de archivos de varios minutos en Executer y Pythonxer, solos y dentro de Tlamatini en marcha.
+
+**Una ejecución que terminaba justo en su límite se informaba como agotada.** La ventana ya había escrito su resultado, pero el agente solo miraba el reloj. Además, un archivo de resultado recién creado por Windows podía leerse cuando todavía estaba vacío.
+
+**El programa se detenía tarde.** Cerrar todo el árbol buscaba varias veces entre todos los procesos de la computadora, así que la parada llegaba 4 segundos tarde, y hasta 12 en una computadora ocupada. Un número de proceso que Windows ya había dado a otro programa también podía tomarse por un hijo.
+
+**Se perdía texto.** Python guarda su salida en memoria, así que un script detenido no dejaba nada en el registro.
+
+**Un script que trabajaba se daba por bloqueado.** Un bucle que escribe una línea corta de vez en cuando casi no usa el procesador ni mueve datos. A los tres minutos, el chat dejaba de esperarlo.
+
+**Se cerraba una consola tranquila dentro de un script que trabajaba.** El vigilante la terminaba a los 195 segundos, más o menos, y el agente informaba éxito.
+
+**Un chat cerraba el script de otro.** La limpieza después de cada respuesta cerraba un script de Pythonxer que seguía corriendo para otro chat.
+
+**Se perdían los ajustes escritos después de un script.** Con un script de varias líneas, un límite escrito después pasaba a ser parte del script.
+
+**Conserva estas reglas:**
+
+1. `_stop_tree` acepta a un hijo solo si empezó después que su padre, y nunca al propio agente. `taskkill /T` es solo el respaldo.
+2. En una ejecución con ventana, busca primero el resultado y después mira el reloj, y una vez más después de detener. Lee el archivo de resultado con `_read_exit_code`, que espera hasta 2 segundos a que tenga contenido.
+3. Los scripts corren con `_script_environment()`, que hace que Python escriba su texto al momento.
+4. Pythonxer recoge la salida en archivos y vuelve cuando el script termina. Un programa que el script deja abierto no retiene al agente.
+5. Un agente que ejecuta el script del usuario tiene `runs_a_script=True` en su `ChatWrappedAgentSpec`. Para él, una línea escrita es una señal de vida. Los demás agentes conservan los umbrales más altos.
+6. El vigilante respeta una consola que pertenece a un script de agente de larga duración. La termina el límite del propio agente.
+7. La limpieza después de una respuesta respeta a los hijos de cualquier agente que siga en marcha, también en otro chat.
+8. `tools._split_settings_tail` sustituye a `_split_limit_tail`. Solo saca ajustes que existen en el `config.yaml` del agente.
+
+Pruebas: `test_shared_time_limits`, `test_run_liveness`, `test_command_watchdog` y `test_orphan_reaper`.
+
+## 2026-12-31 — El chat ya no cierra un flujo en marcha, y Deshacer justo después de Eliminar es seguro
+
+**El chat cerraba un flujo en marcha.** Después de cada respuesta, la limpieza de `orphan_reaper.py` cerraba cualquier programa de los pools de agentes que el chat no hubiera iniciado. Los agentes de un flujo que corre en el Agentic Control Panel no son del chat, así que el flujo se detenía a la mitad sin ningún mensaje. Ahora la limpieza respeta a un agente cuando el `agent.pid` de su carpeta lo nombra, cuando empezó hace menos de 30 segundos o cuando es hijo de un agente así. La limpieza al cerrar Tlamatini sigue cerrando todo.
+
+**Deshacer justo después de Eliminar podía fallar.** La página pedía al servidor borrar la carpeta y prepararla de nuevo al mismo tiempo, así que el servidor podía responder 500 o dejar al agente sin sus archivos.
+
+**Conserva estas reglas:**
+
+1. Borrar y preparar la carpeta de un agente pasan por `views._pool_dir_lock`, de una en una por carpeta. Borra una carpeta con `_remove_pool_dir`, que espera hasta 3 segundos a un archivo que Windows todavía retiene.
+2. La página espera a que un agente recién soltado esté listo (`ACP.deploying`) antes de eliminarlo.
+3. Un Deshacer que falla lo dice y se puede intentar de nuevo. Un agente sin sus archivos o sin sus ajustes no debe parecer restaurado.
+
+Pruebas: `test_orphan_reaper.RunningFlowAgentTests` y `test_flow_undo_race`.
+
 ## 2026-12-31 — Al cumplirse el límite se detiene todo el programa, y los límites son compartidos (v2.5.1)
 
 En Windows, `subprocess.run(timeout=…)` termina solo el primer proceso. Sus hijos seguían vivos después de informar la ejecución como fallida, y con una tubería abierta el agente podía esperar mucho más que su límite. Ahora todos los agentes que ejecutan un programa usan el mismo bloque de ayuda, y los límites son tres entradas generales en `config.json`.
@@ -22,7 +67,7 @@ En Windows, `subprocess.run(timeout=…)` termina solo el primer proceso. Sus hi
 4. SQLer y Mongoxer no tienen un programa que detener: `_call_with_limit` termina el propio agente, después de iniciar los siguientes.
 5. Los escaneos de Nmapper y Discoverer conservan su propio ejecutor (`OOB_shift_reaper`): un escaneo que escribe puede seguir, uno en silencio se detiene.
 6. `chat_agent_run_wait_hang_seconds` y `chat_agent_run_wait_max_seconds` son cuánto espera el chat. No detienen nada.
-7. Mongoxer escribe su registro dentro de su propia carpeta de ejecución. Antes quedaba al lado, así que el chat nunca leía el error y la fila salía verde. Un límite escrito después de un script de varias líneas se separa en `tools._split_limit_tail`; consérvalo antes de leer las asignaciones.
+7. Mongoxer escribe su registro dentro de su propia carpeta de ejecución. Antes quedaba al lado, así que el chat nunca leía el error y la fila salía verde. Un límite escrito después de un script de varias líneas se separa en `tools._split_settings_tail`; consérvalo antes de leer las asignaciones.
 8. En un flujo la carpeta lleva un número y el script no (`sleeper_3/sleeper.py`). SQLer y Mongoxer buscaban `sleeper_3.py`, así que el siguiente agente nunca corría y nada lo decía. Lo vigila `test_every_agent_finds_the_next_agent_of_a_flow`.
 
 Pruebas: `test_shared_time_limits` y la visible `scripts/time_limits_panels_visible.py` en el chat y los dos paneles.
