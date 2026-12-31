@@ -8,7 +8,7 @@
 -->
 # Tlamatini — Exec Report (Per-Agent Execution Tables on the Final Answer)
 
-> Última versión publicada: **[v2.5.0](../changes/2026-12-29-v2.5.0.md)**.
+> Última versión publicada: **[v2.5.1](../changes/2026-12-31-v2.5.1.md)**.
 
 ## Conservado de v1.92.3 — Descargas, actualizaciones y aislamiento de compilaciones
 

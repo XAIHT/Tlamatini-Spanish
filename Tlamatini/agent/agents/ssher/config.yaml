@@ -20,3 +20,7 @@ script: "echo Hello from remote"
 # Agents connected (auto-populated via canvas connections)
 source_agents: []
 target_agents: []
+
+# Segundos que puede durar el comando. null = la entrada general de config.json
+# (quick_task_timeout_seconds). Al llegar al límite, el programa se detiene.
+command_timeout_seconds: null

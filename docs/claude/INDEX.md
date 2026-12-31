@@ -8,7 +8,11 @@
 -->
 # docs/claude/ — Tlamatini AI-Assistant Docs Index
 
-> Última versión publicada: **[v2.5.0](../changes/2026-12-29-v2.5.0.md)**.
+> Última versión publicada: **[v2.5.1](../changes/2026-12-31-v2.5.1.md)**.
+
+## v2.5.1 — Cuando se acaba el tiempo, el programa se detiene
+
+Cuando un agente ejecuta un programa y se cumple su tiempo límite, Tlamatini ahora detiene ese programa y todo lo que inició, también en su propia ventana. Tres límites generales en `config.json` sirven a todos los agentes: `command_timeout_seconds` (24 horas), `quick_task_timeout_seconds` (5 minutos) y `long_task_timeout_seconds` (30 minutos). Para usar otro límite una vez, dilo en el chat o escríbelo en el agente de tu flujo. [Notas de la versión](../changes/2026-12-31-v2.5.1.md)
 
 ## v2.5.0 — Tlachihuani-Controller conoce y maneja Tlachihuani
 

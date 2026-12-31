@@ -24,3 +24,7 @@ passwordless: false
 # Connection fields
 source_agents: []
 target_agents: []
+
+# Segundos que puede durar el comando. null = la entrada general de config.json
+# (long_task_timeout_seconds). Al llegar al límite, el programa se detiene.
+command_timeout_seconds: null

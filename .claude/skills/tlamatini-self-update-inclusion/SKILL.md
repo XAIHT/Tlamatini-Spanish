@@ -13,7 +13,7 @@ description: Sweep the whole codebase and keep the SELF-UPDATE pipeline complete
 
 # Tlamatini — Self-Update Inclusion Sweep
 
-> Última versión publicada: **[v2.5.0](../../../docs/changes/2026-12-29-v2.5.0.md)**.
+> Última versión publicada: **[v2.5.1](../../../docs/changes/2026-12-31-v2.5.1.md)**.
 
 
 > **HEADLESS IS FORBIDDEN. VISIBLE FOREGROUND EXECUTION ONLY.** Every command, automated test, diagnostic, script, build, agent and browser must run in a visible foreground window on Angela's real desktop. Use forked CMD/PowerShell windows, `execute_forked_window: true`, and `headless: false`. Monitor live; if visibility cannot be confirmed, do not run. Read the [mandatory execution policy](../../../TestsVisiblesAndVisibleExecutionFromClaude2Codex.md).
@@ -476,3 +476,8 @@ Require `agent_page.html`, `agent_page_layout.js`, `avatar_size.js`, `agent_page
 - Tlachihuani es un programa aparte, con su propio instalador. Una versión de Tlamatini nunca lo lleva, instala ni actualiza. Sin él, el agente responde con sus propias guías.
 - ⚠️ **Una revisión de la compilación nunca debe tocar un programa instalado en la computadora que compila.** El 2026-12-30 la compilación se detuvo en `check_tlachihuani_controller` porque la computadora ya tenía Tlachihuani 1.15.0 y el gesto de prueba llegó al HandGI real en lugar de la carpeta de prueba. Ahora `run_agent` apunta `TLACHIHUANI_CONTROL_EXE` a un programa que no existe y `TLACHIHUANI_USER_DIR` a su propia carpeta, y falla si el registro no dice `catalog: bundled`. `ReleaseCheckTests` lo vigila. Dale a cada agente que maneja otro programa el mismo aislamiento, y ejecuta su revisión una vez en una computadora que tenga ese programa.
 - Comprobado el 2026-12-30: la revisión sale limpia, y la versión privada 2.5.0 se compiló de principio a fin con Tlachihuani 1.15.0 instalado.
+
+### Shared time limits gate (2026-12-31, shipped in `v2.5.1`)
+
+- `config.json` is preserved, so an existing installation does not receive the three general limits. Each agent must hold the same number as its entry; run `agent.test_shared_time_limits`.
+- Never add a limit entry for one agent, and never put the helper block in a shared module: an agent folder is copied alone.

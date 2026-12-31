@@ -32,7 +32,7 @@ traducción anteriores que introduzcan diferencias de comportamiento.
 
 # Tlamatini instructions for Codex and every coding agent
 
-> Última versión publicada: **[v2.5.0](docs/changes/2026-12-29-v2.5.0.md)**.
+> Última versión publicada: **[v2.5.1](docs/changes/2026-12-31-v2.5.1.md)**.
 
 ## Archivos y firmas poscuánticas
 
@@ -50,6 +50,10 @@ MCP por stdio con sus respectivos registros. Ejecuta `scripts/run_pqc_regression
 para probar el código aislado y revisar la inclusión en automodificación y
 actualización. Tras regenerar los documentos, ejecuta
 `scripts/check_pqc_documentation.py` para comprobar los nombres que verá el usuario.
+
+## v2.5.1 — Cuando se acaba el tiempo, el programa se detiene
+
+Cuando un agente ejecuta un programa y se cumple su tiempo límite, Tlamatini ahora detiene ese programa y todo lo que inició, también en su propia ventana. Tres límites generales en `config.json` sirven a todos los agentes: `command_timeout_seconds` (24 horas), `quick_task_timeout_seconds` (5 minutos) y `long_task_timeout_seconds` (30 minutos). Para usar otro límite una vez, dilo en el chat o escríbelo en el agente de tu flujo. [Notas de la versión](docs/changes/2026-12-31-v2.5.1.md)
 
 ## v2.5.0 — Tlachihuani-Controller conoce y maneja Tlachihuani
 
@@ -227,7 +231,7 @@ las cuotas lo evalúen. Consulta [Modo de voz](docs/voice-mode.md) y el
   de resultados tardíos y aislamiento de cuenta; no aplicar texto a otra pestaña.
 - Incluir gestor, estilos, adaptadores y `canvas_documents_context.py` en recursos
   estáticos, importaciones y copia del código. No añadir agentes ni migraciones
-  por este módulo. Versión actual publicada: **2.5.0**.
+  por este módulo. Versión actual publicada: **2.5.1**.
 
 Contrato y comprobaciones: [pestañas del Canvas](docs/changes/2026-11-21-canvas-document-tabs.md)
 y [guía de edición](docs/canvas-editing.md).
@@ -569,7 +573,7 @@ Contract: [CLAUDE.md](CLAUDE.md) → *Self-modify*,
 for every page: each dropped file is recognised by its bytes and sent to its own mechanism, so an MCP
 .json imports everywhere and never errors, opens as text or navigates away."* It was published on GitHub
 on 2026-10-14 ("Tlamatini Release v1.83.0 Win11x64", marked Latest), so self-update delivered `v1.83.0` then;
-that historical runtime version was `1.83.0`. La versión actual es `v2.5.0`. `v1.83.0` carried everything in `v1.82.0` plus the three
+that historical runtime version was `1.83.0`. La versión actual es `v2.5.1`. `v1.83.0` carried everything in `v1.82.0` plus the three
 changes below. `v1.83.0` added no migration after 0213 (0214 arrived in v1.87.0); the frontend has 60 JS modules and 26
 stylesheets, and the live `STATIC_VERSION` cache suffix is now `-agent-catalog-1-quality-cleanup-1-usage-status-2`.
 

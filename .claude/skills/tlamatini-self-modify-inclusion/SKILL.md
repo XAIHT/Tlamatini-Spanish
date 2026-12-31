@@ -13,7 +13,7 @@ description: Sweep the whole codebase and keep the SELF-MODIFY source snapshot c
 
 # Tlamatini — Self-Modify Inclusion Sweep
 
-> Última versión publicada: **[v2.5.0](../../../docs/changes/2026-12-29-v2.5.0.md)**.
+> Última versión publicada: **[v2.5.1](../../../docs/changes/2026-12-31-v2.5.1.md)**.
 
 
 > **HEADLESS IS FORBIDDEN. VISIBLE FOREGROUND EXECUTION ONLY.** Every command, automated test, diagnostic, script, build, agent and browser must run in a visible foreground window on Angela's real desktop. Use forked CMD/PowerShell windows, `execute_forked_window: true`, and `headless: false`. Monitor live; if visibility cannot be confirmed, do not run. Read the [mandatory execution policy](../../../TestsVisiblesAndVisibleExecutionFromClaude2Codex.md).
@@ -386,3 +386,8 @@ Require `agent_page.html`, `agent_page_layout.js`, `avatar_size.js`, `agent_page
 - Una guía es parte del programa. Sin ella Tlamatini responde de memoria y puede inventar un botón. Para un tema nuevo, agrégalo a `TOPICS` en `tlachihuani_steps.py`, escríbelo en los dos idiomas y agrega los dos archivos a `REQUIRED_SNAPSHOT_FILES`.
 - El `config.yaml` de la copia es más pequeño que el original porque la limpieza de secretos lo vuelve a escribir sin comentarios. Sus claves deben ser las mismas.
 - Comprobado el 2026-12-30: la revisión sale limpia, y en el paquete privado de la 2.5.0 los otros 28 archivos del agente en `TlamatiniSourceCode/` son idénticos a las fuentes.
+
+### Shared time limits snapshot gate (2026-12-31, shipped in `v2.5.1`)
+
+- `REQUIRED_SNAPSHOT_FILES` names `test_shared_time_limits.py` and `scripts/time_limits_panels_visible.py`. The three entries stay in the snapshot's `config.json`; the redaction does not touch them.
+- When the helper block changes, change it in every agent file that has it. The test compares the copies.

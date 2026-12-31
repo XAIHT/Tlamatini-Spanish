@@ -4,7 +4,7 @@ description: How to create a new Tlamatini agent
 
 # Creating a New Agent in Tlamatini
 
-> Última versión publicada: **[v2.5.0](../../../docs/changes/2026-12-29-v2.5.0.md)**.
+> Última versión publicada: **[v2.5.1](../../../docs/changes/2026-12-31-v2.5.1.md)**.
 
 
 Step-by-step guide for a new workflow agent. Follow all 9 steps in order. Replace `<agent_name>` (lowercase, underscored, e.g. `shoter`) and `<AgentName>` (PascalCase, e.g. `Shoter`) throughout.
@@ -45,6 +45,7 @@ La migración `0229_post_quantum_agents.py` crea juntas las filas Agent, Tool y 
 18. **`agents_descriptions.md` is the canvas tooltip, not just documentation (2026-10-19).** `views._load_agent_purpose_map()` parses the `## Workflow Agents` tables of that file and the canvas shows each `| **Name** | Description |` cell as the sidebar tooltip and the Description dialog. An agent without a row has a tile with no purpose text (Terminater shipped without one and a visible check caught it). Add the row in the same pass as the migration; the README table below is only the legacy fallback.
 19. **A hub-backed agent needs the frozen layout proven, not assumed (2026-10-19).** If the agent has a service in the Django process (Terminater's terminal hub), keep its engine files as flat stdlib-only siblings loaded by path, name the hub/consumer/views and a `check_<agent>` command in `build.py` (`_FROZEN_*_MODULES` and `--hidden-import`), run that command inside the frozen app and refuse to package when it fails. See `docs/terminater.md` and the `tlamatini-agent-creation` skill.
 20. **Un agente que recibe pasos o maneja otro programa necesita dos pruebas más (2026-12-29).** Parametrizer en los dos sentidos: el texto de otro agente debe seguir siendo texto, así que un salto de línea o un `;` dentro de un valor nunca inicia otro paso (`ParametrizerTests` en `test_tlachihuani_controller_agent.py`). Y una revisión de la compilación que no toque el programa instalado en la computadora que compila: `check_tlachihuani_controller` detuvo una compilación real el 30 de diciembre de 2026 porque llegó al Tlachihuani instalado.
+21. **Un agente que ejecuta un programa usa los límites compartidos (2026-12-31).** Toma una de las tres entradas generales de `config.json` (`command_timeout_seconds`, `quick_task_timeout_seconds`, `long_task_timeout_seconds`) y nunca agregues una entrada para tu agente. Copia el bloque entre las marcas `SHARED TIME LIMIT HELPERS` de otro agente y ejecuta el programa con `_run_bounded`: en Windows, `subprocess.run(timeout=…)` deja abiertos a los hijos. Dale al agente su propio valor opcional en `config.yaml` (`null` = la entrada general) y agrégalo a `test_shared_time_limits.py`.
 
 ---
 

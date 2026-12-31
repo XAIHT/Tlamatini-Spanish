@@ -8,20 +8,28 @@
 -->
 # Tlamatini — Recent Fixes / Gotchas (archived fix log)
 
-> Última versión publicada: **[v2.5.0](../changes/2026-12-29-v2.5.0.md)**.
+> Última versión publicada: **[v2.5.1](../changes/2026-12-31-v2.5.1.md)**.
 
-## 2026-12-31 — El mensaje de tiempo agotado dice el límite real (Executer, Pythonxer)
+## 2026-12-31 — Al cumplirse el límite se detiene todo el programa, y los límites son compartidos (v2.5.1)
 
-Los dos agentes decían "300s limit" con cualquier límite. El límite era correcto; solo el texto era viejo. Ahora dice `timed out (900s limit)` con el número real.
+En Windows, `subprocess.run(timeout=…)` termina solo el primer proceso. Sus hijos seguían vivos después de informar la ejecución como fallida, y con una tubería abierta el agente podía esperar mucho más que su límite. Ahora todos los agentes que ejecutan un programa usan el mismo bloque de ayuda, y los límites son tres entradas generales en `config.json`.
 
 **Conserva estas reglas:**
 
-1. Dos límites, dos dueños. `command_timeout_seconds` es cuánto puede durar un comando (24 horas si no se indica otro). `chat_agent_run_wait_hang_seconds` y `chat_agent_run_wait_max_seconds` son cuánto espera el chat; no detienen nada.
-2. Executer lee su límite de `config.yaml` y después de `TLAMATINI_COMMAND_TIMEOUT`. Pythonxer lee solo la variable.
-3. Se probó el 31 de diciembre con un programa que dura más que un límite de 5 segundos: con Executer siguió abierto después de que la ejecución se informó como fallida, en una ejecución normal y en su propia ventana; con Pythonxer el script se detuvo. Nunca escribas que Executer detiene el programa.
-4. SSHer y SCPer sí tienen un límite fijo de 300 segundos; su mensaje es correcto.
+1. **Nunca una entrada por agente.** `command_timeout_seconds` (86400), `quick_task_timeout_seconds` (300) y `long_task_timeout_seconds` (1800) sirven a todos los agentes. Un agente nuevo toma una de las tres.
+2. Orden: el valor propio del agente, después `TLAMATINI_COMMAND_TIMEOUT` (solo Executer y Pythonxer), después la entrada general y al final el mismo número escrito en el agente. Una instalación existente conserva su `config.json`, así que una entrada que falta debe dar el mismo límite. Un valor inválido o cero se ignora; el máximo es 604800.
+3. Ejecuta un programa con `_run_bounded` y detenlo con `_stop_tree`. El bloque entre las marcas `SHARED TIME LIMIT HELPERS` es igual en todos los archivos de agentes que lo tienen. No vuelvas a `subprocess.run(timeout=…)`.
+4. SQLer y Mongoxer no tienen un programa que detener: `_call_with_limit` termina el propio agente, después de iniciar los siguientes.
+5. Los escaneos de Nmapper y Discoverer conservan su propio ejecutor (`OOB_shift_reaper`): un escaneo que escribe puede seguir, uno en silencio se detiene.
+6. `chat_agent_run_wait_hang_seconds` y `chat_agent_run_wait_max_seconds` son cuánto espera el chat. No detienen nada.
+7. Mongoxer escribe su registro dentro de su propia carpeta de ejecución. Antes quedaba al lado, así que el chat nunca leía el error y la fila salía verde. Un límite escrito después de un script de varias líneas se separa en `tools._split_limit_tail`; consérvalo antes de leer las asignaciones.
+8. En un flujo la carpeta lleva un número y el script no (`sleeper_3/sleeper.py`). SQLer y Mongoxer buscaban `sleeper_3.py`, así que el siguiente agente nunca corría y nada lo decía. Lo vigila `test_every_agent_finds_the_next_agent_of_a_flow`.
 
-Pruebas: `test_watchdog_foreground_exemption`.
+Pruebas: `test_shared_time_limits` y la visible `scripts/time_limits_panels_visible.py` en el chat y los dos paneles.
+
+## 2026-12-31 — El mensaje de tiempo agotado dice el límite real (Executer, Pythonxer)
+
+Los dos agentes decían "300s limit" con cualquier límite. El límite era correcto; solo el texto era viejo. Ahora dice `timed out (900s limit)` con el número real. La entrada de arriba sustituye las reglas 2 a 4 de la primera versión de esta entrada.
 
 ## 2026-12-29 — Tlachihuani-Controller conoce y maneja Tlachihuani (v2.5.0)
 
