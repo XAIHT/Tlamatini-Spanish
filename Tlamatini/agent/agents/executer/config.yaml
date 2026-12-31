@@ -24,7 +24,9 @@ script: "echo Hello World"
 # Use this for long-running services like GlassFish, databases, etc.
 non_blocking: false
 
-# Tiempo máximo de espera en segundos. Dejar vacío para usar TLAMATINI_COMMAND_TIMEOUT.
+# Cuántos segundos puede durar el comando (máximo 604800, una semana).
+# Déjalo vacío para usar TLAMATINI_COMMAND_TIMEOUT, o 24 horas si no existe.
+# Al llegar al límite la ejecución falla; un programa que el comando inició puede seguir abierto.
 command_timeout_seconds: null
 
 # Execute in a forked window

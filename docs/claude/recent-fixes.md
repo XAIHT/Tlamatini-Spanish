@@ -10,6 +10,19 @@
 
 > Última versión publicada: **[v2.5.0](../changes/2026-12-29-v2.5.0.md)**.
 
+## 2026-12-31 — El mensaje de tiempo agotado dice el límite real (Executer, Pythonxer)
+
+Los dos agentes decían "300s limit" con cualquier límite. El límite era correcto; solo el texto era viejo. Ahora dice `timed out (900s limit)` con el número real.
+
+**Conserva estas reglas:**
+
+1. Dos límites, dos dueños. `command_timeout_seconds` es cuánto puede durar un comando (24 horas si no se indica otro). `chat_agent_run_wait_hang_seconds` y `chat_agent_run_wait_max_seconds` son cuánto espera el chat; no detienen nada.
+2. Executer lee su límite de `config.yaml` y después de `TLAMATINI_COMMAND_TIMEOUT`. Pythonxer lee solo la variable.
+3. Se probó el 31 de diciembre con un programa que dura más que un límite de 5 segundos: con Executer siguió abierto después de que la ejecución se informó como fallida, en una ejecución normal y en su propia ventana; con Pythonxer el script se detuvo. Nunca escribas que Executer detiene el programa.
+4. SSHer y SCPer sí tienen un límite fijo de 300 segundos; su mensaje es correcto.
+
+Pruebas: `test_watchdog_foreground_exemption`.
+
 ## 2026-12-29 — Tlachihuani-Controller conoce y maneja Tlachihuani (v2.5.0)
 
 Agente y herramienta de chat nuevos que explican y controlan Tlachihuani: la conexión del teléfono, las señas y gestos, Flow Pills, XT y los servicios. Antes Tlamatini respondía estas preguntas de memoria e inventaba botones.

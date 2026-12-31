@@ -2273,7 +2273,7 @@ def sheet_torrenter():
     ], h=72, size=15, tsize=14)
     box(sh.body, 215, TOP - 164, 193, "Lplatform", "Compilar y ejecutar en Windows", [
         "Los entornos se separan por la huella de dependencias. El bloqueo del sistema cubre la preparación y el uso.",
-        "Executer conserva asignaciones como PLAYWRIGHT_BROWSERS_PATH y aplica el tiempo de espera configurado.",
+        "Executer conserva asignaciones como PLAYWRIGHT_BROWSERS_PATH. Un comando puede durar 24 horas, salvo que pongas otro límite.",
     ], h=72, size=15, tsize=14)
     return sh
 

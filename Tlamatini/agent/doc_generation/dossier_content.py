@@ -1724,6 +1724,7 @@ def build_chapters(f: dict) -> list[Chapter]:
                 ["llm_client_timeout_seconds", "600", "Cuánto puede tardar una llamada al modelo."],
                 ["chat_agent_run_wait_hang_seconds", "180", "La espera de un agent termina tras este silencio; 0 la desactiva."],
                 ["chat_agent_run_wait_max_seconds", "1800", "Espera total más larga para un agent en una petición."],
+                ["command_timeout_seconds", "24 horas", "Va en el propio Executer: cuánto puede durar su comando."],
                 ["model_brain", "auto", "Ajusta cada modelo a partir de fuentes formales; off restaura el sampler heredado."],
                 ["ollama_repeat_penalty", "1.2", "Sampler heredado, enviado sólo cuando model_brain está en off."],
                 ["ollama_num_ctx", "1048576", "Ventana pedida heredada; el brain la limita a la real."],
