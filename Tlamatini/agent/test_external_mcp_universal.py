@@ -200,7 +200,7 @@ SCHEMA_CASES: list[tuple[str, dict[str, Any], dict[str, Any]]] = [
 
 
 STATIC_EXPECTATIONS: list[tuple[str, tuple[str, ...], tuple[str, ...]]] = [
-    ("agent/templates/agent/agent_page.html", ("step-by-step-enabled", "Step-by-Step"), ()),
+    ("agent/templates/agent/agent_page.html", ("step-by-step-enabled", "Paso a paso"), ()),
     ("agent/static/agent/js/agent_page_state.js", ("STEP_BY_STEP_STORAGE_KEY", "isStepByStepEnabled", "applyStoredStepByStepState"), ()),
     ("agent/static/agent/js/agent_page_init.js", ("step_by_step_enabled", "applyStoredStepByStepState", "stepByStepCheckbox"), ()),
     # The drop-to-import moved from this dialog to the page-wide router (2026-10-14): the dialog now only
@@ -293,7 +293,8 @@ class ExternalMcpCatalogTests(SimpleTestCase):
         # "wait for the user's requested short reply, READY, screenshot, log, or
         # command output", which is the same promise -- pinning the old literal
         # only made the test brittle, it never protected the behaviour.
-        self.assertIn("wait for the user", prompt)
+        self.assertIn("espera la respuesta", prompt)
+        self.assertIn("LISTO", prompt)
         self.assertIn("READY", prompt)
 
     def test_wrapped_agent_registry_exposes_mcp_doctor(self):
