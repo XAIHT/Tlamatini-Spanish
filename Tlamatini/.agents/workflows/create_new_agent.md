@@ -45,7 +45,7 @@ La migración `0229_post_quantum_agents.py` crea juntas las filas Agent, Tool y 
 18. **`agents_descriptions.md` is the canvas tooltip, not just documentation (2026-10-19).** `views._load_agent_purpose_map()` parses the `## Workflow Agents` tables of that file and the canvas shows each `| **Name** | Description |` cell as the sidebar tooltip and the Description dialog. An agent without a row has a tile with no purpose text (Terminater shipped without one and a visible check caught it). Add the row in the same pass as the migration; the README table below is only the legacy fallback.
 19. **A hub-backed agent needs the frozen layout proven, not assumed (2026-10-19).** If the agent has a service in the Django process (Terminater's terminal hub), keep its engine files as flat stdlib-only siblings loaded by path, name the hub/consumer/views and a `check_<agent>` command in `build.py` (`_FROZEN_*_MODULES` and `--hidden-import`), run that command inside the frozen app and refuse to package when it fails. See `docs/terminater.md` and the `tlamatini-agent-creation` skill.
 20. **Un agente que recibe pasos o maneja otro programa necesita dos pruebas más (2026-12-29).** Parametrizer en los dos sentidos: el texto de otro agente debe seguir siendo texto, así que un salto de línea o un `;` dentro de un valor nunca inicia otro paso (`ParametrizerTests` en `test_tlachihuani_controller_agent.py`). Y una revisión de la compilación que no toque el programa instalado en la computadora que compila: `check_tlachihuani_controller` detuvo una compilación real el 30 de diciembre de 2026 porque llegó al Tlachihuani instalado.
-21. **Un agente que ejecuta un programa usa los límites compartidos (2026-12-31).** Toma una de las tres entradas generales de `config.json` (`command_timeout_seconds`, `quick_task_timeout_seconds`, `long_task_timeout_seconds`) y nunca agregues una entrada para tu agente. Copia el bloque entre las marcas `SHARED TIME LIMIT HELPERS` de otro agente y ejecuta el programa con `_run_bounded`: en Windows, `subprocess.run(timeout=…)` deja abiertos a los hijos. Dale al agente su propio valor opcional en `config.yaml` (`null` = la entrada general) y agrégalo a `test_shared_time_limits.py`.
+21. **Un agente que ejecuta un programa usa los límites compartidos (2026-12-31).** Toma una de las tres entradas generales de `config.json` (`command_timeout_seconds`, `quick_task_timeout_seconds`, `long_task_timeout_seconds`) y nunca agregues una entrada para tu agente. Copia el bloque entre las marcas `SHARED TIME LIMIT HELPERS` de otro agente y ejecuta el programa con `_run_bounded`: en Windows, `subprocess.run(timeout=…)` deja abiertos a los hijos. Dale al agente su propio valor opcional en `config.yaml` (`null` = la entrada general) y agrégalo a `test_shared_time_limits.py`. Si ejecuta un script del usuario, pon `runs_a_script=True` en su `ChatWrappedAgentSpec`, inicia el script con `_script_environment()` y lee el resultado antes de mirar el reloj.
 
 ---
 
@@ -482,6 +482,7 @@ ChatWrappedAgentSpec(
     # long_running=True,                           # for watch-loop agents
     # runs_until_stopped=True,                     # it watches and never finishes by itself (Monitor-Log)
     # quiet_while_waiting=True,                    # doing nothing is its job (Sleeper, Asker)
+    # runs_a_script=True,                          # it runs the user's script: one printed line is a sign of life
 ),
 ```
 
@@ -668,6 +669,8 @@ the updater preserve lists stay coherent, and new migrations reach users. Full r
     [ ] Nothing done => one `NOTHING DONE: <reason>` line or an ERROR line; a repaired
         attempt => WARNING. Watches forever or waits on purpose => runs_until_stopped /
         quiet_while_waiting in its ChatWrappedAgentSpec (Step 7.5)
+    [ ] Runs a program => the shared time limit block and one of the three general entries;
+        runs the user's own script => also runs_a_script=True (Pitfall 21)
 [ ] 2. update_<agent_name>_connection_view in views.py + URL in urls.py
 [ ] 3. Migration → `python manage.py migrate`
     [ ] Decide single-word vs multi-word display name (drives all name forms)

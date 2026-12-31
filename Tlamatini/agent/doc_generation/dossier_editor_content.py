@@ -286,6 +286,23 @@ def wizard_section(section):
 
 def release_sections(section, facts):
     return [
+        section("release251", f"PUBLICADO · v{facts['version']}", "Cuando se acaba el tiempo, el programa se detiene",
+                "Un límite para cada tipo de trabajo, y de verdad termina el programa.",
+                body=[
+                    "Cuando un agente ejecuta un programa y se cumple su tiempo límite, Tlamatini detiene ese programa "
+                    "y todo lo que inició, también en su propia ventana. Lo hace en unos dos segundos, conserva el "
+                    "texto escrito hasta entonces y dice cuál era el límite. Tres entradas generales en config.json "
+                    "sirven a todos los agentes.",
+                    "El trabajo largo está a salvo. Un script que imprime una línea de vez en cuando cuenta como "
+                    "activo, y un paso silencioso dentro de él no se cierra. Una pregunta en el chat no cierra un "
+                    "flujo en marcha ni el script de otro chat. En un flujo, Deshacer justo después de Eliminar "
+                    "devuelve el agente con sus ajustes.",
+                ], deck_points=[
+                    ("De verdad se detiene", "El programa y todo lo que inició."),
+                    ("Tres límites", "24 horas, 5 minutos o 30 minutos."),
+                    ("Una ejecución", "Di otro límite en el chat."),
+                    ("Scripts largos", "Una línea impresa muestra que trabaja."),
+                ]),
         section("release250", f"PUBLICADO · v{facts['version']}", "Tlachihuani-Controller conoce y maneja Tlachihuani",
                 "Pregúntale a Tlamatini por tu teléfono, tus señas o tus píldoras de flujo.",
                 body=[
