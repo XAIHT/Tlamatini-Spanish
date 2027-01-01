@@ -10,6 +10,45 @@
 
 > Última versión publicada: **[v2.5.1](../changes/2026-12-31-v2.5.1.md)**.
 
+## 2027-01-01 — Un trabajo que sigue avanzando nunca se detiene
+
+Commits posteriores a la etiqueta v2.5.1. [Detalles](../changes/2027-01-01-long-work.md).
+
+**Los límites cortaban trabajo válido.** Trece agentes detenían un programa a los 5 o 30 minutos aunque siguiera trabajando. Siete agentes dejaban de escuchar a un modelo lento, ACPXer cortaba al asistente a los 3 minutos y un comando directo del chat terminaba a los 10. Nmapper abandonaba un equipo a los 15 minutos sin que nadie lo pidiera.
+
+**Conserva estas reglas:**
+
+1. Un límite general detiene un programa solo si ya pasó el límite y el programa no ha trabajado durante 3 minutos. `_WorkWatch` mide el texto, el procesador y los datos del programa y de todo lo que inició.
+2. Un límite que pide el usuario (`_OwnLimit`) es exacto.
+3. SSHer, Dockerer, Kuberneter y los comandos directos como `ssh` o `docker` trabajan en otra máquina. Solo se detienen tras 24 horas de silencio.
+4. Con un modelo, una página, Blender, Unreal o un asistente de ACPX, cuenta solo el silencio. Nunca agregues un tiempo total.
+5. Si la computadora duerme, ese tiempo no cuenta como silencio.
+6. Cancelar detiene al instante un comando directo del chat.
+7. El bloque `SHARED TIME LIMIT HELPERS` es idéntico en los 28 archivos. `tools.py` y `acpx/work_watch.py` tienen su propia copia de la clase, y una prueba las compara.
+8. Nmapper usa `--host-timeout` solo cuando el usuario pone `host_timeout`.
+
+Pruebas: `test_valid_long_run_tests`. Para los minutos reales: `TLAMATINI_LONG_RUN_MINUTES=31`.
+
+## 2026-12-31 — El tiempo límite también detiene los programas que inició un ayudante que ya se cerró
+
+Commits posteriores a la etiqueta v2.5.1.
+
+**Algunos programas quedaban abiertos después del tiempo límite.** Windows une un programa con su padre solo mientras el padre está abierto. El Perl de Git inicia un programa por medio de un ayudante que se cierra enseguida, así que `_stop_tree` no podía encontrar ese programa. Pasaba en 16 agentes, y en LaTeXer con `latexmk`. También pasaba con los comandos que el chat ejecuta directamente (`execute_command`) y con su descompilador de Java, que tienen un límite de 10 minutos.
+
+**LaTeXer decía 0 páginas con un PDF correcto.** TeX corta las líneas de su registro a los 79 caracteres. Con una ruta larga, el número de páginas quedaba en la línea siguiente.
+
+**Conserva estas reglas:**
+
+1. Inicia un programa con tiempo límite con `_start_program`, o con `_run_bounded`, que lo usa. Pone una marca en `TLAMATINI_RUN_MARKS`, todos los programas de esa ejecución la heredan y `_stop_tree` la busca.
+2. Inicia los siguientes agentes de un flujo, y los programas que deben quedar abiertos, con `subprocess.Popen` normal. Con la marca, el límite los cerraría.
+3. No uses aquí un job de Windows. O rompe los scripts que inician programas separados, o no alcanza al Perl de Git.
+4. Una ejecución normal no cierra nada. Solo lo hace el límite, o una orden de detener.
+5. `tools.py` tiene su propia copia de `_start_program` y `_stop_tree` para `_run_command_bounded`. Mantenla idéntica a la de los agentes; una prueba las compara.
+6. Un comando directo que terminó por sí mismo y dejó un programa abierto, como `start app.exe`, lo abrió a propósito. El límite no cierra ese programa.
+7. `_parse_latex_log` une la línea cortada antes de leer el número de páginas.
+
+Pruebas: `test_shared_time_limits` (cada programa falso también inicia otro por medio de un ayudante que se cierra), `test_execute_command_bounded` y `test_latexer_agent`.
+
 ## 2026-12-31 — Muestra a quién está esperando, y el registro etiqueta cada mensaje
 
 Commits posteriores a la etiqueta v2.5.1. [Detalles](../changes/2026-12-31-wait-progress-line.md).

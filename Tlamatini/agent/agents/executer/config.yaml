@@ -27,7 +27,9 @@ non_blocking: false
 # Cuántos segundos puede durar el comando (máximo 604800, una semana).
 # null = la variable TLAMATINI_COMMAND_TIMEOUT o, si no existe, la entrada general
 # command_timeout_seconds de config.json (24 horas).
-# Al llegar al límite se detienen el comando y todos los programas que inició.
+# Un comando que sigue trabajando nunca se detiene por estos límites; pasado el límite, se
+# detiene, con todos los programas que inició, solo si no ha hecho nada durante 3 minutos.
+# Un número aquí es un límite exacto.
 command_timeout_seconds: null
 
 # Execute in a forked window

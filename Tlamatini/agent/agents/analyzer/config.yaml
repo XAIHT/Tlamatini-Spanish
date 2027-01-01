@@ -33,5 +33,7 @@ target_agents: []
 source_agents: []
 
 # Segundos que puede durar el comando. null = la entrada general de config.json
-# (quick_task_timeout_seconds). Al llegar al límite, el programa se detiene.
+# (quick_task_timeout_seconds). Un programa que sigue trabajando nunca se detiene por esto;
+# pasado el límite, solo se detiene si no ha hecho nada durante 3 minutos.
+# Un número aquí es un límite exacto.
 command_timeout_seconds: null
