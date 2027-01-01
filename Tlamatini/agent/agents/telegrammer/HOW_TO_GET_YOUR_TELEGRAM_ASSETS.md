@@ -8,7 +8,7 @@
 -->
 # Telegrammer Setup: Send A Telegram Message From Tlamatini
 
-> Última versión publicada: **[v2.5.1](../../../../docs/changes/2026-12-31-v2.5.1.md)**.
+> Última versión publicada: **[v2.5.2](../../../../docs/changes/2027-01-01-v2.5.2.md)**.
 
 
 This guide is for absolute beginners. Do one numbered step, then the next. No guessing, no third-party services, no numeric contact-book requirement.

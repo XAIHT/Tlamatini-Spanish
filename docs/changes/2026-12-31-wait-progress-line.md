@@ -2,7 +2,7 @@
 
 # Muestra a quién está esperando · 31 de diciembre de 2026
 
-Este cambio está en `main`, después de la versión 2.5.1. La próxima compilación lo incluye.
+Este cambio forma parte de la [versión 2.5.2](2027-01-01-v2.5.2.md).
 
 ## Una línea mientras un agente trabaja
 

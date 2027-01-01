@@ -286,7 +286,22 @@ def wizard_section(section):
 
 def release_sections(section, facts):
     return [
-        section("waitline", f"EN MAIN DESPUÉS DE v{facts['version']}", "Muestra a quién está esperando",
+        section("release252", f"PUBLICADO · v{facts['version']}", "Un trabajo en marcha nunca se corta",
+                "Una copia, una compilación o una descarga puede durar horas o días.",
+                body=[
+                    "Tlamatini detiene un programa solo cuando se cumplen dos cosas: pasó su límite, y durante tres "
+                    "minutos el programa y todo lo que inició no escribieron nada, no usaron el procesador ni movieron "
+                    "datos. El trabajo en otra máquina, como SSH, Docker o kubectl, tiene 24 horas de silencio.",
+                    "Un límite que dices en el chat o pones en el agente es exacto. Un programa sin fin, como ping -t, "
+                    "se detiene solo con Cancelar o Detener. Cuando se detiene un programa, también se detiene todo "
+                    "lo que inició, y se conserva el texto escrito antes.",
+                ], deck_points=[
+                    ("Sigue trabajando", "Continúa, incluso durante días."),
+                    ("Bloqueado de verdad", "Se detiene tras 3 minutos en silencio."),
+                    ("Tu propio límite", "Exacto cuando lo dices."),
+                    ("Sin fin", "Usa Cancelar o Detener."),
+                ]),
+        section("waitline", f"PUBLICADO · v{facts['version']}", "Muestra a quién está esperando",
                 "Una espera larga ya no parece un bloqueo.",
                 body=[
                     "Un agente puede necesitar muchos minutos. Mientras Tlamatini lo espera, una línea al final del "
@@ -295,7 +310,7 @@ def release_sections(section, facts):
                     "Tras un minuto en silencio, la línea lo dice.",
                     "La línea no es un mensaje. Nunca se guarda, el modelo no la lee y desaparece cuando termina la "
                     "espera. El mismo texto está en tlamatini.log, donde cada línea sobre el tamaño de una petición "
-                    "lleva ahora la etiqueta de su propio mensaje. La próxima compilación incluye los dos cambios.",
+                    "lleva ahora la etiqueta de su propio mensaje.",
                 ], deck_points=[
                     ("Quién trabaja", "El nombre del agente y el tiempo que lleva."),
                     ("Por dónde va", "Por ejemplo, imagen 1 de 2."),
@@ -305,7 +320,7 @@ def release_sections(section, facts):
         section("release251", f"PUBLICADO · v{facts['version']}", "Cuando se acaba el tiempo, el programa se detiene",
                 "Un límite para cada tipo de trabajo, y de verdad termina el programa.",
                 body=[
-                    "Cuando un agente ejecuta un programa y se cumple su tiempo límite, Tlamatini detiene ese programa "
+                    "Cuando el programa de un agente llega a su límite y ya no trabaja, Tlamatini detiene ese programa "
                     "y todo lo que inició, también en su propia ventana. Lo hace en unos dos segundos, conserva el "
                     "texto escrito hasta entonces y dice cuál era el límite. Tres entradas generales en config.json "
                     "sirven a todos los agentes.",

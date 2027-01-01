@@ -32,7 +32,7 @@ traducción anteriores que introduzcan diferencias de comportamiento.
 
 # Tlamatini instructions for Codex and every coding agent
 
-> Última versión publicada: **[v2.5.1](docs/changes/2026-12-31-v2.5.1.md)**.
+> Última versión publicada: **[v2.5.2](docs/changes/2027-01-01-v2.5.2.md)**.
 
 ## Archivos y firmas poscuánticas
 
@@ -51,7 +51,11 @@ para probar el código aislado y revisar la inclusión en automodificación y
 actualización. Tras regenerar los documentos, ejecuta
 `scripts/check_pqc_documentation.py` para comprobar los nombres que verá el usuario.
 
-## En `main` después de la v2.5.1 — Muestra a quién está esperando
+## v2.5.2 — Un trabajo en marcha nunca se corta
+
+Una copia, una compilación o una descarga puede durar horas o días. Tlamatini detiene un programa solo cuando pasó su límite y además lleva tres minutos sin trabajar. Un límite que tú dices en el chat es exacto. Mientras ella espera a un agente, una línea al final del chat dice quién está trabajando y cuánto lleva. Un programa sin fin, como `ping -t`, se detiene solo con Cancelar o Detener. [Notas de la versión](docs/changes/2027-01-01-v2.5.2.md)
+
+### Muestra a quién está esperando
 
 Mientras Tlamatini espera a un agente, una línea al final del chat dice cada 30 segundos, más o menos, qué agente está trabajando, por dónde va y cuánto lleva. La línea nunca se guarda y el modelo no la lee. Cada línea `[CONTEXT]` de `tlamatini.log` lleva ahora la etiqueta de su propio mensaje. Reglas para cambiarlo: [Waiting for an agent](docs/claude/multi-turn.md). [Detalles](docs/changes/2026-12-31-wait-progress-line.md)
 
@@ -235,7 +239,7 @@ las cuotas lo evalúen. Consulta [Modo de voz](docs/voice-mode.md) y el
   de resultados tardíos y aislamiento de cuenta; no aplicar texto a otra pestaña.
 - Incluir gestor, estilos, adaptadores y `canvas_documents_context.py` en recursos
   estáticos, importaciones y copia del código. No añadir agentes ni migraciones
-  por este módulo. Versión actual publicada: **2.5.1**.
+  por este módulo. Versión actual publicada: **2.5.2**.
 
 Contrato y comprobaciones: [pestañas del Canvas](docs/changes/2026-11-21-canvas-document-tabs.md)
 y [guía de edición](docs/canvas-editing.md).
@@ -577,7 +581,7 @@ Contract: [CLAUDE.md](CLAUDE.md) → *Self-modify*,
 for every page: each dropped file is recognised by its bytes and sent to its own mechanism, so an MCP
 .json imports everywhere and never errors, opens as text or navigates away."* It was published on GitHub
 on 2026-10-14 ("Tlamatini Release v1.83.0 Win11x64", marked Latest), so self-update delivered `v1.83.0` then;
-that historical runtime version was `1.83.0`. La versión actual es `v2.5.1`. `v1.83.0` carried everything in `v1.82.0` plus the three
+that historical runtime version was `1.83.0`. La versión actual es `v2.5.2`. `v1.83.0` carried everything in `v1.82.0` plus the three
 changes below. `v1.83.0` added no migration after 0213 (0214 arrived in v1.87.0); the frontend has 60 JS modules and 26
 stylesheets, and the live `STATIC_VERSION` cache suffix is now `-agent-catalog-1-quality-cleanup-1-usage-status-2`.
 

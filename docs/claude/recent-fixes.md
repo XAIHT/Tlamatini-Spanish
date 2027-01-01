@@ -8,11 +8,11 @@
 -->
 # Tlamatini — Recent Fixes / Gotchas (archived fix log)
 
-> Última versión publicada: **[v2.5.1](../changes/2026-12-31-v2.5.1.md)**.
+> Última versión publicada: **[v2.5.2](../changes/2027-01-01-v2.5.2.md)**.
 
 ## 2027-01-01 — Un trabajo que sigue avanzando nunca se detiene
 
-Commits posteriores a la etiqueta v2.5.1. [Detalles](../changes/2027-01-01-long-work.md).
+Publicado en la v2.5.2. [Detalles](../changes/2027-01-01-long-work.md).
 
 **Los límites cortaban trabajo válido.** Trece agentes detenían un programa a los 5 o 30 minutos aunque siguiera trabajando. Siete agentes dejaban de escuchar a un modelo lento, ACPXer cortaba al asistente a los 3 minutos y un comando directo del chat terminaba a los 10. Nmapper abandonaba un equipo a los 15 minutos sin que nadie lo pidiera.
 
@@ -31,7 +31,7 @@ Pruebas: `test_valid_long_run_tests`. Para los minutos reales: `TLAMATINI_LONG_R
 
 ## 2026-12-31 — El tiempo límite también detiene los programas que inició un ayudante que ya se cerró
 
-Commits posteriores a la etiqueta v2.5.1.
+Publicado en la v2.5.2.
 
 **Algunos programas quedaban abiertos después del tiempo límite.** Windows une un programa con su padre solo mientras el padre está abierto. El Perl de Git inicia un programa por medio de un ayudante que se cierra enseguida, así que `_stop_tree` no podía encontrar ese programa. Pasaba en 16 agentes, y en LaTeXer con `latexmk`. También pasaba con los comandos que el chat ejecuta directamente (`execute_command`) y con su descompilador de Java, que tienen un límite de 10 minutos.
 
@@ -51,7 +51,7 @@ Pruebas: `test_shared_time_limits` (cada programa falso también inicia otro por
 
 ## 2026-12-31 — Muestra a quién está esperando, y el registro etiqueta cada mensaje
 
-Commits posteriores a la etiqueta v2.5.1. [Detalles](../changes/2026-12-31-wait-progress-line.md).
+Publicado en la v2.5.2. [Detalles](../changes/2026-12-31-wait-progress-line.md).
 
 **Una espera larga parecía un bloqueo.** Mientras Image-Interpreter leía dos imágenes con un modelo local, el chat no mostraba nada durante minutos. Ahora una línea nombra al agente, su avance y el tiempo cada 30 segundos, más o menos.
 

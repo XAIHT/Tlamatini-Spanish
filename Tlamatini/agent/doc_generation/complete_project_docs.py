@@ -445,7 +445,7 @@ def release_statements(rel: dict, version: str) -> tuple[list[str], list[list[st
         f"**La última versión publicada es {version}.** Las dos ediciones tienen 95 agentes de flujo y 136 tarjetas.",
         f"Esta guía parte del commit `{rel['head_short']}`. Cada mensaje indica al modelo si se dictó o se escribió.",
         "Tlachihuani-Controller responde sobre Tlachihuani y lo maneja por ti.",
-        "Al cumplirse su tiempo límite se detienen el programa y todo lo que inició, en todos los agentes.",
+        "Un programa que sigue trabajando nunca se corta, aunque tarde horas.",
     ]
     points = [("Última versión publicada", version),
               ("Commit base inspeccionado", rel["head_short"]),
