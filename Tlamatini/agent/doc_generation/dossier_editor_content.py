@@ -286,6 +286,22 @@ def wizard_section(section):
 
 def release_sections(section, facts):
     return [
+        section("waitline", f"EN MAIN DESPUÉS DE v{facts['version']}", "Muestra a quién está esperando",
+                "Una espera larga ya no parece un bloqueo.",
+                body=[
+                    "Un agente puede necesitar muchos minutos. Mientras Tlamatini lo espera, una línea al final del "
+                    "chat dice cada 30 segundos, más o menos, qué agente está trabajando y cuánto lleva. Cuando el "
+                    "registro del agente dice por dónde va, la línea también lo muestra, por ejemplo imagen 1 de 2. "
+                    "Tras un minuto en silencio, la línea lo dice.",
+                    "La línea no es un mensaje. Nunca se guarda, el modelo no la lee y desaparece cuando termina la "
+                    "espera. El mismo texto está en tlamatini.log, donde cada línea sobre el tamaño de una petición "
+                    "lleva ahora la etiqueta de su propio mensaje. La próxima compilación incluye los dos cambios.",
+                ], deck_points=[
+                    ("Quién trabaja", "El nombre del agente y el tiempo que lleva."),
+                    ("Por dónde va", "Por ejemplo, imagen 1 de 2."),
+                    ("Si está en silencio", "La línea lo dice tras un minuto."),
+                    ("Solo una línea", "No se guarda y se va al terminar."),
+                ]),
         section("release251", f"PUBLICADO · v{facts['version']}", "Cuando se acaba el tiempo, el programa se detiene",
                 "Un límite para cada tipo de trabajo, y de verdad termina el programa.",
                 body=[

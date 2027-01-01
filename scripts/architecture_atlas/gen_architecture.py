@@ -2427,7 +2427,7 @@ def sheet_release_232():
     cards = [
         ['Espera hasta que termina', 'Lagents', [
             '[[agent/tools.py]]: `chat_agent_run_wait` vuelve cuando el agente termina.',
-            'Cancelar o un mensaje nuevo termina la espera al instante.',
+            'Una línea en el chat nombra al agente cada 30 s. Cancelar termina la espera.',
         ]],
         ['Lento no es atascado', 'Lintelligence', [
             '[[run_liveness.py]] mira el registro, los procesos y los programas locales en uso.',

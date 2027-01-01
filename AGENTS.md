@@ -51,6 +51,10 @@ para probar el código aislado y revisar la inclusión en automodificación y
 actualización. Tras regenerar los documentos, ejecuta
 `scripts/check_pqc_documentation.py` para comprobar los nombres que verá el usuario.
 
+## En `main` después de la v2.5.1 — Muestra a quién está esperando
+
+Mientras Tlamatini espera a un agente, una línea al final del chat dice cada 30 segundos, más o menos, qué agente está trabajando, por dónde va y cuánto lleva. La línea nunca se guarda y el modelo no la lee. Cada línea `[CONTEXT]` de `tlamatini.log` lleva ahora la etiqueta de su propio mensaje. Reglas para cambiarlo: [Waiting for an agent](docs/claude/multi-turn.md). [Detalles](docs/changes/2026-12-31-wait-progress-line.md)
+
 ## v2.5.1 — Cuando se acaba el tiempo, el programa se detiene
 
 Cuando un agente ejecuta un programa y se cumple su tiempo límite, Tlamatini ahora detiene ese programa y todo lo que inició, también en su propia ventana. Tres límites generales en `config.json` sirven a todos los agentes: `command_timeout_seconds` (24 horas), `quick_task_timeout_seconds` (5 minutos) y `long_task_timeout_seconds` (30 minutos). Para usar otro límite una vez, dilo en el chat o escríbelo en el agente de tu flujo. [Notas de la versión](docs/changes/2026-12-31-v2.5.1.md)

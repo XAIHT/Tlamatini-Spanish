@@ -10,6 +10,23 @@
 
 > Última versión publicada: **[v2.5.1](../changes/2026-12-31-v2.5.1.md)**.
 
+## 2026-12-31 — Muestra a quién está esperando, y el registro etiqueta cada mensaje
+
+Commits posteriores a la etiqueta v2.5.1. [Detalles](../changes/2026-12-31-wait-progress-line.md).
+
+**Una espera larga parecía un bloqueo.** Mientras Image-Interpreter leía dos imágenes con un modelo local, el chat no mostraba nada durante minutos. Ahora una línea nombra al agente, su avance y el tiempo cada 30 segundos, más o menos.
+
+**Las líneas `[CONTEXT]` llevaban la etiqueta equivocada.** Un solo hilo mide las peticiones de todos los mensajes y conservaba la etiqueta del mensaje que lo había iniciado. Ahora cada petición trae su propio contexto.
+
+**Conserva estas reglas:**
+
+1. La línea pasa por `self_healing.notify_progress` como un marco `agent-progress`. Nunca la conviertas en un `agent_message`: la página la tomaría como la respuesta y soltaría el botón Cancelar.
+2. Nunca la guardes ni se la des al modelo.
+3. `ContextMeter` guarda `contextvars.copy_context()` cuando recibe una petición y mide dentro de ese contexto. Otro hilo que atienda varios mensajes necesita lo mismo.
+4. `agent.tools` necesita su entrada en LOGGING de `settings.py`; sin ella se pierden las líneas `[RUN-WAIT]`.
+
+Pruebas: `test_run_wait_progress` y `test_context_governor`.
+
 ## 2026-12-31 — Los límites de tiempo y la detección de bloqueos son exactos con scripts y copias largas
 
 Se encontró con bucles y copias de archivos de varios minutos en Executer y Pythonxer, solos y dentro de Tlamatini en marcha.
