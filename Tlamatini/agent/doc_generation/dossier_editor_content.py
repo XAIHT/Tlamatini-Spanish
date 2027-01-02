@@ -14,6 +14,19 @@ def editor_sections(section):
                     ('Consultar', 'Reconecta con el ID del trabajo de Jobs.'),
                     ('Verificar', 'Lee la ruta de entrega y el SHA-256 del manifiesto.'),
                 ]),
+        section("torrent_erasure", "TORRENTER", "Revisa los archivos antes de borrarlos",
+                "Tlachihuani 1.15.1 muestra por separado en XT las copias de trabajo y las entregadas.",
+                body=[
+                    "Remove record conserva todos los archivos. Para borrarlos, detén una descarga y espera a que termine la entrega. Elige Erase files… y deja abierta la ventana de descargas.",
+                    "Antes de que pasen dos minutos, abre Review erasure en XT. Revisa el ID de la descarga, las rutas completas y los tamaños en bytes. Elige Authorize erasure solo si quieres borrar toda la lista.",
+                    "Torrenter comprueba la carpeta registrada, incluso si usó content_generated. Conserva los archivos previos y las copias entregadas que no puede demostrar que creó. Si cambió el destino o un archivo, se detiene antes de borrar.",
+                    "Si se interrumpe el borrado, algunos archivos podrían haberse eliminado. Comprueba el resultado y actualiza la lista antes de volver a intentarlo.",
+                ], deck_points=[
+                    ('Conservar', 'Remove record quita la descarga de la lista y conserva los archivos.'),
+                    ('Solicitar', 'Detén una descarga, espera a que termine la entrega y elige Erase files…'),
+                    ('Revisar en XT', 'En dos minutos, comprueba el ID, las rutas completas y los tamaños en bytes.'),
+                    ('Autorizar', 'Authorize erasure abarca toda la lista. Comprueba el resultado.'),
+                ]),
         section("interaction_settings", "CONFIGURACIÓN · v1.91.0", "Elige cómo escribe y cómo enseña",
                 "Config → Live Editor & Terminater abre un diálogo compartido en el chat y en los paneles de control.",
                 body=[

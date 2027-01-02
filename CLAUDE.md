@@ -71,6 +71,10 @@ Una copia, una compilación o una descarga puede durar horas o días. Tlamatini 
 
 Cuando un agente ejecuta un programa y se cumple su tiempo límite, Tlamatini ahora detiene ese programa y todo lo que inició, también en su propia ventana. Tres límites generales en `config.json` sirven a todos los agentes: `command_timeout_seconds` (24 horas), `quick_task_timeout_seconds` (5 minutos) y `long_task_timeout_seconds` (30 minutos). Para usar otro límite una vez, dilo en el chat o escríbelo en el agente de tu flujo. [Notas de la versión](docs/changes/2026-12-31-v2.5.1.md)
 
+## Guías de Tlachihuani y borrado de archivos
+
+Mantén las guías del controlador en ambos idiomas y el catálogo local al día con [Tlachihuani 1.15.1](https://github.com/XAIHT/Tlachihuani/blob/v1.15.1/docs/releases/v1.15.1.md). **Remove record** conserva los archivos. Para usar **Erase files…**, [revisa cada copia en XT](docs/torrenter.md#file-erasure). Solo la persona frente al equipo puede autorizar la lista. Respeta la carpeta de entrega registrada, incluso si es `content_generated`. El ID del recibo por sí solo no confirma el borrado.
+
 ## v2.5.0 — Tlachihuani-Controller conoce y maneja Tlachihuani
 
 Pregúntale a Tlamatini cómo conectar tu teléfono, crear una seña o escribir una píldora de flujo. El nuevo agente Tlachihuani-Controller responde con las guías de Tlachihuani, con los nombres reales de los botones, y hace los pasos que un programa puede hacer. Funciona en el chat, en Compact mode y en tus flujos. Con Ask Execs apagado, nunca pide permiso en el chat. [Notas de la versión](docs/changes/2026-12-29-v2.5.0.md)

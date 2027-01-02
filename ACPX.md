@@ -10,6 +10,8 @@
 
 > Última versión publicada: **[v2.5.2](docs/changes/2027-01-01-v2.5.2.md)**.
 
+En [Tlachihuani 1.15.1](docs/torrenter.md#file-erasure), quitar el registro conserva los archivos. Para borrarlos hay que revisar por separado cada ruta y tamaño en XT desde la computadora.
+
 ## Conservado de v1.92.3 — Descargas, actualizaciones y aislamiento de compilaciones
 
 Torrenter permite gestionar las descargas de cada cuenta desde el chat y el panel de control agéntico. El Editor en vivo y Terminater admiten hasta 250 WPM. El actualizador distribuye el desinstalador y conserva la bóveda. Cada compilación mantiene un bloqueo sobre el entorno de Python correspondiente a sus dependencias. Consulta el [registro de v1.92.3](docs/changes/2026-11-01-v1.92.3.md).

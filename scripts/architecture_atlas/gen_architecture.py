@@ -2264,8 +2264,8 @@ def sheet_torrenter():
         "Un nodo puede esperar la entrega. Pausar/detener la descarga termina la espera; los plazos no cancelan Jobs.",
     ], h=72, size=15, tsize=14)
     box(sh.body, 215, TOP - 82, 193, "Lpersistence", "4. Comprueba la copia entregada", [
-        "Lee la ruta y el SHA-256 del manifiesto publicado. El destino es Descargas de Windows o la carpeta content_generated de la edición.",
-        "Las referencias privadas y los registros van en TorrenterData. Para borrar archivos hay que aprobar la vista previa correspondiente en XT.",
+        "Verifica la ruta y el SHA-256 del manifiesto. Tlachihuani 1.15.1 usa el destino registrado, incluso content_generated.",
+        "XT pide aprobar rutas y tamaños en bytes. Torrenter conserva las copias entregadas si no puede probar que las creó.",
     ], h=72, size=15, tsize=14)
     box(sh.body, 12, TOP - 164, 193, "Lbuild", "Distribuir una actualización", [
         "El registro del paquete identifica Uninstaller.exe. El actualizador instala la copia verificada y conserva la bóveda data.keys existente.",

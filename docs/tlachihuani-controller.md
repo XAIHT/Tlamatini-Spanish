@@ -39,7 +39,7 @@ Escribe un paso por línea. Las mayúsculas no importan. Los pasos en inglés ta
 | `pon la seña Open hand = Page Down`, `seña Open hand encendida` | Cambia lo que hace una seña |
 | `practica Cierra`, `gesto Cierra encendido` | Abre Practice para un gesto, o lo enciende |
 | `abre el flujo C:/Flujos/reporte.flw` | Abre un flujo en Flow Pills sin ejecutarlo |
-| `ejecuta el flujo reporte`, `detén la ejecución 1` | Ejecuta o detiene un flujo. Ejecutar siempre te pregunta antes |
+| `ejecuta el flujo reporte`, `detén la ejecución 1` | Ejecuta o detiene un flujo. Con Ask Execs activado, Tlamatini pregunta antes de iniciarlo |
 | `lee el registro 40` | Lee las últimas líneas del registro de Tlachihuani |
 | `do CAPACIDAD {"ajuste": "valor"}` | Usa cualquier capacidad de la lista por su nombre |
 | `espera 5` | Espera esos segundos |
@@ -68,18 +68,26 @@ guarda la píldora
 
 ## Qué pregunta y qué nunca hace
 
-- **Con Ask Execs encendido, pregunta antes**, con **Permitir** y **Denegar**, para ejecutar un flujo, detener un servicio, cerrar Flow Pills o quitar una conexión. Apagado, hace lo que le dices sin preguntar.
+- **Con Ask Execs activado**, Tlamatini ofrece **Permitir** y **Denegar** antes de ejecutar un flujo, detener un servicio, cerrar Flow Pills o quitar una conexión. Al desactivarlo se omite esa pregunta en el chat. Las autorizaciones de XT siguen siendo necesarias.
 - **Desde tu teléfono**, con Ask Execs encendido, también pregunta antes de encender la cámara. Nunca corta la conexión que estás usando.
 - **Lo que no se puede deshacer** (borrar un gesto, borrar cuentas viejas) se aprueba en la ventana de XT, en la computadora.
 - **Nunca lee, escribe ni guarda** contraseñas ni llaves de computadora (`xrc_…`). Las pegas tú.
-- **Nunca se da acceso a sí misma.** Tú permites las cuentas y apruebas los dispositivos.
-- Los torrents son de [Torrenter](torrenter.md), y su propia página del chat, de [Tlamatini-Controller](tlamatini-controller.md).
+- **El agente no puede concederse acceso a sí mismo.** Tú autorizas las cuentas y apruebas los dispositivos.
+- Para manejar la página del chat, usa [Tlamatini-Controller](tlamatini-controller.md).
+
+## Descargas de Torrenter
+
+Usa [Torrenter](torrenter.md) para gestionar las descargas. Tlachihuani-Controller puede mostrarte las instrucciones (`guía descargas`), consultar los servicios (`estado servicios`) y abrir la ventana de revisión del borrado.
+
+Elige **Remove record** para conservar todos los archivos. Para borrarlos, conserva el registro y elige [**Erase files…**](torrenter.md#file-erasure) en **Descargas de Torrenter**.
+
+[Tlachihuani 1.15.1](https://github.com/XAIHT/Tlachihuani/blob/v1.15.1/docs/releases/v1.15.1.md), publicado el 1 de enero de 2027, muestra por separado en XT cada copia de trabajo y cada copia entregada. Tienes dos minutos para comprobar el identificador de la descarga, la ruta completa de cada copia y su tamaño en bytes. Elige **Authorize erasure** en la computadora solo si quieres borrar todas las copias de la lista. Ni el chat ni el teléfono pueden dar ese permiso.
 
 ## Qué depende de tu Tlachihuani
 
 El agente lee la lista de capacidades del Tlachihuani de esta computadora. Con uno que no tiene esa lista ya funcionan: las guías, `estado`, `revisa el teléfono`, los servicios, `inicia handgi`, el control por manos, abrir ventanas, abrir flujos y escribir archivos de gestos y píldoras. Para lo demás te dice dónde está el botón (`needs_newer`).
 
-Cuando Tlachihuani agrega algo, la lista lo trae. Aquí no hay que cambiar nada.
+La versión instalada determina qué acciones puede ejecutar el agente. Tlamatini también incluye sus propias copias de las guías y de la lista de capacidades. Actualízalas cuando cambien los controles de Tlachihuani.
 
 ## Resultados
 
