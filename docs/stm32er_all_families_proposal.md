@@ -2,7 +2,7 @@
 
 > Propuesta histórica. Consulta [las placas y los entornos compatibles en 2.2.0](firmware-development.md).
 
-> Última versión publicada: **[v2.5.2](changes/2027-01-01-v2.5.2.md)**.
+> Última versión publicada: **[v2.5.3](changes/2027-01-02-v2.5.3.md)**.
 
 
 **Author:** prepared for Angela López Mendoza, creator of Tlamatini

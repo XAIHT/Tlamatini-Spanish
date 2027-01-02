@@ -12,7 +12,11 @@
 
 # ⛔ PRIVATE DATA GUARD — ABSOLUTE, NON-NEGOTIABLE, READ FIRST ⛔
 
-> Última versión publicada: **[v2.5.2](docs/changes/2027-01-01-v2.5.2.md)**.
+> Última versión publicada: **[v2.5.3](docs/changes/2027-01-02-v2.5.3.md)**.
+
+## v2.5.3 — Tlamatini conoce Tlachihuani 1.15.1
+
+Pregúntale a Tlamatini por Tlachihuani y responde con los pasos actuales: cómo borrar los archivos de una descarga después de revisarlos en XT, cómo conectar hasta ocho cuentas de xaiht.org en una computadora y cómo actualizar Tlachihuani. Las guías viajan dentro de Tlamatini, y la descarga 2.5.3 las incluye. [Notas de la versión](docs/changes/2027-01-02-v2.5.3.md)
 
 ## v2.5.2 — Un trabajo en marcha nunca se corta
 
@@ -213,7 +217,7 @@ siguen pendientes. Consulta [uso, límites y evidencia](docs/changes/2026-11-23-
   de resultados tardíos y aislamiento de cuenta; no aplicar texto a otra pestaña.
 - Incluir gestor, estilos, adaptadores y `canvas_documents_context.py` en recursos
   estáticos, importaciones y copia del código. No añadir agentes ni migraciones
-  por este módulo. Versión actual publicada: **2.5.2**.
+  por este módulo. Versión actual publicada: **2.5.3**.
 
 Contrato y comprobaciones: [pestañas del Canvas](docs/changes/2026-11-21-canvas-document-tabs.md)
 y [guía de edición](docs/canvas-editing.md).

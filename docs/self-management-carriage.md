@@ -1,6 +1,6 @@
 # Self-modify and self-update carriage review
 
-> Última versión publicada: **[v2.5.2](changes/2027-01-01-v2.5.2.md)**.
+> Última versión publicada: **[v2.5.3](changes/2027-01-02-v2.5.3.md)**.
 
 ## Catálogo de prompts
 

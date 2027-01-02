@@ -8,7 +8,15 @@
 -->
 # Tlamatini — Recent Fixes / Gotchas (archived fix log)
 
-> Última versión publicada: **[v2.5.2](../changes/2027-01-01-v2.5.2.md)**.
+> Última versión publicada: **[v2.5.3](../changes/2027-01-02-v2.5.3.md)**.
+
+## 2027-01-02 — Una descarga sólo lleva las guías que existían al compilarla
+
+Publicado en la v2.5.3.
+
+Las descargas 2.5.2 se compilaron desde la etiqueta, antes del commit que trajo las guías de Tlachihuani 1.15.1. El sitio y la documentación decían 1.15.1 y la aplicación instalada decía 1.15.0. Una etiqueta publicada nunca se mueve, así que la solución es una versión nueva.
+
+Reglas: cuando cambie `knowledge/`, publica una versión nueva de Tlamatini. Antes de publicar, compara la etiqueta con `main`. Si cambias una descripción en `agents_descriptions.md`, ejecuta `python scripts/update_flow_catalog.py`; `test_flow_knowledge` avisa si falta.
 
 ## 2027-01-01 — Un trabajo que sigue avanzando nunca se detiene
 

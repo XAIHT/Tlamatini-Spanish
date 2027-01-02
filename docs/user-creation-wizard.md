@@ -1,7 +1,7 @@
 <!-- Tlamatini Author Banner — Created by Angela López Mendoza · @angelahack1 -->
 # Crear una cuenta administrativa en Tlamatini-Spanish
 
-> Última versión publicada: **[v2.5.2](changes/2027-01-01-v2.5.2.md)**.
+> Última versión publicada: **[v2.5.3](changes/2027-01-02-v2.5.3.md)**.
 
 El asistente integrado abre la consola real de cuentas de Django de esta
 instancia. Devuelve el control al chat mientras introduces los datos. La

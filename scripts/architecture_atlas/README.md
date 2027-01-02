@@ -1,6 +1,6 @@
 # Atlas de arquitectura: regenerar `Tlamatini-Architecture.pdf`
 
-> Última versión publicada: **[v2.5.2](../../docs/changes/2027-01-01-v2.5.2.md)**.
+> Última versión publicada: **[v2.5.3](../../docs/changes/2027-01-02-v2.5.3.md)**.
 
 `Tlamatini-Architecture.pdf`, en la raíz del repositorio, es un atlas de
 arquitectura en hojas A3. **Cada archivo de aplicación de su inventario declarado**

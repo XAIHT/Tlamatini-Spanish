@@ -1,7 +1,7 @@
 <!-- Tlamatini Author Banner — Angela López Mendoza · @angelahack1 -->
 # Interactor: enseñanza en el editor en vivo del Canvas
 
-> Última versión publicada: **[v2.5.2](changes/2027-01-01-v2.5.2.md)**.
+> Última versión publicada: **[v2.5.3](changes/2027-01-02-v2.5.3.md)**.
 
 Interactor is a module, not a workflow agent. It connects the existing chat and
 CodeMirror editor without another process or terminal. Enable **Multi-Turn** and

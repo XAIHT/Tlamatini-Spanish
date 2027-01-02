@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/XAIHT/Tlamatini-Spanish/releases/tag/v2.5.2"><img src="https://img.shields.io/badge/RELEASE-v2.5.2-38BDF8?style=for-the-badge&labelColor=101827" alt="Tlamatini versión de lanzamiento v2.5.2" /></a>
+  <a href="https://github.com/XAIHT/Tlamatini-Spanish/releases/tag/v2.5.3"><img src="https://img.shields.io/badge/RELEASE-v2.5.3-38BDF8?style=for-the-badge&labelColor=101827" alt="Tlamatini versión de lanzamiento v2.5.3" /></a>
   <a href="#installation"><img src="https://img.shields.io/badge/WINDOWS-10%20%7C%2011-14B8A6?style=for-the-badge&labelColor=101827" alt="Windows 10 and 11" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/OPEN%20SOURCE-MIT-E9C46A?style=for-the-badge&labelColor=101827" alt="MIT open source" /></a>
   <a href="https://discord.gg/WFQsrskgc"><img src="https://img.shields.io/badge/DISCORD-JOIN%20US-818CF8?style=for-the-badge&labelColor=101827&logo=discord&logoColor=white" alt="Join the community on Discord" /></a>
@@ -31,7 +31,7 @@
   <a href="https://xaiht.org">Sitio web</a> ·
   <a href="BookOfTlamatini.md">Guía completa</a> ·
   <a href="Tlamatini-Architecture.pdf">Atlas de arquitectura</a> ·
-  <a href="docs/changes/2027-01-01-v2.5.2.md">Novedades</a>
+  <a href="docs/changes/2027-01-02-v2.5.3.md">Novedades</a>
 </p>
 
 > > [!IMPORTANT]
@@ -52,7 +52,11 @@
 </p>
 
 
-> Última versión publicada: **[v2.5.2](docs/changes/2027-01-01-v2.5.2.md)**.
+> Última versión publicada: **[v2.5.3](docs/changes/2027-01-02-v2.5.3.md)**.
+
+## v2.5.3 — Tlamatini conoce Tlachihuani 1.15.1
+
+Pregúntale a Tlamatini por Tlachihuani y responde con los pasos actuales: cómo borrar los archivos de una descarga después de revisarlos en XT, cómo conectar hasta ocho cuentas de xaiht.org en una computadora y cómo actualizar Tlachihuani. Las guías viajan dentro de Tlamatini, y la descarga 2.5.3 las incluye. [Notas de la versión](docs/changes/2027-01-02-v2.5.3.md)
 
 ## v2.5.2 — Un trabajo en marcha nunca se corta
 
@@ -258,7 +262,7 @@ El compilador combinado anticipa el número que informará cada edición antes d
 
 ## Edita, aprende, ejecuta
 
-La versión 2.5.2 mantiene a Tlamatini cerca del trabajo mismo: **un canvas editable, una tutora que lee tu texto en vivo y terminales reales que puedes ver.**
+La versión 2.5.3 mantiene a Tlamatini cerca del trabajo mismo: **un canvas editable, una tutora que lee tu texto en vivo y terminales reales que puedes ver.**
 
 ### ✍️ Edita el archivo junto a la conversación
 
@@ -327,11 +331,11 @@ segmento de enseñanza, elige qué dice y cuándo, y deja que la voz termine ant
 teclear. Los presets **Estándar** y **Aprendizaje guiado** te dan un punto de partida;
 la Vista previa te deja probar el borrador antes de guardar. [Explora la configuración →](docs/interaction-settings.md)
 
-**Versión de lanzamiento [2.5.2](docs/changes/2027-01-01-v2.5.2.md).** Torrenter permite gestionar las descargas de cada cuenta desde el chat y el panel de control agéntico. El Editor en vivo y Terminater admiten hasta 250 WPM. El actualizador distribuye el desinstalador y conserva la bóveda. Cada compilación mantiene un bloqueo sobre el entorno de Python correspondiente a sus dependencias.
+**Versión de lanzamiento [2.5.3](docs/changes/2027-01-02-v2.5.3.md).** Torrenter permite gestionar las descargas de cada cuenta desde el chat y el panel de control agéntico. El Editor en vivo y Terminater admiten hasta 250 WPM. El actualizador distribuye el desinstalador y conserva la bóveda. Cada compilación mantiene un bloqueo sobre el entorno de Python correspondiente a sus dependencias.
 
 **Desde [v1.91.0](docs/changes/2026-10-23-v1.91.0.md):** el diálogo de configuración
 compartido controla el comportamiento real del editor y de la terminal en el chat y en ambos
-paneles de control. Esta configuración está incluida en la versión de lanzamiento **2.5.2**.
+paneles de control. Esta configuración está incluida en la versión de lanzamiento **2.5.3**.
 
 **Historial de releases:** la edición en el canvas llegó con la v1.89.0; la tutoría del editor en vivo encabeza la [v1.90.0](docs/changes/2026-10-22-v1.90.0.md), junto con las terminales visibles que se presentaron en la [v1.88.0](docs/changes/2026-10-20-v1.88.0.md). El [registro de 1.97.0](docs/changes/2026-11-21-v1.97.0.md) agregó el Canvas con varios documentos, el [registro de 1.99.0](docs/changes/2026-11-30-v1.99.0.md) agregó el modo de voz, el [registro de 1.100.0](docs/changes/2026-12-01-v1.100.0.md) agregó el steering y las respuestas habladas, el [registro de 1.101.0](docs/changes/2026-12-03-v1.101.0.md) agregó hablarle encima, el [registro de 1.102.0-beta.1](docs/changes/2026-12-05-v1.102.0-beta.1.md) agregó los comandos de voz y la escucha en la tarjeta gráfica, el [registro de 1.103.0](docs/changes/2026-12-06-v1.103.0.md) agregó el botón Guiar, el [registro de 1.105.0](docs/changes/2026-12-07-v1.105.0.md) agregó el modo de voz y su avatar que se turnan y la instalación justo donde dices, y el [registro de 1.105.1](docs/changes/2026-12-09-v1.105.1.md) documenta las peticiones largas de voz. La [guía de la versión 2.0.0](docs/changes/2026-12-12-v2.0.0.md) explica la migración de herramientas. La [versión 2.1.0](docs/changes/2026-12-12-v2.1.0.md) identifica los mensajes de voz y de texto.
 
@@ -438,10 +442,10 @@ Tú eliges los proyectos, los tools y los servicios involucrados. «Local-first�
 
 ### 1 · Instala Tlamatini
 
-Descarga **`Tlamatini-Spanish_Release_v2.5.2_Win11x64.zip`** y **`Tlamatini-Spanish_Release_v2.5.2_Win11x64.zip.sha256`** desde [Tlamatini en español v2.5.2 para Windows 11 x64](https://github.com/XAIHT/Tlamatini-Spanish/releases/tag/v2.5.2). Abre PowerShell en la carpeta de descargas y verifica el nombre del archivo y su huella.
+Descarga **`Tlamatini-Spanish_Release_v2.5.3_Win11x64.zip`** y **`Tlamatini-Spanish_Release_v2.5.3_Win11x64.zip.sha256`** desde [Tlamatini en español v2.5.3 para Windows 11 x64](https://github.com/XAIHT/Tlamatini-Spanish/releases/tag/v2.5.3). Abre PowerShell en la carpeta de descargas y verifica el nombre del archivo y su huella.
 
 ```powershell
-$zip = 'Tlamatini-Spanish_Release_v2.5.2_Win11x64.zip'
+$zip = 'Tlamatini-Spanish_Release_v2.5.3_Win11x64.zip'
 $sha = [Security.Cryptography.SHA256]::Create()
 $stream = [IO.File]::OpenRead((Resolve-Path -LiteralPath $zip -ErrorAction Stop).Path)
 try {

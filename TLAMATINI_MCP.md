@@ -10,7 +10,7 @@
 
 [Migración de las llamadas directas en 2.0.0](docs/changes/2026-12-12-v2.0.0.md).
 
-> Última versión publicada: **[v2.5.2](docs/changes/2027-01-01-v2.5.2.md)**.
+> Última versión publicada: **[v2.5.3](docs/changes/2027-01-02-v2.5.3.md)**.
 
 En [Tlachihuani 1.15.1](docs/torrenter.md#file-erasure), quitar el registro conserva los archivos. Para borrarlos hay que revisar por separado cada ruta y tamaño en XT desde la computadora.
 

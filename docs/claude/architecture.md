@@ -8,7 +8,7 @@
 -->
 # Tlamatini — Architecture & Core Systems
 
-> Última versión publicada: **[v2.5.2](../changes/2027-01-01-v2.5.2.md)**.
+> Última versión publicada: **[v2.5.3](../changes/2027-01-02-v2.5.3.md)**.
 
 ## Modo de voz — la compuerta de sonido para peticiones largas (v1.105.1)
 

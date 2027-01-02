@@ -1,6 +1,6 @@
 # Torrenter
 
-> Última versión publicada: **[v2.5.2](changes/2027-01-01-v2.5.2.md)**.
+> Última versión publicada: **[v2.5.3](changes/2027-01-02-v2.5.3.md)**.
 
 [Tlachihuani 1.15.1](https://github.com/XAIHT/Tlachihuani/blob/v1.15.1/docs/releases/v1.15.1.md), publicado el 1 de enero de 2027, incorpora [comprobaciones antes de borrar archivos](#file-erasure). Actualiza Tlachihuani por separado para que Jobs y XT incluyan estos cambios.
 

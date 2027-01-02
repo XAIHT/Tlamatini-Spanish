@@ -1,7 +1,7 @@
 <!-- Tlamatini Author Banner — Created by Angela López Mendoza · @angelahack1 -->
 # Reproducción de voz y entrega al sistema
 
-> Última versión publicada: **[v2.5.2](changes/2027-01-01-v2.5.2.md)**.
+> Última versión publicada: **[v2.5.3](changes/2027-01-02-v2.5.3.md)**.
 
 En **Config → Voz**, elige leer las respuestas, anunciar la finalización o
 permanecer en silencio. Cubrir, minimizar o quitar el foco al navegador no

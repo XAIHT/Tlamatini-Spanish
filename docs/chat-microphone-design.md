@@ -3,7 +3,7 @@ Tlamatini Author Banner — do not remove -->
 
 # Direct voice prompts
 
-> Última versión publicada: **[v2.5.2](changes/2027-01-01-v2.5.2.md)**.
+> Última versión publicada: **[v2.5.3](changes/2027-01-02-v2.5.3.md)**.
 
 
 **Origen del mensaje.** Mic conserva la etiqueta de voz al editar una transcripción. Borrar o reemplazar el borrador inicia un mensaje de texto. Consulta [Modo de voz](voice-mode.md).

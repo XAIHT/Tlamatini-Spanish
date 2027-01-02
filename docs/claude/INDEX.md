@@ -8,7 +8,11 @@
 -->
 # docs/claude/ — Tlamatini AI-Assistant Docs Index
 
-> Última versión publicada: **[v2.5.2](../changes/2027-01-01-v2.5.2.md)**.
+> Última versión publicada: **[v2.5.3](../changes/2027-01-02-v2.5.3.md)**.
+
+## v2.5.3 — Tlamatini conoce Tlachihuani 1.15.1
+
+Pregúntale a Tlamatini por Tlachihuani y responde con los pasos actuales: cómo borrar los archivos de una descarga después de revisarlos en XT, cómo conectar hasta ocho cuentas de xaiht.org en una computadora y cómo actualizar Tlachihuani. Las guías viajan dentro de Tlamatini, y la descarga 2.5.3 las incluye. [Notas de la versión](../changes/2027-01-02-v2.5.3.md)
 
 ## v2.5.2 — Un trabajo en marcha nunca se corta
 

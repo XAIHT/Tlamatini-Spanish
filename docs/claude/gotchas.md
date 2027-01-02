@@ -8,7 +8,7 @@
 -->
 # Tlamatini — Gotchas, Build/Lint, Roadmap, Work Style
 
-> Última versión publicada: **[v2.5.2](../changes/2027-01-01-v2.5.2.md)**.
+> Última versión publicada: **[v2.5.3](../changes/2027-01-02-v2.5.3.md)**.
 
 ## Modo de voz: fallos que hay que evitar (la compuerta de sonido, v1.105.1)
 

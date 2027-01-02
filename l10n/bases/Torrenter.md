@@ -1,6 +1,6 @@
 # Porteo de Torrenter · 31 de octubre de 2026
 
-> Última versión publicada: **[v2.5.2](../../docs/changes/2027-01-01-v2.5.2.md)**.
+> Última versión publicada: **[v2.5.3](../../docs/changes/2027-01-02-v2.5.3.md)**.
 
 Solicitud de Angela, conservada para la bitácora de cambios:
 

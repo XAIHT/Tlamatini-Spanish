@@ -2449,7 +2449,7 @@ def sheet_release_232():
 
 
 def sheet_current_release():
-    sh = new_sheet('Archivos postcuánticos y borradores protegidos',
+    sh = new_sheet('Guías de Tlachihuani, archivos postcuánticos y borradores',
                    f"Última versión publicada {TAG}", "integration")
     cards = [
         ['Cifrado de archivos', 'Lintelligence', [
@@ -2460,9 +2460,9 @@ def sheet_current_release():
             'Usa un par ML-DSA-87 con KyberSigner y KyberVerifSign.',
             'KyberCertIssuer emite certificados para una cadena privada.',
         ]],
-        ['Flujos existentes', 'Ltransport', [
-            'Los flujos de búferes antiguos se abren con LegacyBufferKeys.',
-            'En clientes MCP sustituye kyber_keygen por legacybufferkeys.',
+        ['Tlachihuani 1.15.1', 'Ltransport', [
+            'Pregunta cómo borrar una descarga, conectar cuentas o actualizarlo.',
+            'Tlachihuani-Controller responde con guías que van en Tlamatini.',
         ]],
         ['Prompts y Canvas', 'Lpresentation', [
             'Las 136 tarjetas conservan sus modos. La 8 lista las carpetas permitidas.',
