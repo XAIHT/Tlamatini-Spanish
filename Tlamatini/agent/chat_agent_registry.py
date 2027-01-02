@@ -2227,10 +2227,11 @@ WRAPPED_CHAT_AGENT_SPECS: tuple[ChatWrappedAgentSpec, ...] = (
         tool_description="Chat-Agent-Torrenter", display_name="Torrenter",
         purpose="Controla las descargas persistentes de Jobs de la cuenta activa. Después de buscar, llama a get_torrent "
                 "para el resultado elegido y pasa el source_ref a inspect para conservar los trackers. Inspecciona un info hash público "
-                "or a staged magnet source_ref, or use an inspection ID from Paneles > Fuentes de Torrenter. Review metadata and select explicit file "
-                "IDs before download. A 202 is acceptance. Reattach using job_id for status, lifecycle and the "
-                "verified manifest, or operation_id for the receipt. Stop retains bytes. Removing a record retains "
-                "files. Content deletion requires an exact preview approved in XT. Never substitute a chat run ID.",
+                "o un source_ref de un enlace magnet preparado. También puedes usar el ID de inspección de Paneles > Fuentes de Torrenter. "
+                "Revisa los metadatos y elige los ID de archivo antes de descargar. Un 202 indica aceptación. Con job_id puedes "
+                "consultar el estado y el manifiesto verificado o controlar la descarga. Con operation_id consultas el comprobante. "
+                "Detener la descarga o quitar el registro conserva los archivos. Para borrarlos hay que autorizar la lista exacta "
+                "en XT. Nunca uses el ID de ejecución del chat en lugar de estos identificadores.",
         example_request="Lista mis descargas de torrents y muestra los archivos verificados de un job completado.",
         aliases=("torrenter", "torrent", "torrent downloads", "magnet", "descargas de torrents", "vínculo magnet"),
         security_hints=("torrent", "magnet", "download job"),

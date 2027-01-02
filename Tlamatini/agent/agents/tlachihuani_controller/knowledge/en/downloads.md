@@ -24,9 +24,12 @@ Look under **Downloads → Torrenter → account folder → job ID**. Open **Ver
 
 ## Permanently erase files
 
-1. Keep the job record. Select just that job, stop the transfer and wait for delivery to finish. Choose **Erase files…** and leave the workspace open.
-2. Within two minutes, open **XT → Show panel → Services… → Access → File erasure → Review erasure**. The list covers the selected working files and delivered copies Torrenter can prove it created. Check the actual destination, which may be `content_generated`. Older copies without that record and files Torrenter found already in place are kept.
-3. Check the job ID, each full path and the size in bytes. Choose **Authorize erasure** only if you want to delete every listed copy. Check the result in the workspace.
+Tlachihuani 1.15.1 shows working and delivered copies separately in XT. Only the person at the PC can approve the list.
+
+1. Keep the job record. Select one download. If it is active, choose **Stop**. Wait for delivery to finish. Choose **Erase files…** to create a preview and leave the workspace open.
+2. The preview expires after two minutes. On the PC, open **XT → Show panel → Services… → Access → File erasure → Review erasure**. The list covers the selected working files and delivered copies Torrenter can prove it created. Check the actual destination, which may be `content_generated`. Older copies without that record and files Torrenter found already in place are kept.
+3. Check the job ID, each full path and the size in bytes. Choose **Authorize erasure** only if you want to delete every listed copy.
+4. In Tlamatini, **Deletion receipt** means Jobs accepted the request. Save the ID and ask Torrenter to check the result with `operation` and that `operation_id`. If the outcome is unknown, check the receipt before trying again.
 
 Torrenter checks all listed files before deleting any. It stops if it detects a change to a file or the destination. If deletion stops partway through, some files may already be gone. Refresh the workspace and review a new preview before trying again.
 

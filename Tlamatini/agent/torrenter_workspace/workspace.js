@@ -221,14 +221,14 @@ handle(el('erase'),async()=>{
   const targets=targetJobs();if(targets.length!==1) throw new Error('Select exactly one stopped download to review its files.');
   const job=targets[0], pr=await api('content-deletion-previews','POST',{job_id:job.job_id},job);
   if(!pr.files.length) throw new Error('This job has no owned files to delete.');
-  message('Review deletion '+pr.preview_id+' in XT → Services → Review erasure. Waiting for approval…');
+  message('Vista previa '+pr.preview_id+' · Abre XT → Show panel → Services… → Access → File erasure → Review erasure. Deja esta ventana abierta. La vista previa vence en dos minutos.');
   const key=operationKey();
   for(let i=0;i<55;i++){
     await wait(2000);
-    try {const receipt=await api('content-deletions','POST',{preview_id:pr.preview_id},job,key);message('Deletion receipt '+receipt.operation_id);return;}
+    try {const receipt=await api('content-deletions','POST',{preview_id:pr.preview_id},job,key);message('Deletion receipt '+receipt.operation_id+' · Solicitud aceptada. Guarda este identificador y pide a Torrenter que consulte el resultado antes de volver a intentarlo.');return;}
     catch(err){if(err.status!==403) throw err;}
   }
-  throw new Error('File erasure approval expired.');
+  throw new Error('Venció el plazo de autorización. Elige Erase files… otra vez para revisar una lista nueva.');
 });
 function filePriority(id,level,disabled){
   const select=make('select');select.dataset.file=id;select.disabled=disabled;select.setAttribute('aria-label','Priority for file '+id);

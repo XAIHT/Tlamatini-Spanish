@@ -81,7 +81,9 @@ Usa [Torrenter](torrenter.md) para gestionar las descargas. Tlachihuani-Controll
 
 Elige **Remove record** para conservar todos los archivos. Para borrarlos, conserva el registro y elige [**Erase files…**](torrenter.md#file-erasure) en **Descargas de Torrenter**.
 
-[Tlachihuani 1.15.1](https://github.com/XAIHT/Tlachihuani/blob/v1.15.1/docs/releases/v1.15.1.md), publicado el 1 de enero de 2027, muestra por separado en XT cada copia de trabajo y cada copia entregada. Tienes dos minutos para comprobar el identificador de la descarga, la ruta completa de cada copia y su tamaño en bytes. Elige **Authorize erasure** en la computadora solo si quieres borrar todas las copias de la lista. Ni el chat ni el teléfono pueden dar ese permiso.
+[Tlachihuani 1.15.1](https://github.com/XAIHT/Tlachihuani/blob/v1.15.1/docs/releases/v1.15.1.md), publicado el 1 de enero de 2027, muestra por separado en XT cada copia de trabajo y cada copia entregada. La vista previa vence dos minutos después de solicitarla. Comprueba el identificador de la descarga, la ruta completa de cada copia y su tamaño en bytes. Elige **Authorize erasure** en la computadora solo si quieres borrar todas las copias de la lista. Ni el chat ni el teléfono pueden dar ese permiso.
+
+Para abrir la revisión, usa `abre XT borrar archivos`. Después de autorizar el borrado, guarda el identificador de **Deletion receipt**. Pide a Torrenter que [consulte el resultado](torrenter.md#file-erasure) antes de volver a intentarlo.
 
 ## Qué depende de tu Tlachihuani
 

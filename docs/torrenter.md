@@ -11,14 +11,14 @@ La página de descargas está en `agent/torrenter_workspace/`. El actualizador s
 ## Vincular una cuenta
 
 1. En XT, elige **Show panel → Services… → Runtime → Torrent engine → Start**. Esta opción inicia Jobs si hace falta. **Start Services** inicia también los demás servicios y puede encender la cámara de HandGI.
-2. Inicia sesión en Tlamatini y abre **Paneles → Descargas de Torrenter** para ver las mismas descargas que en el chat. En XT, **Access → Open downloads** usa tu sesión actual. **Runtime → REST workspace → Open** te pide que inicies sesión de nuevo. Si ambas ediciones están abiertas, elige una. Al recargar la página se conserva tu sesión. Al cerrarla termina el acceso del navegador a la cola de esa cuenta.
-3. Activa **Torrenter** en Configurar Agents y **Chat-Agent-Torrenter** en Configurar MCPs/Tools. Si usas Compact mode, selecciona ambos. El chat admite Multi-Turn, Ask Execs y Exec Report.
+2. Inicia sesión en Tlamatini y abre **Paneles → Descargas de Torrenter** para ver las mismas descargas que en el chat. En XT, **Access → Open downloads** usa tu sesión actual. **Runtime → REST workspace → Open** te pide que inicies sesión de nuevo. Si ambas ediciones están abiertas, elige una. Al recargar la página se conserva tu sesión. Al cerrar sesión termina el acceso del navegador a la cola de esa cuenta.
+3. Activa **Torrenter** en **Config → Configure Agents** y **Chat-Agent-Torrenter** en **Config → Configure MCPs**. Si usas Compact mode, selecciona ambos. El chat admite Multi-Turn, Ask Execs y Exec Report.
 
 El servidor asigna a cada cuenta de Django un perfil estable de Jobs. El canal de control autenticado de Windows emite una credencial limitada a esa cuenta. El navegador usa su sesión de Django y su token CSRF. Cada edición tiene su propia cookie de sesión.
 
 ## Archivos en Descargas de Windows
 
-Jobs comprueba el hash y publica la copia en la carpeta Descargas real del usuario de Windows, incluso si está redirigida. Cada entrega queda en `Torrenter/<UUID de cuenta>/<ID de trabajo>/`. La cabecera identifica la cuenta y el panel indica el destino efectivo. El servicio conserva su copia privada para reanudar o volver a verificar la transferencia.
+Jobs comprueba el hash y publica la copia en la carpeta Descargas real del usuario de Windows, incluso si está redirigida. Cada entrega queda en `Torrenter/<UUID del perfil>/<ID de trabajo>/`. El UUID del perfil se escribe sin separadores. La cabecera identifica la cuenta y el panel indica el destino efectivo. El servicio conserva su copia privada para reanudar o volver a verificar la transferencia.
 
 El controlador prepara únicamente la carpeta de salida de esa cuenta y concede acceso al servicio. La entrega ordinaria no requiere privilegios de administrador. Al reconectar, Jobs puede publicar un trabajo ya terminado sin descargarlo otra vez. Las copias se conservan al cerrar el navegador, detener el servicio o quitar el registro.
 
@@ -33,11 +33,13 @@ Al seleccionar una transferencia se abre su panel de detalles. Puedes ajustar su
 Para quitar una descarga de la lista y **conservar todos sus archivos**, elige **Remove record**. **Cancel** también conserva los archivos y cancela una transferencia incompleta. Si quieres borrar archivos definitivamente, **conserva el registro** hasta que termine el borrado.
 
 1. En **Descargas de Torrenter**, selecciona una sola descarga. Si está activa, elige **Stop**. Espera a que se detenga la transferencia y termine cualquier entrega pendiente.
-2. Elige **Erase files…** y deja abierto el panel de descargas. La vista previa vence a los **dos minutos**.
+2. Elige **Erase files…** para generar la vista previa. Deja abierto el panel de descargas y ve enseguida a XT. La vista previa vence a los **dos minutos**.
 3. En la computadora, abre **XT → Show panel → Services… → Access → File erasure → Review erasure**. Verifica el identificador de la descarga. XT muestra por separado cada copia de trabajo y cada copia entregada, con su ruta completa y su tamaño en bytes. Elige **Authorize erasure** solo si quieres borrar **todas las copias de la lista**.
-4. Comprueba el resultado en el panel. El identificador del comprobante de borrado indica que Jobs aceptó la solicitud. Si el resultado no está claro, usa ese identificador con la acción `operation` de Torrenter para saber qué ocurrió antes de volver a intentarlo.
+4. En Tlamatini, guarda el identificador que aparece después de **Deletion receipt**. El comprobante confirma que Jobs aceptó la solicitud. Para conocer el resultado, pide a Torrenter que consulte el comprobante desde la misma cuenta. Usa la acción `operation` con el identificador del comprobante en `operation_id`. Si aún no se conoce el resultado, vuelve a consultarlo antes de pedir otro borrado.
 
 **¿Qué copias aparecen en la lista?** Torrenter incluye los archivos de trabajo de la selección actual que aún existen y las copias entregadas que puede demostrar que creó. Conserva los archivos que ya estaban en la carpeta, aunque su contenido coincida con la descarga. También conserva las copias antiguas si falta el registro de su creación. Si Torrenter entregó los archivos en `content_generated` porque Descargas no estaba disponible, usa esa carpeta aunque Descargas vuelva a estar disponible. Cualquier archivo del mismo nombre en Descargas se conserva.
+
+**Si vence la vista previa**, vuelve al paso 2. El panel consulta la autorización hasta 55 veces y espera dos segundos antes de cada intento. Si la vista previa alcanza los 60 000 caracteres al serializarse, Jobs rechaza la solicitud para que nunca autorices una lista incompleta.
 
 En Windows, Torrenter abre todos los archivos de la lista y comprueba su identidad y el destino registrado antes de borrar el primero. Si detecta cambios desde la vista previa, rechaza la solicitud.
 

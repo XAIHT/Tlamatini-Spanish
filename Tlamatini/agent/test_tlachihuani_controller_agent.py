@@ -165,6 +165,15 @@ class StepLanguageTests(SimpleTestCase):
 
 
 class KnowledgeTests(SimpleTestCase):
+    def test_download_guides_distinguish_approval_from_a_receipt(self):
+        for language in ("en", "es"):
+            guide = (POOL_DIR / "knowledge" / language / "downloads.md").read_text(encoding="utf-8")
+            for label in ("Remove record", "Erase files…", "Review erasure", "Authorize erasure",
+                          "content_generated", "Deletion receipt", "operation_id"):
+                self.assertIn(label, guide, language)
+            self.assertLess(guide.index("Review erasure"), guide.index("Authorize erasure"))
+            self.assertLess(guide.index("Authorize erasure"), guide.index("Deletion receipt"))
+
     def test_every_ability_is_complete(self):
         for name, item in ABILITIES.items():
             with self.subTest(ability=name):
@@ -436,11 +445,15 @@ class TopicTests(SimpleTestCase):
         "quiero subir el volumen con el pulgar", "Open XT", "abre XT", "start hand gi", "Start HandGI", "inicia Tlachihuani",
         "run my flow in Flow Pills", "crea un flujo para Flow Pills", "¿por qué mi teléfono dice sin conexión?",
         "my phone says offline in xaiht.org", "what can Tlachi Wani do?", "pause hand control", "Tlamatini-RC does not work",
+        "How do I erase downloaded files in Torrenter?", "¿Cómo borro archivos descargados en Torrenter?",
+        "How can I delete files in Torrenter?", "¿Como puedo eliminar archivos en Torrenter?",
     )
     NO = (
         "Hello, how are you?", "Write a poem about the sea", "Open the Config menu", "tick your Multi-Turn checkbox",
         "What is the capital of France?", "sign the PDF with my certificate", "add a swipe gesture in CSS", "Find the phone number of the hotel",
         "download this torrent", "¿qué hora es?", "Create a function that opens a window in Python", "", None,
+        "Delete files in Torrenter", "Borra los archivos de Torrenter", "How do I download files in Torrenter?",
+        "¿Cómo pauso una descarga en Torrenter?", "How do I delete files in Explorer?",
     )
 
     def test_hands_in_the_plural_are_about_handgi_too(self):

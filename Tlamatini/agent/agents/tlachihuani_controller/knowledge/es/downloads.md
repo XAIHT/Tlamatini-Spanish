@@ -5,7 +5,7 @@ Torrenter descarga archivos en segundo plano, aunque cierres su ventana.
 ## Empezar
 
 1. En XT, elige **Show panel → Services… → Runtime → Torrent engine → Start** para iniciar solo el servicio de descargas y el motor. **Start Services** también inicia los demás componentes y puede encender la cámara de HandGI.
-2. Abre Tlamatini y elige el espacio de descargas de Torrenter en el menú de paneles. Desde XT, **Runtime → REST workspace → Open** pide iniciar sesión. **Access → Open downloads** aprovecha tu sesión si ya está abierta.
+2. Abre Tlamatini y elige **Paneles → Descargas de Torrenter**. Desde XT, **Runtime → REST workspace → Open** pide iniciar sesión. **Access → Open downloads** aprovecha tu sesión si ya está abierta.
 
 ## Descarga algo
 
@@ -24,9 +24,12 @@ Busca en **Descargas → Torrenter → carpeta de la cuenta → identificador de
 
 ## Borrar archivos definitivamente
 
-1. Conserva el registro. Selecciona solo esa descarga, detén la transferencia y espera a que termine la entrega. Elige **Erase files…** y deja abierto el espacio de descargas.
-2. Antes de que pasen dos minutos, abre **XT → Show panel → Services… → Access → File erasure → Review erasure**. La lista incluye los archivos de trabajo seleccionados y las copias entregadas que Torrenter puede comprobar que creó. Revisa la carpeta de destino, que puede ser `content_generated`. Se conservan las copias antiguas sin ese registro y los archivos que ya estaban en la carpeta.
-3. Revisa el identificador de la descarga, la ruta completa de cada archivo y su tamaño en bytes. Elige **Authorize erasure** solo si quieres borrar todas las copias de la lista. Comprueba el resultado en el espacio de descargas.
+Tlachihuani 1.15.1 muestra por separado en XT las copias de trabajo y las entregadas. Solo la persona frente a la computadora puede autorizar el borrado.
+
+1. Conserva el registro. Selecciona una sola descarga. Si sigue activa, elige **Stop**. Espera a que termine la entrega. Elige **Erase files…** para generar la vista previa y deja abierto el panel de descargas.
+2. La vista previa vence a los dos minutos. En la computadora, abre **XT → Show panel → Services… → Access → File erasure → Review erasure**. La lista incluye los archivos de trabajo seleccionados y las copias entregadas que Torrenter puede comprobar que creó. Revisa la carpeta de destino, que puede ser `content_generated`. Se conservan las copias antiguas sin ese registro y los archivos que ya estaban en la carpeta.
+3. Revisa el identificador de la descarga, la ruta completa de cada archivo y su tamaño en bytes. Elige **Authorize erasure** solo si quieres borrar todas las copias de la lista.
+4. En Tlamatini, **Deletion receipt** indica que Jobs aceptó la solicitud. Guarda el identificador y pide a Torrenter que consulte el resultado con `operation` y ese `operation_id`. Si aún no se conoce el resultado, consulta el comprobante antes de volver a intentarlo.
 
 Torrenter revisa toda la lista antes de borrar el primer archivo. Si detecta cambios en un archivo o en el destino, se detiene. Si el borrado se interrumpe, puede que ya se hayan eliminado algunos archivos. Actualiza el espacio de descargas y revisa una nueva vista previa antes de volver a intentarlo.
 

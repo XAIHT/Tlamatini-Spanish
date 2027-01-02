@@ -261,7 +261,7 @@ def wait_for_publication(profile, result, log):
                           str(exc))
             if now - outage >= API_OUTAGE_SECONDS:
                 raise TorrentError(f"Jobs no respondió durante {API_OUTAGE_SECONDS // 60} minutos. La descarga "
-                                   "sigue en Jobs; revísala en Fuentes de Torrenter. " + job) from exc
+                                   "sigue en Jobs; revísala en Paneles → Descargas de Torrenter. " + job) from exc
             time.sleep(5)
             continue
         if outage is not None:
@@ -301,7 +301,7 @@ def wait_for_publication(profile, result, log):
         elif now - moved >= STALL_SECONDS:
             raise TorrentError(f"La descarga no avanzó en {STALL_SECONDS // 3600} horas "
                                f"({progress[0]}, {progress[1]} / {progress[2]} bytes). Sigue en Jobs; "
-                               "revisa sus peers en Fuentes de Torrenter. " + job)
+                               "revisa sus peers en Paneles → Descargas de Torrenter. " + job)
         time.sleep(2)
 
 

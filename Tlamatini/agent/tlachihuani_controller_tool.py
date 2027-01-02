@@ -82,6 +82,9 @@ _NAMES = re.compile(
     r"hand\s?-?\s?g\.?\s?[iy]\b\.?|hand\s?(?:gee|ji|jee)(?:\s?(?:i|eye))?|handg[iy]|"
     r"flow[\s-]?pills?|flujo[\s-]?pills?|\w+\.fpmt|fpmt|xrc_\w*)", re.IGNORECASE)
 _TOPIC = re.compile(
+    # Offer the downloads guide for erasure questions. Transfer commands belong to Torrenter.
+    r"\b(?:how (?:do|can) I (?:erase|delete)|c[oó]mo (?:puedo )?(?:borr(?:o|ar)|elimin(?:o|ar)))\b"
+    r".{0,60}\b(?:files?|archivos?)\b.{0,40}\bTorrenter\b|"
     r"\bxt\b(?=.{0,40}\b(?:icon|tray|panel|window|services?|log|icono|bandeja|ventana|servicios?)\b)|"
     r"\b(?:open|start|close|launch|show|abre|abrir|inicia|cierra|muestra|in|en|on)\s+(?:the\s+|el\s+)?xt\b|"
     r"\bhand[\s-](?:signs?|gestures?|control|poses?|recognition)\b|\bgestures?\b(?!\s+(?:in|on)\s+(?:css|html|android|ios|a\s+phone))|"
