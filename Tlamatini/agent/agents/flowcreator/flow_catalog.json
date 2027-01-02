@@ -4995,7 +4995,7 @@
       "aliases": [
         "torrenter"
       ],
-      "purpose": "Administra las descargas persistentes de la cuenta activa en Tlachihuani Jobs. Revisa metadatos, elige archivos, inicia, pausa, detén o reanuda jobs, elimina registros y consulta manifiestos verificados. Borrar archivos requiere aprobación en XT.",
+      "purpose": "Administra las descargas persistentes de la cuenta activa en Tlachihuani Jobs. Revisa metadatos, elige archivos, inicia, pausa, detén o reanuda jobs, elimina registros y consulta manifiestos verificados. **Remove record** conserva los archivos. En [Tlachihuani 1.15.1](docs/torrenter.md#file-erasure), revisa cada copia de trabajo y cada copia entregada en XT antes de autorizar el borrado.",
       "config_schema": {
         "action": "str",
         "arguments": "str",

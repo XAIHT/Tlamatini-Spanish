@@ -248,6 +248,8 @@ open_router.key
 .codex/*
 !.codex/skills/
 .codex/skills/*
+!.codex/skills/full-project-pdf-dossier/
+!.codex/skills/overlap-safe-pptx-dossier/
 !.codex/skills/tlamatini-release-validation/
 .vscode
 *.pos

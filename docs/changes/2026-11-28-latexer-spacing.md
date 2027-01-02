@@ -1,7 +1,7 @@
 <!-- Tlamatini — Created by Angela López Mendoza · @angelahack1 -->
 # LaTeXer: espacios excesivos en PDF, contenido propio y verificación
 
-> Última versión publicada: **[v2.5.0](2026-12-29-v2.5.0.md)**.
+> Última versión publicada: **[v2.5.2](2027-01-01-v2.5.2.md)**.
 
 **28 de noviembre de 2026 — correcciones y verificación del código completadas en ambas ediciones.**
 Las suites finales de LaTeXer aprobaron **587/587 pruebas por edición: 1,174 en
@@ -195,9 +195,9 @@ no acredita un ejecutable recompilado o instalado.
 ## Entrega final pulida
 
 El informe corregido, cuyo contenido está en inglés, se entrega como
-[PDF de 14 páginas](../../../Tlamatini/output/pdf/latexer-execution-blueprint-spacing-fixed.pdf)
-y [fuente LaTeX editable](../../../Tlamatini/output/pdf/latexer-execution-blueprint-spacing-fixed.tex).
-Ambos archivos están en la carpeta de salida del repositorio inglés. Se derivan
+PDF de 14 páginas, `latexer-execution-blueprint-spacing-fixed.pdf`, con su fuente
+LaTeX editable, `latexer-execution-blueprint-spacing-fixed.tex`. Ambos son archivos
+generados y no se guardan en el repositorio. Se derivan
 del caso de regresión continuo, con ajustes únicamente de presentación: los pies
 permanecen junto a sus diagramas; las etiquetas y los conectores de los diagramas
 6, 7, 8 y 10 tienen posiciones y rutas más claras; los encabezados quedan alineados
